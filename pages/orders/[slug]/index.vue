@@ -1,30 +1,20 @@
 <template>
     <div class="container mx-auto flex flex-col gap-8">
-        <Breadcrumbs title="Objednávky" />
+        <Breadcrumbs title="Detail Objednávky" />
         <div class="overflow-x-auto rounded-lg bg-base-100">
             <table class="table">
                 <!-- head -->
                 <thead>
                     <tr>
-                        <th>
-                            <label>
-                                <input type="checkbox" class="checkbox" />
-                            </label>
-                        </th>
-                        <th>Name</th>
-                        <th>Job</th>
-                        <th>Favorite Color</th>
-                        <th />
+                        <th>Produkt</th>
+                        <th>Cena</th>
+                        <th>Počet</th>
+                        <th>Spolu</th>
                     </tr>
                 </thead>
                 <tbody>
                     <!-- row 1 -->
                     <tr>
-                        <th>
-                            <label>
-                                <input type="checkbox" class="checkbox" />
-                            </label>
-                        </th>
                         <td>
                             <div class="flex items-center gap-3">
                                 <div class="avatar">
@@ -36,38 +26,22 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="font-bold">Hart Hagerty</div>
+                                    <div class="font-bold">Hotel Bla Bla</div>
                                     <div class="text-sm opacity-50">
-                                        United States
+                                        ID: 123456
                                     </div>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            Zemlak, Daniel and Leannon
-                            <br />
-                            <span class="badge badge-ghost badge-sm"
-                                >Desktop Support Technician</span
-                            >
+                            <span class="font-semibold">680,00 €</span>
                         </td>
-                        <td>Purple</td>
+                        <td>2x</td>
                         <th>
-                            <button class="btn btn-ghost btn-xs">
-                                details
-                            </button>
+                            <span class="font-semibold">1360,00 €</span>
                         </th>
                     </tr>
                 </tbody>
-                <!-- foot -->
-                <tfoot>
-                    <tr>
-                        <th />
-                        <th>Name</th>
-                        <th>Job</th>
-                        <th>Favorite Color</th>
-                        <th />
-                    </tr>
-                </tfoot>
             </table>
         </div>
     </div>

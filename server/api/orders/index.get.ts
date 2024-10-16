@@ -17,6 +17,7 @@ export default defineEventHandler(async event => {
 
     // Get search query
     const searchQuery = (query.search as string) || '';
+    const statusFilter = (query.status as string) || '';
 
     let orderIds: number[] = [];
     let total = 0;
@@ -28,6 +29,10 @@ export default defineEventHandler(async event => {
             '*, BUSINESS_CASES (id), ORDERING_PERSON (first_name, last_name, email, ACCOUNTS (avatar))',
             {count: 'exact'},
         );
+
+    if (statusFilter) {
+        supabaseQuery = supabaseQuery.eq('status', statusFilter);
+    }
 
     if (searchQuery.length > 1) {
         // Call the RPC function to get matching order IDs
