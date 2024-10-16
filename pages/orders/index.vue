@@ -55,7 +55,7 @@
                 <!-- Table Body -->
                 <tbody>
                     <!-- Iterate over orders -->
-                    <tr v-for="(order, index) in orders" :key="index">
+                    <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
                                 <input type="checkbox" class="checkbox" />
@@ -150,9 +150,14 @@
                             >
                         </td>
                         <th>
-                            <button class="btn btn-circle btn-sm">
-                                <Icon icon="heroicons:eye" class="w-4 h-4" />
-                            </button>
+                            <NuxtLink :to="`/orders/${order.id}`">
+                                <button class="btn btn-circle btn-sm">
+                                    <Icon
+                                        icon="heroicons:eye"
+                                        class="w-4 h-4"
+                                    />
+                                </button>
+                            </NuxtLink>
                         </th>
                     </tr>
                 </tbody>
