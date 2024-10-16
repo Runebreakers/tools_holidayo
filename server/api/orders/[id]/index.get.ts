@@ -1,0 +1,124 @@
+// /api/orders.ts
+
+import {serverSupabaseClient} from '#supabase/server';
+import {getQuery} from 'h3';
+import type {OrderItem, OrderListItem} from '~/types/client/orders';
+import type {Database} from '~/types/database.types';
+
+export default defineEventHandler(async event => {
+    const supabase = await serverSupabaseClient<Database>(event);
+
+    const orderId = getRouterParam(event, 'id');
+
+    if (!orderId) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'Missing order ID',
+        });
+    }
+
+    const {data: order, error} = await supabase.from('ORDERS')
+        .select('*, ORDER_ACTIVITY (*), PAYMENTS_LOG (*), ORDER_PAYMENTS (*), ORDER_DETAILS(*), BUSINESS_CASES (*), ORDERING_PERSON (*, ACCOUNTS (*)), TRAVELERS (*)')
+        .eq('id', orderId)
+        .limit(1)
+        .single()
+
+    if (error) {
+        console.error(error);
+        throw createError({
+            statusCode: 500,
+            statusMessage: error.message,
+        });
+    }
+
+    if (!order) {
+        throw createError({
+            statusCode: 404,
+            statusMessage: 'Order not found',
+        });
+    }
+
+    const productsFromPayments: OrderItem['products'] = order.ORDER_PAYMENTS.map(payment => ({
+        id: payment.id.toString(),
+        name: payment.external_id === 'per-adult' ? 'Dospelý' : 'Dieťa',
+        price: Number(payment.discounted_price || payment.price),
+        quantity: Number(payment.count),
+        total: (Number(payment.discounted_price) || Number(payment.price)) * Number(payment.count),
+    }))
+
+    const insuranceProduct: OrderItem['products'][0] | undefined = order.external_insurance_id ? {
+        id: order.external_insurance_id,
+        name: order.insurance || '',
+        price: order.insurance_price,
+        quantity: order.ORDER_DETAILS[0].adults || 0,
+        total: order.full_price,
+    } : undefined
+
+    const mappedData: OrderItem = {
+        id: order.id.toString(),
+        date: order.created_at,
+        paymentStatus: order.payment_status || 'pending',
+        status: order.status,
+        hotelData: {
+            id: order.ORDER_DETAILS[0].hotel_id?.toString() || order.ORDER_DETAILS[0].id?.toString(),
+            name: order.ORDER_DETAILS[0].vacation_name || '',
+            image: order.ORDER_DETAILS[0].vacation_thumbnail || '',
+        },
+        products: productsFromPayments,
+        price: (order.full_price + order.insurance_price).toString(),
+        businessCase: order.BUSINESS_CASES[0]?.id?.toString() || '',
+        customer: {
+            id: order.ORDERING_PERSON[0].id,
+            name:  `${order.ORDERING_PERSON[0].first_name || ''} ${order.ORDERING_PERSON[0].last_name || ''}`.trim(),
+            email: order.ORDERING_PERSON[0].email || '',
+            phone: order.ORDERING_PERSON[0].phone || '',
+            avatar: order.ORDERING_PERSON[0].ACCOUNTS?.avatar || '',
+            street: order.ORDERING_PERSON[0].street || '',
+            zip: order.ORDERING_PERSON[0].zip || '',
+            city: order.ORDERING_PERSON[0].city || '',
+            country: order.ORDERING_PERSON[0].country || '',
+        },
+        payments: order.PAYMENTS_LOG.map(payment => ({
+            method: payment.source,
+            status: payment.status,
+            date: payment.created_at,
+            vs: payment.booking_code.toString(),
+            amount: payment.amount,
+        })),
+        travelOffice: order.travel_office as OrderItem['travelOffice'],
+        travelers: order.TRAVELERS.map(traveler => ({
+            name: `${traveler.first_name} ${traveler.last_name}`,
+            isOrderingPerson: false, // TODO: Implement in API and Supabase
+            nationality: traveler.nationality,
+            dateOfBirth: traveler.date_of_birth,
+            avatar: '',
+        })),
+        documents: [
+            {
+                type: 'pdf',
+                name: `Faktura-${order.ORDERING_PERSON[0].first_name}_${order.ORDERING_PERSON[0].last_name}.pdf`,
+                createdAt: order.created_at,
+                url: `https://dev-holidayo-pdf-service.vercel.app/holidayo-invoice/${order.session_id}`,
+            },
+            {
+                type: 'pdf',
+                name: `Kontrakt-${order.ORDERING_PERSON[0].first_name}_${order.ORDERING_PERSON[0].last_name}.pdf`,
+                createdAt: order.created_at,
+                url: order.travel_office === 'hydrotour' ? `https://dev-holidayo-pdf-service.vercel.app/contract-hydrotour/${order.external_id}` :  `https://dev-holidayo-pdf-service.vercel.app/contract-dt/${order.session_id}`,
+            },
+        ],
+        activity: order.ORDER_ACTIVITY.map(activity => ({
+            date: activity.created_at,
+            message: activity.order_activity,
+        })),
+    }
+
+    if (insuranceProduct) {
+        mappedData.products.push(insuranceProduct);
+    }
+
+    return {
+        orderDetail: mappedData,
+    }
+});
+

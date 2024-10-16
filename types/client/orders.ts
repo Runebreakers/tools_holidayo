@@ -1,11 +1,7 @@
 export interface OrderListItem {
     id: string;
     date: string;
-    customer: {
-        name: string;
-        email: string;
-        avatar: string;
-    };
+    customer: Pick<OrderCustomer, 'name' | 'email' | 'avatar'>;
     businessCase: string;
     status:
         | 'active'
@@ -22,6 +18,69 @@ export interface OrderListItem {
         | 'deposit_paid'
         | 'needs_extra_attention';
     price: string;
+}
+
+export interface OrderItem extends OrderListItem {
+    customer: OrderCustomer;
+    hotelData: {
+        id: string;
+        name: string;
+        image: string;
+    };
+    products: {
+        id: string;
+        name: string;
+        price: number;
+        quantity: number;
+        total: number;
+    }[]
+    payments: {
+        method: 'card' | 'unknown' | 'transfer';
+        status: 'success' | 'failed',
+        date: string,
+        vs: string,
+        amount: number,
+    }[],
+    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk'
+    travelers: Traveler[]
+    documents: Document[]
+    activity: {
+        date: string;
+        message: string;
+    }[]
+}
+
+export interface Document {
+    type: 'pdf' | 'word' | 'image' | 'file';
+    name: string;
+    createdAt: string;
+    url: string;
+}
+
+export interface Traveler {
+    name: string;
+    isOrderingPerson: boolean;
+    nationality: string;
+    dateOfBirth: string;
+    avatar: string;
+}
+
+export interface OrderCustomer {
+    id: number;
+    name: string;
+    email: string;
+    avatar: string;
+    phone: string;
+    street: string;
+    city: string;
+    zip: string;
+    country: string;
+}
+
+export const paymentLogsMethodsToLabel = {
+    card: 'Kartou',
+    unknown: 'Neznámy',
+    transfer: 'Prevodom',
 }
 
 export const statusToLabels = {
@@ -47,26 +106,31 @@ export const statusToColor = {
         bg: 'bg-primary',
         text: 'text-primary',
         badge: 'badge-primary',
+        select: 'select-primary',
     },
     completed: {
         bg: 'bg-success',
         text: 'text-success',
         badge: 'badge-success',
+        select: 'select-success',
     },
     canceled: {
         bg: 'bg-error',
         text: 'text-error',
         badge: 'badge-error',
+        select: 'select-error',
     },
     draft: {
         bg: 'bg-warning',
         text: 'text-warning',
         badge: 'badge-warning',
+        select: 'select-warning',
     },
     cancelation_requested: {
         bg: 'bg-warning',
         text: 'text-warning',
         badge: 'badge-warning',
+        select: 'select-warning',
     },
 };
 
@@ -74,29 +138,66 @@ export const paymentStatusToColor = {
     failed: {
         bg: 'bg-error',
         text: 'text-error',
+        badge: 'badge-error',
     },
     failed_verification_ecdsa: {
         bg: 'bg-error',
         text: 'text-error',
+        badge: 'badge-error',
     },
     failed_verification_hmac: {
         bg: 'bg-error',
         text: 'text-error',
+        badge: 'badge-error',
     },
     success: {
         bg: 'bg-success',
         text: 'text-success',
+        badge: 'badge-success',
     },
     pending: {
         bg: 'bg-warning',
         text: 'text-warning',
+        badge: 'badge-warning',
     },
     deposit_paid: {
         bg: 'bg-primary',
         text: 'text-primary',
+        badge: 'badge-primary',
     },
     needs_extra_attention: {
         bg: 'bg-warning',
         text: 'text-warning',
+        badge: 'badge-warning',
     },
 };
+
+export const travelOfficeMapping = {
+    hydrotour: {
+        name: 'Hydrotour',
+        logo: 'https://www.hydrotour.sk/favicon.ico',
+        email: 'info@hydrotour.sk',
+        system: 'https://online.hydrotour.sk'
+    },
+    fischersk: {
+        name: 'Fischer',
+        logo: 'https://www.fischer.sk/favicon.ico',
+        email: 'info@fischer.sk',
+        system: 'https://ube.fischer.cz/#/search/',
+    },
+    kartagosk: {
+        name: 'Kartago',
+        logo: 'https://www.kartago.sk/favicon.ico',
+        email: 'info@kartago.sk',
+        system: 'https://ube.fischer.cz/#/search/',
+    },
+}
+
+export const orderActivityToLabel = {
+    placed: 'Objednávka vytvorená',
+    documents_generated: 'Dokumenty vygenerované',
+    payment_started: 'Platba spustená',
+    payment_failed: 'Platba zlyhala',
+    payment_succeeded: 'Platba úspešná',
+    closed: 'Objednávka uzavretá',
+}

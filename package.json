@@ -19,6 +19,7 @@
         "@nuxtjs/tailwindcss": "6.12.0",
         "@tinymce/tinymce-vue": "6.0.1",
         "daisyui": "4.12.10",
+        "dayjs": "1.11.13",
         "eslint-config-prettier": "9.1.0",
         "eslint-plugin-prettier": "5.2.1",
         "nuxt": "^3.12.3",

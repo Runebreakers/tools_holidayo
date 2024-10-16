@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -43,7 +43,7 @@
                 >
                     <option value="">Všetky statusy</option>
                     <option
-                        v-for="(label, status) in statusOptions"
+                        v-for="(label, status) in statusToLabels"
                         :key="status"
                         :value="status"
                     >
@@ -57,7 +57,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <th>Objednávka</th>
@@ -76,14 +76,14 @@
                     <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <td>
                             <span class="text-primary font-semibold">{{
                                 order.id
                             }}</span>
-                            <br />
+                            <br >
                             <span class="text-sm opacity-50">{{
                                 order.date
                             }}</span>
@@ -98,7 +98,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        />
+                                        >
                                     </div>
                                 </div>
                                 <div>
@@ -238,16 +238,7 @@ const pageSize = ref(10);
 const total = ref(0);
 const totalPages = ref(0);
 const searchQuery = ref('');
-const selectedStatus = ref(''); // New reactive variable
-
-// Status options for the dropdown
-const statusOptions = {
-    active: 'Aktívny',
-    completed: 'Dokončený',
-    canceled: 'Zrušený',
-    draft: 'Koncept',
-    cancelation_requested: 'Žiadosť o zrušenie',
-};
+const selectedStatus = ref('');
 
 const getStatusColor = (status: OrderListItem['status']) => {
     return (
