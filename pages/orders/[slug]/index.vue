@@ -5,10 +5,21 @@
             <div id="left-side" class="flex flex-col gap-6">
                 <!-- Use the OrderProductDetail Component -->
                 <OrderProductDetail
-:order-id="order.id" :order-date="order.date" :payment-status="order.paymentStatus"
-                    :order-status="order.status" :hotel-data="order.hotelData" :products="order.products" :subtotal="''" :tax="''"
-                    :price="order.price" @status-change="onStatusChange" />
-                <OrderPaymentsList :payments="order.payments" @payment-to-ck="onPaymentToCK" />
+                    :order-id="order.id"
+                    :order-date="order.date"
+                    :payment-status="order.paymentStatus"
+                    :order-status="order.status"
+                    :hotel-data="order.hotelData"
+                    :products="order.products"
+                    :subtotal="''"
+                    :tax="''"
+                    :price="order.price"
+                    @status-change="onStatusChange"
+                />
+                <OrderPaymentsList
+                    :payments="order.payments"
+                    @payment-to-ck="onPaymentToCK"
+                />
                 <OrderTravelerList :travelers="order.travelers" />
                 <OrderDocumentsList :documents="order.documents" />
             </div>
@@ -20,9 +31,12 @@
                         <div class="avatar">
                             <div class="mask mask-squircle h-12 w-12">
                                 <img
-:src="order.customer.avatar ||
-                                    'https://avatar.iran.liara.run/public/37'
-                                    " alt="Avatar">
+                                    :src="
+                                        order.customer.avatar ||
+                                        'https://avatar.iran.liara.run/public/37'
+                                    "
+                                    alt="Avatar"
+                                />
                             </div>
                         </div>
                         <div>
@@ -35,33 +49,48 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <div class="rounded-full bg-success bg-opacity-20 h-12 w-12 flex items-center justify-center">
-                            <Icon icon="heroicons:shopping-cart" class="text-success h-6 w-6" />
+                        <div
+                            class="rounded-full bg-success bg-opacity-20 h-12 w-12 flex items-center justify-center"
+                        >
+                            <Icon
+                                icon="heroicons:shopping-cart"
+                                class="text-success h-6 w-6"
+                            />
                         </div>
-                        <div>
-                            3 Objednávky
-                        </div>
+                        <div>3 Objednávky</div>
                     </div>
                     <div class="flex flex-col">
                         <h4 class="font-semibold">Kontaktné údaje</h4>
-                        <p class="opacity-70">Email: {{ order.customer.email }}</p>
-                        <p class="opacity-70">Telefón: {{ order.customer.phone }}</p>
+                        <p class="opacity-70">
+                            Email: {{ order.customer.email }}
+                        </p>
+                        <p class="opacity-70">
+                            Telefón: {{ order.customer.phone }}
+                        </p>
                     </div>
                     <div class="flex flex-col">
                         <h4 class="font-semibold">Adresa objednávateľa</h4>
                         <p class="opacity-70">{{ order.customer.street }}</p>
-                        <p class="opacity-70">{{ order.customer.zip }}, {{ order.customer.city }}, {{
-                            order.customer.country }}</p>
+                        <p class="opacity-70">
+                            {{ order.customer.zip }}, {{ order.customer.city }},
+                            {{ order.customer.country }}
+                        </p>
                     </div>
                 </div>
 
                 <!-- Travel office detail -->
-                <div v-if="travelOfficeData" class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
+                <div
+                    v-if="travelOfficeData"
+                    class="flex flex-col gap-6 bg-base-100 rounded-lg p-6"
+                >
                     <h3 class="font-semibold">Cestovná kancelária</h3>
                     <div class="flex items-center gap-3">
                         <div class="avatar">
                             <div class="mask mask-squircle h-12 w-12">
-                                <img :src="travelOfficeData.logo" alt="Avatar">
+                                <img
+                                    :src="travelOfficeData.logo"
+                                    alt="Avatar"
+                                />
                             </div>
                         </div>
                         <div>
@@ -75,7 +104,12 @@
                     </div>
                     <div>
                         <h4 class="font-semibold">Rezervačný systém</h4>
-                        <a :href="travelOfficeData.system" target="_blank" class="link link-primary">Otvoriť</a>
+                        <a
+                            :href="travelOfficeData.system"
+                            target="_blank"
+                            class="link link-primary"
+                            >Otvoriť</a
+                        >
                     </div>
                 </div>
 
@@ -83,44 +117,65 @@
                 <div class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
                     <h3 class="font-semibold">Aktivita</h3>
                     <ul class="timeline timeline-vertical -ml-[90%]">
-                        <li v-for="item in order.activity">
+                        <li v-for="item in order.activity" :key="item.date">
                             <div class="timeline-middle">
                                 <svg
-xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                                    class="h-5 w-5">
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 20 20"
+                                    fill="currentColor"
+                                    class="h-5 w-5"
+                                >
                                     <path
-fill-rule="evenodd"
+                                        fill-rule="evenodd"
                                         d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                                        clip-rule="evenodd" />
+                                        clip-rule="evenodd"
+                                    />
                                 </svg>
                             </div>
                             <div class="timeline-end">
-                                <div class="text-sm opacity-70">{{ item.date }}</div>
-                                <div class="font-semibold">{{ orderActivityToLabel[item.message as keyof typeof orderActivityToLabel] }}</div>
+                                <div class="text-sm opacity-70">
+                                    {{ item.date }}
+                                </div>
+                                <div class="font-semibold">
+                                    {{
+                                        orderActivityToLabel[
+                                            item.message as keyof typeof orderActivityToLabel
+                                        ]
+                                    }}
+                                </div>
                             </div>
-                            <hr >
+                            <hr />
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
         <div v-else>
-            <div class="h-[50vh] w-full flex flex-col justify-center items-center">
+            <div
+                class="h-[50vh] w-full flex flex-col justify-center items-center"
+            >
                 Načítavam...
-                <Icon icon="svg-spinners:blocks-scale" class="w-12 h-12 text-primary" />
+                <Icon
+                    icon="svg-spinners:blocks-scale"
+                    class="w-12 h-12 text-primary"
+                />
             </div>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import {ref, onMounted} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import OrderProductDetail from '~/components/OrderProductDetail.vue';
 import OrderPaymentsList from '~/components/OrderPaymentsList.vue';
 import OrderTravelerList from '~/components/OrderTravelerList.vue';
-import { travelOfficeMapping, type OrderItem, orderActivityToLabel } from '~/types/client/orders';
-import { Icon } from '@iconify/vue';
+import {
+    travelOfficeMapping,
+    type OrderItem,
+    orderActivityToLabel,
+} from '~/types/client/orders';
+import {Icon} from '@iconify/vue';
 
 // Sample Order Data (Replace with actual data fetching)
 const order = ref<OrderItem | null>();
@@ -131,11 +186,12 @@ const travelOfficeData = computed(() => {
     if (order.value) {
         return travelOfficeMapping[order.value.travelOffice];
     }
-})
 
+    return null;
+});
 
 // Handle Payment to CK Action
-const onPaymentToCK = (payment: any) => {
+const onPaymentToCK = (payment: OrderItem['payments'][0]) => {
     // Handle the action when the CTA button is clicked
     // For example, mark the payment as sent to CK (travel office)
     // await sendPaymentToCK(payment.id);

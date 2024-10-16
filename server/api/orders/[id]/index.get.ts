@@ -1,8 +1,7 @@
 // /api/orders.ts
 
 import {serverSupabaseClient} from '#supabase/server';
-import {getQuery} from 'h3';
-import type {OrderItem, OrderListItem} from '~/types/client/orders';
+import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
@@ -17,11 +16,14 @@ export default defineEventHandler(async event => {
         });
     }
 
-    const {data: order, error} = await supabase.from('ORDERS')
-        .select('*, ORDER_ACTIVITY (*), PAYMENTS_LOG (*), ORDER_PAYMENTS (*), ORDER_DETAILS(*), BUSINESS_CASES (*), ORDERING_PERSON (*, ACCOUNTS (*)), TRAVELERS (*)')
+    const {data: order, error} = await supabase
+        .from('ORDERS')
+        .select(
+            '*, ORDER_ACTIVITY (*), PAYMENTS_LOG (*), ORDER_PAYMENTS (*), ORDER_DETAILS(*), BUSINESS_CASES (*), ORDERING_PERSON (*, ACCOUNTS (*)), TRAVELERS (*)',
+        )
         .eq('id', orderId)
         .limit(1)
-        .single()
+        .single();
 
     if (error) {
         console.error(error);
@@ -38,21 +40,27 @@ export default defineEventHandler(async event => {
         });
     }
 
-    const productsFromPayments: OrderItem['products'] = order.ORDER_PAYMENTS.map(payment => ({
-        id: payment.id.toString(),
-        name: payment.external_id === 'per-adult' ? 'Dospelý' : 'Dieťa',
-        price: Number(payment.discounted_price || payment.price),
-        quantity: Number(payment.count),
-        total: (Number(payment.discounted_price) || Number(payment.price)) * Number(payment.count),
-    }))
+    const productsFromPayments: OrderItem['products'] =
+        order.ORDER_PAYMENTS.map(payment => ({
+            id: payment.id.toString(),
+            name: payment.external_id === 'per-adult' ? 'Dospelý' : 'Dieťa',
+            price: Number(payment.discounted_price || payment.price),
+            quantity: Number(payment.count),
+            total:
+                (Number(payment.discounted_price) || Number(payment.price)) *
+                Number(payment.count),
+        }));
 
-    const insuranceProduct: OrderItem['products'][0] | undefined = order.external_insurance_id ? {
-        id: order.external_insurance_id,
-        name: order.insurance || '',
-        price: order.insurance_price,
-        quantity: order.ORDER_DETAILS[0].adults || 0,
-        total: order.full_price,
-    } : undefined
+    const insuranceProduct: OrderItem['products'][0] | undefined =
+        order.external_insurance_id
+            ? {
+                  id: order.external_insurance_id,
+                  name: order.insurance || '',
+                  price: order.insurance_price,
+                  quantity: order.ORDER_DETAILS[0].adults || 0,
+                  total: order.full_price,
+              }
+            : undefined;
 
     const mappedData: OrderItem = {
         id: order.id.toString(),
@@ -60,7 +68,9 @@ export default defineEventHandler(async event => {
         paymentStatus: order.payment_status || 'pending',
         status: order.status,
         hotelData: {
-            id: order.ORDER_DETAILS[0].hotel_id?.toString() || order.ORDER_DETAILS[0].id?.toString(),
+            id:
+                order.ORDER_DETAILS[0].hotel_id?.toString() ||
+                order.ORDER_DETAILS[0].id?.toString(),
             name: order.ORDER_DETAILS[0].vacation_name || '',
             image: order.ORDER_DETAILS[0].vacation_thumbnail || '',
         },
@@ -69,7 +79,7 @@ export default defineEventHandler(async event => {
         businessCase: order.BUSINESS_CASES[0]?.id?.toString() || '',
         customer: {
             id: order.ORDERING_PERSON[0].id,
-            name:  `${order.ORDERING_PERSON[0].first_name || ''} ${order.ORDERING_PERSON[0].last_name || ''}`.trim(),
+            name: `${order.ORDERING_PERSON[0].first_name || ''} ${order.ORDERING_PERSON[0].last_name || ''}`.trim(),
             email: order.ORDERING_PERSON[0].email || '',
             phone: order.ORDERING_PERSON[0].phone || '',
             avatar: order.ORDERING_PERSON[0].ACCOUNTS?.avatar || '',
@@ -104,14 +114,17 @@ export default defineEventHandler(async event => {
                 type: 'pdf',
                 name: `Kontrakt-${order.ORDERING_PERSON[0].first_name}_${order.ORDERING_PERSON[0].last_name}.pdf`,
                 createdAt: order.created_at,
-                url: order.travel_office === 'hydrotour' ? `https://dev-holidayo-pdf-service.vercel.app/contract-hydrotour/${order.external_id}` :  `https://dev-holidayo-pdf-service.vercel.app/contract-dt/${order.session_id}`,
+                url:
+                    order.travel_office === 'hydrotour'
+                        ? `https://dev-holidayo-pdf-service.vercel.app/contract-hydrotour/${order.external_id}`
+                        : `https://dev-holidayo-pdf-service.vercel.app/contract-dt/${order.session_id}`,
             },
         ],
         activity: order.ORDER_ACTIVITY.map(activity => ({
             date: activity.created_at,
             message: activity.order_activity,
         })),
-    }
+    };
 
     if (insuranceProduct) {
         mappedData.products.push(insuranceProduct);
@@ -119,6 +132,5 @@ export default defineEventHandler(async event => {
 
     return {
         orderDetail: mappedData,
-    }
+    };
 });
-

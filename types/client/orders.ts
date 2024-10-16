@@ -33,21 +33,21 @@ export interface OrderItem extends OrderListItem {
         price: number;
         quantity: number;
         total: number;
-    }[]
+    }[];
     payments: {
         method: 'card' | 'unknown' | 'transfer';
-        status: 'success' | 'failed',
-        date: string,
-        vs: string,
-        amount: number,
-    }[],
-    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk'
-    travelers: Traveler[]
-    documents: Document[]
+        status: 'success' | 'failed';
+        date: string;
+        vs: string;
+        amount: number;
+    }[];
+    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk';
+    travelers: Traveler[];
+    documents: Document[];
     activity: {
         date: string;
         message: string;
-    }[]
+    }[];
 }
 
 export interface Document {
@@ -81,7 +81,7 @@ export const paymentLogsMethodsToLabel = {
     card: 'Kartou',
     unknown: 'Neznámy',
     transfer: 'Prevodom',
-}
+};
 
 export const statusToLabels = {
     active: 'Vybavuje sa',
@@ -177,7 +177,7 @@ export const travelOfficeMapping = {
         name: 'Hydrotour',
         logo: 'https://www.hydrotour.sk/favicon.ico',
         email: 'info@hydrotour.sk',
-        system: 'https://online.hydrotour.sk'
+        system: 'https://online.hydrotour.sk',
     },
     fischersk: {
         name: 'Fischer',
@@ -191,7 +191,7 @@ export const travelOfficeMapping = {
         email: 'info@kartago.sk',
         system: 'https://ube.fischer.cz/#/search/',
     },
-}
+};
 
 export const orderActivityToLabel = {
     placed: 'Objednávka vytvorená',
@@ -200,4 +200,4 @@ export const orderActivityToLabel = {
     payment_failed: 'Platba zlyhala',
     payment_succeeded: 'Platba úspešná',
     closed: 'Objednávka uzavretá',
-}
+};
