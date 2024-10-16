@@ -1,0 +1,32 @@
+{
+    "name": "nuxt-app",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "nuxt build",
+        "dev": "nuxt dev",
+        "generate": "nuxt generate",
+        "preview": "nuxt preview",
+        "typecheck": "nuxt typecheck",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix && prettier --write . && npm run typecheck",
+        "prettier": "prettier --write .",
+        "postinstall": "nuxt prepare"
+    },
+    "dependencies": {
+        "@nuxt/eslint": "0.6.0",
+        "@nuxtjs/supabase": "1.4.1",
+        "@nuxtjs/tailwindcss": "6.12.0",
+        "@tinymce/tinymce-vue": "6.0.1",
+        "daisyui": "4.12.10",
+        "eslint-config-prettier": "9.1.0",
+        "eslint-plugin-prettier": "5.2.1",
+        "nuxt": "^3.12.3",
+        "nuxt-svgo": "4.0.1",
+        "supabase": "1.4.1",
+        "vue": "latest"
+    },
+    "devDependencies": {
+        "@iconify/vue": "^4.1.2"
+    }
+}
