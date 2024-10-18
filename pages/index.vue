@@ -10,11 +10,21 @@
             <div class="flex justify-center gap-10 items-center">
                 <NuxtLink to="/orders">
                     <div
-                        class="text-center items-center flex flex-col gap-6 rounded-xl border border-gray-700 bg-gray-900 py-12 px-16"
+                        class="text-center items-center flex flex-col gap-6 rounded-xl border border-gray-700 bg-gray-900 py-12 w-64"
                     >
                         <Icon icon="noto:books" class="w-16 h-16" />
                         <h2 class="text-3xl text-white font-semibold">
-                            Orders
+                            Objednávky
+                        </h2>
+                    </div>
+                </NuxtLink>
+                <NuxtLink to="/customers">
+                    <div
+                        class="text-center items-center flex flex-col gap-6 rounded-xl border border-gray-700 bg-gray-900 py-12 w-64"
+                    >
+                        <Icon icon="noto:people-holding-hands" class="w-16 h-16" />
+                        <h2 class="text-3xl text-white font-semibold">
+                            Zákazníci
                         </h2>
                     </div>
                 </NuxtLink>

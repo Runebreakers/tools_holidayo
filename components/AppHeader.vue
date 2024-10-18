@@ -12,7 +12,10 @@
                         class="menu menu-horizontal text-base font-medium w-full justify-center"
                     >
                         <li>
-                            <NuxtLink to="/orders">Ordery</NuxtLink>
+                            <NuxtLink to="/orders">Objednávky</NuxtLink>
+                        </li>
+                        <li>
+                            <NuxtLink to="/customers">Zákazníci</NuxtLink>
                         </li>
                     </ul>
                     <div class="flex gap-4 items-center">
@@ -25,7 +28,7 @@
                                 type="checkbox"
                                 class="theme-controller"
                                 value="dark"
-                            />
+                            >
                             <Icon
                                 icon="heroicons:moon"
                                 class="w-6 h-6 swap-on fill-current"
@@ -39,7 +42,7 @@
                             <div class="w-8 h-8 rounded-full">
                                 <img
                                     src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                />
+                                >
                             </div>
                         </div>
                     </div>
