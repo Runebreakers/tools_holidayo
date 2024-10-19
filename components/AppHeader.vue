@@ -12,10 +12,28 @@
                         class="menu menu-horizontal text-base font-medium w-full justify-center"
                     >
                         <li>
-                            <NuxtLink to="/orders">Objednávky</NuxtLink>
+                            <NuxtLink
+                                :class="{ active: isActive('/orders') }"
+                                to="/orders"
+                            >
+                                Objednávky
+                            </NuxtLink>
                         </li>
                         <li>
-                            <NuxtLink to="/customers">Zákazníci</NuxtLink>
+                            <NuxtLink
+                                :class="{ active: isActive('/customers') }"
+                                to="/customers"
+                            >
+                                Zákazníci
+                            </NuxtLink>
+                        </li>
+                        <li>
+                            <NuxtLink
+                                :class="{ active: isActive('/business-cases') }"
+                                to="/business-cases"
+                            >
+                                Business cases
+                            </NuxtLink>
                         </li>
                     </ul>
                     <div class="flex gap-4 items-center">
@@ -52,6 +70,7 @@
     </div>
 </template>
 
+
 <script>
 import IconHolidayo from '~/assets/icons/icon-holidayo.svg';
 
@@ -60,6 +79,17 @@ const supabase = useSupabaseClient();
 export default {
     components: {
         IconHolidayo,
+    },
+    setup() {
+        const route = useRoute();
+
+        const isActive = (path) => {
+            return route.path === path;
+        };
+
+        return {
+            isActive,
+        };
     },
     methods: {
         async logout() {
