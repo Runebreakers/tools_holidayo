@@ -6,9 +6,11 @@
             <!-- Table Head -->
             <thead>
                 <tr>
+                    <th>Typ platby</th>
                     <th>Spôsob platby</th>
                     <th>Stav</th>
                     <th>Dátum úhrady</th>
+                    <th>Deadline</th>
                     <th>VS</th>
                     <th>Suma</th>
                     <th />
@@ -18,6 +20,17 @@
             <!-- Table Body -->
             <tbody>
                 <tr v-for="payment in payments" :key="payment.date">
+                    <td>
+                        <!-- namapovať -->
+                        <div
+                            class="rounded-full bg-info bg-opacity-10 h-8 w-8 flex items-center justify-center"
+                        >
+                            <Icon
+                                icon="tabler:circle-half-2"
+                                class="text-info h-6 w-6"
+                            />
+                        </div>
+                    </td>
                     <td>
                         <span class="font-semibold text-primary">{{
                             paymentLogsMethodsToLabel[payment.method] ||
@@ -39,6 +52,10 @@
                         </div>
                     </td>
                     <td>{{ formatDate(payment.date) }}</td>
+                    <td>
+                        <!-- namapovať -->
+                         10.12.2024
+                    </td>
                     <td>{{ payment.vs }}</td>
                     <td>{{ formatCurrency(payment.amount) }}</td>
                     <td>
@@ -46,7 +63,8 @@
                             class="btn btn-primary btn-sm"
                             @click="onPaymentToCK(payment)"
                         >
-                            Úhrada do CK
+                            <Icon icon="tabler:cash" class="w-5 h-5" />
+                            Úhrada CK
                         </button>
                     </td>
                 </tr>

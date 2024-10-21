@@ -74,11 +74,13 @@
                 <tbody>
                     <!-- Iterate over orders -->
                     <tr v-for="order in orders" :key="order.id">
-                        <td>
-                            <span class="text-primary font-semibold">{{
-                                order.id
-                            }}</span>
-                        </td>
+                        <NuxtLink :to="`/business-cases/${order.id}`">
+                            <td>
+                                <span class="text-primary font-semibold">{{
+                                    order.id
+                                }}</span>
+                            </td>
+                        </NuxtLink>
                         <td>
                             <div class="flex items-center gap-3">
                                 <div class="avatar">

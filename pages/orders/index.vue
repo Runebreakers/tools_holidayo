@@ -79,15 +79,17 @@
                                 <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
-                        <td>
-                            <span class="text-primary font-semibold">{{
-                                order.id
-                            }}</span>
-                            <br >
-                            <span class="text-sm opacity-50">{{
-                                order.date
-                            }}</span>
-                        </td>
+                        <NuxtLink :to="`/orders/${order.id}`">
+                            <td>
+                                <span class="text-primary font-semibold">{{
+                                    order.id
+                                }}</span>
+                                <br >
+                                <span class="text-sm opacity-50">{{
+                                    order.date
+                                }}</span>
+                            </td>
+                        </NuxtLink>
                         <td>
                             <div class="flex items-center gap-3">
                                 <div class="avatar">
