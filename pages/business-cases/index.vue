@@ -53,9 +53,9 @@
                     </option>
                 </select>
                 <!-- Add new button -->
-                <button class="btn btn-primary btn-sm">
-                    Nový business case
-                </button>
+                 <div>
+                    <NewBusinessCaseDrawer />
+                 </div>
             </div>
             <table class="table">
                 <!-- Table Head -->

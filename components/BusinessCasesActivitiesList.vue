@@ -4,7 +4,7 @@
             <div class="card-title p-6 pb-4 flex items-center justify-between">
                 Posledné aktivity
                 <div class="flex items-center gap-2">
-                    <button class="btn btn-sm "><Icon icon="tabler:plus" class="w-4 h-4"/>aktivita</button>
+                    <ModalNewActivity/>
                     <button class="btn btn-sm "><Icon icon="tabler:calendar-plus" class="w-4 h-4"/>udalosť</button>
                     <button class="btn btn-sm "><Icon icon="tabler:mail-forward" class="w-4 h-4"/>email</button>
                 </div>
@@ -52,7 +52,7 @@
                             </div>
                         </td>
                         <td>
-                            <span class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
+                            <span class="text-sm flex gap-2 items-center">Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
                         </td>
                         <th>
                             <button class="btn btn-ghost btn-sm px-2"><Icon icon="tabler:dots-vertical" class="w-5 h-5"/></button>
@@ -86,7 +86,7 @@
                             </div>
                         </td>
                         <td>
-                            <span class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet. Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
+                            <span class="text-sm flex gap-2 items-center">Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet. Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
                         </td>
                         <th>
                             <button class="btn btn-ghost btn-sm px-2"><Icon icon="tabler:dots-vertical" class="w-5 h-5"/></button>
@@ -124,7 +124,7 @@
                             </div>
                         </td>
                         <td>
-                            <span class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet. Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
+                            <span class="text-sm flex gap-2 items-center"><Icon icon="tabler:paperclip" class="text-primary w-4 h-4"/>Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet. Lorem ipsum dolor sit amet, consectetur adipiscing elitlor sit amet.</span>    
                         </td>
                         <th>
                             <button class="btn btn-ghost btn-sm px-2"><Icon icon="tabler:dots-vertical" class="w-5 h-5"/></button>

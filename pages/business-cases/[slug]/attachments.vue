@@ -21,7 +21,7 @@
                                 <Icon icon="tabler:upload" class="w-10 h-10" />
                             </div>
                             <span class="flex items-center space-x-2">
-                                <span class="font-medium text-gray-300">
+                                <span class="font-medium text-gray-500">
                                     Sem presuňte súbory alebo ich nahrajte
                                     <span class="text-primary underline">kliknutím</span>
                                 </span>
