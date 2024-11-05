@@ -24,6 +24,9 @@
                 <OrderDocumentsList :documents="order.documents" />
             </div>
             <div id="right-side" class="flex flex-col gap-6">
+                <OrderDetailVacationDetail
+                    :hotel-data="order.hotelData"
+                />
                 <!-- CustomerDetail -->
                 <div class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
                     <h3 class="font-semibold">Zákazník (objednávateľ)</h3>
