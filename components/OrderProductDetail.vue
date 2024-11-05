@@ -79,8 +79,10 @@
                     </div>
                 </div>
                 <div>
-                    <div class="font-bold">{{ hotelData.name }}</div>
-                    <div class="text-sm opacity-50">ID: {{ hotelData.id }}</div>
+                    <div class="font-bold">#{{ hotelData.id }}: {{ hotelData.name }}</div>
+                    <div class="text-sm">📆 24.01.2024 - 04.02.2024</div>
+                    <div class="text-sm">🛏️ Dvojlôžková izba s výhľadom na more 2+1</div>
+                    <div class="text-sm">🍴 All Inclusive</div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-1 gap-x-6 w-fit">
