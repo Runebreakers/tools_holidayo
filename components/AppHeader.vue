@@ -13,7 +13,7 @@
                     >
                         <li>
                             <NuxtLink
-                                :class="{ active: isActive('/orders') }"
+                                :class="{active: isActive('/orders')}"
                                 to="/orders"
                             >
                                 Objednávky
@@ -21,7 +21,7 @@
                         </li>
                         <li>
                             <NuxtLink
-                                :class="{ active: isActive('/customers') }"
+                                :class="{active: isActive('/customers')}"
                                 to="/customers"
                             >
                                 Zákazníci
@@ -29,7 +29,7 @@
                         </li>
                         <li>
                             <NuxtLink
-                                :class="{ active: isActive('/business-cases') }"
+                                :class="{active: isActive('/business-cases')}"
                                 to="/business-cases"
                             >
                                 Business cases
@@ -46,7 +46,7 @@
                                 type="checkbox"
                                 class="theme-controller"
                                 value="dark"
-                            >
+                            />
                             <Icon
                                 icon="heroicons:moon"
                                 class="w-6 h-6 swap-on fill-current"
@@ -60,7 +60,7 @@
                             <div class="w-8 h-8 rounded-full">
                                 <img
                                     src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                >
+                                />
                             </div>
                         </div>
                     </div>
@@ -69,7 +69,6 @@
         </div>
     </div>
 </template>
-
 
 <script>
 import IconHolidayo from '~/assets/icons/icon-holidayo.svg';
@@ -83,7 +82,7 @@ export default {
     setup() {
         const route = useRoute();
 
-        const isActive = (path) => {
+        const isActive = path => {
             return route.path === path;
         };
 

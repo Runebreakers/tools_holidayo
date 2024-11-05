@@ -10,7 +10,11 @@
 
             <div class="flex gap-2">
                 <div :class="['badge', paymentStatusColorClass]">
-                    {{ paymentStatusLabel }}
+                    {{
+                        orderStatus === 'canceled'
+                            ? 'Zrušená'
+                            : paymentStatusLabel
+                    }}
                 </div>
                 <div class="badge badge-primary">Odoslané do CK</div>
             </div>
@@ -25,10 +29,13 @@
                     name="order-status"
                     class="select select-bordered select-sm"
                     :class="statusColorClass"
+                    :disabled="orderStatus === 'canceled'"
                     @change="$emit('status-change', selectedStatus)"
                 >
                     <option
-                        v-for="(label, status) in statusToLabels"
+                        v-for="(
+                            label, status
+                        ) in statusToLabelsWithoutCancellationRequested"
                         :key="status"
                         :value="status"
                     >
@@ -111,15 +118,10 @@ const props = defineProps<{
     subtotal: string;
     tax: string;
     price: string;
-    hotelData: {
-        id: string | number;
-        name: string;
-        image: string;
-    };
 }>();
 
 // Emit Event Definition
-defineEmits<{
+const emits = defineEmits<{
     (e: 'status-change', newStatus: OrderItem['status']): void;
 }>();
 
@@ -140,7 +142,17 @@ const paymentStatusLabel = computed(() => {
 });
 
 const paymentStatusColorClass = computed(() => {
-    return paymentStatusToColor[props.paymentStatus]?.badge || 'badge-primary';
+    return props.orderStatus === 'canceled'
+        ? 'badge-error'
+        : paymentStatusToColor[props.paymentStatus]?.badge || 'badge-primary';
+});
+
+const statusToLabelsWithoutCancellationRequested = computed(() => {
+    return Object.fromEntries(
+        Object.entries(statusToLabels).filter(
+            ([status]) => status !== 'cancelation_requested',
+        ),
+    );
 });
 
 // Watch for changes in selectedStatus
@@ -149,5 +161,7 @@ watch(selectedStatus, newStatus => {
     // Emit the status-change event to the parent component
     // This allows the parent to handle status updates (e.g., saving to the database)
     // The @change event on the select element also handles this
+
+    emits('status-change', newStatus);
 });
 </script>

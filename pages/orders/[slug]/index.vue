@@ -1,15 +1,16 @@
 <template>
     <div class="container mx-auto flex flex-col gap-8">
-        <Breadcrumbs title="Detail Objednávky" />
+        <Breadcrumbs
+            :title="`Detail Objednávky - ${order?.sessionId || 'Načítavam...'}`"
+        />
         <div v-if="order" class="grid grid-cols-[3fr_1fr] gap-x-6">
             <div id="left-side" class="flex flex-col gap-6">
                 <!-- Use the OrderProductDetail Component -->
                 <OrderProductDetail
-                    :order-id="order.id"
+                    :order-id="order.bookingCode"
                     :order-date="order.date"
                     :payment-status="order.paymentStatus"
                     :order-status="order.status"
-                    :hotel-data="order.hotelData"
                     :products="order.products"
                     :subtotal="''"
                     :tax="''"
@@ -24,9 +25,7 @@
                 <OrderDocumentsList :documents="order.documents" />
             </div>
             <div id="right-side" class="flex flex-col gap-6">
-                <OrderDetailVacationDetail
-                    :hotel-data="order.hotelData"
-                />
+                <OrderDetailVacationDetail :hotel-data="order.hotelData" />
                 <!-- CustomerDetail -->
                 <div class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
                     <h3 class="font-semibold">Zákazník (objednávateľ)</h3>
@@ -39,7 +38,7 @@
                                         'https://avatar.iran.liara.run/public/37'
                                     "
                                     alt="Avatar"
-                                >
+                                />
                             </div>
                         </div>
                         <div>
@@ -93,7 +92,7 @@
                                 <img
                                     :src="travelOfficeData.logo"
                                     alt="Avatar"
-                                >
+                                />
                             </div>
                         </div>
                         <div>
@@ -147,7 +146,7 @@
                                     }}
                                 </div>
                             </div>
-                            <hr >
+                            <hr />
                         </li>
                     </ul>
                 </div>
@@ -179,6 +178,7 @@ import {
     orderActivityToLabel,
 } from '~/types/client/orders';
 import {Icon} from '@iconify/vue';
+import {toast} from '@steveyuowo/vue-hot-toast';
 
 // Sample Order Data (Replace with actual data fetching)
 const order = ref<OrderItem | null>();
@@ -203,20 +203,41 @@ const onPaymentToCK = (payment: OrderItem['payments'][0]) => {
 
 // Handle Status Change
 const onStatusChange = async (newStatus: OrderItem['status']) => {
+    console.log('Status change triggered:', newStatus);
     if (!order.value) return;
+    if (order.value.status === newStatus) return;
     // Update the order status
-    order.value.status = newStatus;
-    // Perform any additional actions (e.g., save to database)
-    // await saveOrderStatus(order.value.id, newStatus);
+
+    const response = await $fetch(
+        `/api/orders/${order.value.bookingCode}/status`,
+        {
+            method: 'PUT',
+            body: {
+                status: newStatus,
+                session_id: order.value.sessionId,
+            },
+        },
+    );
+
+    if (response.statusCode === 200) {
+        // Show success toast
+        toast.success('Stav objednávky bol úspešne zmenený.', {
+            position: 'bottom-center',
+        });
+        // order.value.status = newStatus;
+    } else {
+        // Show error toast
+        toast.error('Nastala chyba pri zmene stavu objednávky.', {
+            position: 'bottom-center',
+        });
+    }
 };
 
 const fetchOrderById = async () => {
-    // Fetch order data from API
     const response = await $fetch(`/api/orders/${slug}`);
     order.value = response.orderDetail;
 };
 
-// Fetch Order Data on Mount (Replace with actual API call)
 onMounted(async () => {
     // Fetch order data from API
     await fetchOrderById();

@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -57,7 +57,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <th>Objednávka</th>
@@ -76,17 +76,17 @@
                     <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
-                        <NuxtLink :to="`/orders/${order.id}`">
+                        <NuxtLink :to="`/orders/${order.bookingCode}`">
                             <td>
                                 <span class="text-primary font-semibold">{{
-                                    order.id
+                                    order.bookingCode
                                 }}</span>
-                                <br >
+                                <br />
                                 <span class="text-sm opacity-50">{{
-                                    order.date
+                                    dayjs(order.date).format('DD.MM.YYYY hh:mm')
                                 }}</span>
                             </td>
                         </NuxtLink>
@@ -100,7 +100,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>
@@ -233,6 +233,10 @@ import {
     statusToColor,
     paymentStatusToColor,
 } from '~/types/client/orders';
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+
+dayjs.extend(customParseFormat);
 
 const orders = ref<OrderListItem[]>([]);
 const page = ref(1);

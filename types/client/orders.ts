@@ -18,6 +18,7 @@ export interface OrderListItem {
         | 'deposit_paid'
         | 'needs_extra_attention';
     price: string;
+    bookingCode: number;
 }
 
 export interface OrderItem extends OrderListItem {
@@ -26,6 +27,10 @@ export interface OrderItem extends OrderListItem {
         id: string;
         name: string;
         image: string;
+        roomType: string;
+        startDate: string;
+        endDate: string;
+        catering: string;
     };
     products: {
         id: string;
@@ -48,6 +53,7 @@ export interface OrderItem extends OrderListItem {
         date: string;
         message: string;
     }[];
+    sessionId: string;
 }
 
 export interface Document {
@@ -90,6 +96,8 @@ export const statusToLabels = {
     draft: 'Návrh',
     cancelation_requested: 'Žiadosť o stornovanie',
 };
+
+export type OrderStatus = keyof typeof statusToLabels;
 
 export const paymentStatusToLabels = {
     failed: 'Zlyhalo',
@@ -181,13 +189,13 @@ export const travelOfficeMapping = {
     },
     fischersk: {
         name: 'Fischer',
-        logo: 'https://www.fischer.sk/favicon.ico',
+        logo: 'https://www.fischer.cz/favicon.ico',
         email: 'info@fischer.sk',
         system: 'https://ube.fischer.cz/#/search/',
     },
     kartagosk: {
         name: 'Kartago',
-        logo: 'https://www.kartago.sk/favicon.ico',
+        logo: 'https://www.kartago.sk/KartagoSK/media/KartagoSK/logo/KartagoSK_favicon.svg',
         email: 'info@kartago.sk',
         system: 'https://ube.fischer.cz/#/search/',
     },

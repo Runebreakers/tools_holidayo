@@ -54,7 +54,7 @@
                     <td>{{ formatDate(payment.date) }}</td>
                     <td>
                         <!-- namapovať -->
-                         10.12.2024
+                        10.12.2024
                     </td>
                     <td>{{ payment.vs }}</td>
                     <td>{{ formatCurrency(payment.amount) }}</td>

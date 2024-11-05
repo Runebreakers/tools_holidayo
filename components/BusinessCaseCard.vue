@@ -7,28 +7,41 @@
                         <div class="flex gap-4 justify-between items-center">
                             <div class="flex items-center gap-1">
                                 <span class="font-medium text-lg">#BC0293</span>
-                                <Icon icon="heroicons:link-16-solid" class="text-primary h-4 w-4"/>
-                                <NuxtLink class="badge badge-primary" to="#">#BC0298</NuxtLink>
+                                <Icon
+                                    icon="heroicons:link-16-solid"
+                                    class="text-primary h-4 w-4"
+                                />
+                                <NuxtLink class="badge badge-primary" to="#"
+                                    >#BC0298</NuxtLink
+                                >
                             </div>
-                            <div class="bg-base-200 px-2 py-1 rounded-lg text-xs text-gray-500">
+                            <div
+                                class="bg-base-200 px-2 py-1 rounded-lg text-xs text-gray-500"
+                            >
                                 Zákazník: 19282
                             </div>
                         </div>
                         <div class="flex justify-center">
-                            <h2 class="card-title font-semibold">Jožko Mrkvička</h2>
+                            <h2 class="card-title font-semibold">
+                                Jožko Mrkvička
+                            </h2>
                         </div>
-                        <select class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]">
+                        <select
+                            class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]"
+                        >
                             <option selected>Ukončené</option>
                             <option>Han Solo</option>
                             <option>Greedo</option>
                         </select>
                     </div>
-                    <div class="bg-base-content/10 mx-1 h-px"/>
+                    <div class="bg-base-content/10 mx-1 h-px" />
                     <div class="space-y-4">
                         <span class="text-sm opacity-50">KONTAKTNÉ ÚDAJE</span>
                         <div class="space-y-3">
                             <div class="flex gap-2 items-center">
-                                <span class="font-semibold">Meno a Priezvisko:</span>
+                                <span class="font-semibold"
+                                    >Meno a Priezvisko:</span
+                                >
                                 <span>Jožko Mrkvička</span>
                             </div>
                             <div class="flex gap-2 items-center">
@@ -43,59 +56,130 @@
                     </div>
                     <div class="justify-center flex">
                         <!-- You can open the modal using ID.showModal() method -->
-                        <button class="btn btn-primary" onclick="my_modal_4.showModal()">Upraviť</button>
+                        <button
+                            class="btn btn-primary"
+                            onclick="my_modal_4.showModal()"
+                        >
+                            Upraviť
+                        </button>
                         <dialog id="my_modal_4" class="modal">
-                            <div class="modal-box w-11/12 max-4xl text-center px-14 py-10">
-                                <h3 class="text-2xl font-bold">Jožko Mrkvička</h3>
+                            <div
+                                class="modal-box w-11/12 max-4xl text-center px-14 py-10"
+                            >
+                                <h3 class="text-2xl font-bold">
+                                    Jožko Mrkvička
+                                </h3>
 
                                 <!-- First name and Last name -->
-                                <div class="mt-6 flex gap-4 justify-between items-center">
+                                <div
+                                    class="mt-6 flex gap-4 justify-between items-center"
+                                >
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
-                                        <span class="label-text">Meno</span>
+                                            <span class="label-text">Meno</span>
                                         </div>
-                                        <input type="text" placeholder="" class="input input-md input-bordered w-full max-w-xs" >
+                                        <input
+                                            type="text"
+                                            placeholder=""
+                                            class="input input-md input-bordered w-full max-w-xs"
+                                        />
                                     </label>
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
-                                        <span class="label-text">Priezvisko</span>
+                                            <span class="label-text"
+                                                >Priezvisko</span
+                                            >
                                         </div>
-                                        <input type="text" placeholder="" class="input input-md input-bordered w-full max-w-xs" >
+                                        <input
+                                            type="text"
+                                            placeholder=""
+                                            class="input input-md input-bordered w-full max-w-xs"
+                                        />
                                     </label>
                                 </div>
-                    
-                            <!-- Email Fields -->
-                                <div v-for="(email, index) in emails" :key="`email-${index}`" class="flex gap-4 justify-between items-end">
+
+                                <!-- Email Fields -->
+                                <div
+                                    v-for="(email, index) in emails"
+                                    :key="`email-${index}`"
+                                    class="flex gap-4 justify-between items-end"
+                                >
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
-                                            <span class="label-text">Email</span>
+                                            <span class="label-text"
+                                                >Email</span
+                                            >
                                         </div>
-                                        <input v-model="email.value" type="text" placeholder="" class="input input-md input-bordered w-full max-w-xs" >
+                                        <input
+                                            v-model="email.value"
+                                            type="text"
+                                            placeholder=""
+                                            class="input input-md input-bordered w-full max-w-xs"
+                                        />
                                     </label>
                                     <div class="flex gap-2">
-                                        <button v-if="emails.length > 1" class="remove-email p-4 bg-error/5 rounded-xl text-error h-full w-auto" @click="removeEmail(index)">
-                                            <Icon icon="tabler:minus" class="w-5 h-5" />
+                                        <button
+                                            v-if="emails.length > 1"
+                                            class="remove-email p-4 bg-error/5 rounded-xl text-error h-full w-auto"
+                                            @click="removeEmail(index)"
+                                        >
+                                            <Icon
+                                                icon="tabler:minus"
+                                                class="w-5 h-5"
+                                            />
                                         </button>
-                                        <button v-if="index === emails.length - 1" class="add-email p-4 bg-primary/5 rounded-xl text-primary h-full w-auto" @click="addEmail">
-                                            <Icon icon="tabler:plus" class="w-5 h-5" />
+                                        <button
+                                            v-if="index === emails.length - 1"
+                                            class="add-email p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
+                                            @click="addEmail"
+                                        >
+                                            <Icon
+                                                icon="tabler:plus"
+                                                class="w-5 h-5"
+                                            />
                                         </button>
                                     </div>
                                 </div>
 
                                 <!-- Telephone Fields -->
-                                <div v-for="(tel, index) in tels" :key="`tel-${index}`" class="flex gap-4 justify-between items-end">
+                                <div
+                                    v-for="(tel, index) in tels"
+                                    :key="`tel-${index}`"
+                                    class="flex gap-4 justify-between items-end"
+                                >
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
-                                            <span class="label-text">Tel. číslo</span>
+                                            <span class="label-text"
+                                                >Tel. číslo</span
+                                            >
                                         </div>
-                                        <input v-model="tel.value" type="text" placeholder="" class="input input-md input-bordered w-full max-w-xs" >
+                                        <input
+                                            v-model="tel.value"
+                                            type="text"
+                                            placeholder=""
+                                            class="input input-md input-bordered w-full max-w-xs"
+                                        />
                                     </label>
                                     <div class="flex gap-2">
-                                        <button v-if="tels.length > 1" class="remove-tel p-4 bg-error/5 rounded-xl text-error h-full w-auto" @click="removeTel(index)">
-                                            <Icon icon="tabler:minus" class="w-5 h-5" />
+                                        <button
+                                            v-if="tels.length > 1"
+                                            class="remove-tel p-4 bg-error/5 rounded-xl text-error h-full w-auto"
+                                            @click="removeTel(index)"
+                                        >
+                                            <Icon
+                                                icon="tabler:minus"
+                                                class="w-5 h-5"
+                                            />
                                         </button>
-                                        <button v-if="index === tels.length - 1" class="add-tel p-4 bg-primary/5 rounded-xl text-primary h-full w-auto" @click="addTel">
-                                            <Icon icon="tabler:plus" class="w-5 h-5" />
+                                        <button
+                                            v-if="index === tels.length - 1"
+                                            class="add-tel p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
+                                            @click="addTel"
+                                        >
+                                            <Icon
+                                                icon="tabler:plus"
+                                                class="w-5 h-5"
+                                            />
                                         </button>
                                     </div>
                                 </div>
@@ -103,9 +187,13 @@
                                 <!-- Agent selector -->
                                 <div class="form-control w-full">
                                     <label class="label">
-                                        <span class="label-text">Realizuje aggent</span>
+                                        <span class="label-text"
+                                            >Realizuje aggent</span
+                                        >
                                     </label>
-                                    <select class="select select-bordered w-full">
+                                    <select
+                                        class="select select-bordered w-full"
+                                    >
                                         <option selected>Martin Uhrin</option>
                                         <option>Beata Hricová</option>
                                         <option>Peter Strnisko</option>
@@ -115,35 +203,62 @@
 
                                 <!-- Connected BC -->
                                 <div class="form-control w-full mt-4">
-                                    <button class="connection flex gap-2 items-center" @click="showSelector = true">
-                                        <Icon icon="heroicons:link-16-solid" class="text-primary h-4 w-4"/>
+                                    <button
+                                        class="connection flex gap-2 items-center"
+                                        @click="showSelector = true"
+                                    >
+                                        <Icon
+                                            icon="heroicons:link-16-solid"
+                                            class="text-primary h-4 w-4"
+                                        />
                                         Prepojiť s iným biznis prípadom
                                     </button>
 
                                     <!-- Show selector and remove button when connection is made -->
-                                    <div v-if="showSelector" class="mt-4 space-y-4">
+                                    <div
+                                        v-if="showSelector"
+                                        class="mt-4 space-y-4"
+                                    >
                                         <div class="flex gap-4 items-center">
-                                            <select class="select select-bordered w-full">
-                                                <option>Vyberte biznis prípad</option>
+                                            <select
+                                                class="select select-bordered w-full"
+                                            >
+                                                <option>
+                                                    Vyberte biznis prípad
+                                                </option>
                                                 <option>#BC0294</option>
                                                 <option>#BC0295</option>
                                                 <option>#BC0296</option>
                                             </select>
-                                            <button class="remove-connection p-4 bg-error/5 rounded-xl text-error h-full w-auto" @click="removeConnection">
-                                                <Icon icon="tabler:minus" class="w-5 h-5" />
+                                            <button
+                                                class="remove-connection p-4 bg-error/5 rounded-xl text-error h-full w-auto"
+                                                @click="removeConnection"
+                                            >
+                                                <Icon
+                                                    icon="tabler:minus"
+                                                    class="w-5 h-5"
+                                                />
                                             </button>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Poznámka k prepojeniu (Note for connection) -->
-                                <label v-if="showSelector" class="form-control w-full mt-4">
-                                        <textarea class="textarea textarea-bordered w-full" placeholder="Poznámka k prepojeniu"/>
+                                <label
+                                    v-if="showSelector"
+                                    class="form-control w-full mt-4"
+                                >
+                                    <textarea
+                                        class="textarea textarea-bordered w-full"
+                                        placeholder="Poznámka k prepojeniu"
+                                    />
                                 </label>
 
-                                 <!-- actions -->
+                                <!-- actions -->
                                 <div class="modal-action">
-                                    <button class="btn btn-primary">Uložiť</button>
+                                    <button class="btn btn-primary">
+                                        Uložiť
+                                    </button>
                                     <form method="dialog">
                                         <!-- if there is a button, it will close the modal -->
                                         <button class="btn">Close</button>
@@ -153,7 +268,7 @@
                         </dialog>
                     </div>
                 </div>
-            </div>   
+            </div>
         </div>
 
         <div class="card bg-base-100 card-bordered">
@@ -163,22 +278,46 @@
                 <!-- Editing mode -->
                 <div v-if="editNoteMode" class="edit-note">
                     <div class="mt-4">
-                        <textarea v-model="noteText" class="textarea h-32 textarea-bordered w-full text-sm"/>
+                        <textarea
+                            v-model="noteText"
+                            class="textarea h-32 textarea-bordered w-full text-sm"
+                        />
                     </div>
                     <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-primary btn-sm gap-1 px-2" @click="saveNote">Uložiť</button>
-                        <button class="btn btn-ghost btn-sm gap-1 px-2" @click="cancelEdit">Zrušiť</button>
+                        <button
+                            class="btn btn-primary btn-sm gap-1 px-2"
+                            @click="saveNote"
+                        >
+                            Uložiť
+                        </button>
+                        <button
+                            class="btn btn-ghost btn-sm gap-1 px-2"
+                            @click="cancelEdit"
+                        >
+                            Zrušiť
+                        </button>
                     </div>
                 </div>
 
                 <!-- New note mode -->
                 <div v-else-if="newNoteMode" class="new-note">
                     <div class="mt-4">
-                        <textarea v-model="newNoteText" class="textarea h-32 textarea-bordered w-full" placeholder="New note..."/>
+                        <textarea
+                            v-model="newNoteText"
+                            class="textarea h-32 textarea-bordered w-full"
+                            placeholder="New note..."
+                        />
                     </div>
                     <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-primary btn-sm gap-1 px-2">Uložiť</button>
-                        <button class="btn btn-ghost btn-sm gap-1 px-2" @click="cancelNewNote">Zrušiť</button>
+                        <button class="btn btn-primary btn-sm gap-1 px-2">
+                            Uložiť
+                        </button>
+                        <button
+                            class="btn btn-ghost btn-sm gap-1 px-2"
+                            @click="cancelNewNote"
+                        >
+                            Zrušiť
+                        </button>
                     </div>
                 </div>
 
@@ -186,9 +325,17 @@
                 <div v-else class="swap-note">
                     <div class="mt-4 flex items-center justify-between w-full">
                         <p class="text-gray-500">Martin Uhrin</p>
-                        <p class="text-sm text-gray-500 text-end">17.02.2024 11:40</p>
-                        <button class="btn btn-ghost btn-sm gap-1 px-2" @click="editNote">
-                            <Icon icon="tabler:edit" class="text-primary h-4 w-4"/>
+                        <p class="text-sm text-gray-500 text-end">
+                            17.02.2024 11:40
+                        </p>
+                        <button
+                            class="btn btn-ghost btn-sm gap-1 px-2"
+                            @click="editNote"
+                        >
+                            <Icon
+                                icon="tabler:edit"
+                                class="text-primary h-4 w-4"
+                            />
                         </button>
                     </div>
                     <div class="mt-4">
@@ -196,27 +343,34 @@
                     </div>
                     <div class="mt-4 items-center flex justify-between">
                         <button class="btn btn-ghost btn-sm gap-1 px-2">
-                            <Icon icon="tabler:arrow-back-up" class="h-4 w-4"/>Zobraziť predošlú
+                            <Icon
+                                icon="tabler:arrow-back-up"
+                                class="h-4 w-4"
+                            />Zobraziť predošlú
                         </button>
-                        <button class="btn btn-ghost btn-sm gap-1 px-2" @click="createNewNote">
-                            <Icon icon="tabler:plus" class="h-4 w-4"/>Nová poznámka
+                        <button
+                            class="btn btn-ghost btn-sm gap-1 px-2"
+                            @click="createNewNote"
+                        >
+                            <Icon icon="tabler:plus" class="h-4 w-4" />Nová
+                            poznámka
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-
-
     </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import {ref} from 'vue';
 
 // States to manage the note modes and note texts
 const editNoteMode = ref(false);
 const newNoteMode = ref(false);
-const noteText = ref('Some quick example text to build on the card title and make up the bulk of the card\'s content.');
+const noteText = ref(
+    "Some quick example text to build on the card title and make up the bulk of the card's content.",
+);
 const newNoteText = ref('');
 
 // Function to handle editing an existing note
@@ -243,31 +397,31 @@ const cancelNewNote = () => {
 };
 
 // Initialize email and telephone fields with a default empty field
-const emails = ref([{ value: '' }]);
-const tels = ref([{ value: '' }]);
+const emails = ref([{value: ''}]);
+const tels = ref([{value: ''}]);
 
 // Function to add a new email field
 const addEmail = () => {
-  emails.value.push({ value: '' });
+    emails.value.push({value: ''});
 };
 
 // Function to remove an email field
-const removeEmail = (index) => {
-  if (emails.value.length > 1) {
-    emails.value.splice(index, 1);
-  }
+const removeEmail = index => {
+    if (emails.value.length > 1) {
+        emails.value.splice(index, 1);
+    }
 };
 
 // Function to add a new telephone field
 const addTel = () => {
-  tels.value.push({ value: '' });
+    tels.value.push({value: ''});
 };
 
 // Function to remove a telephone field
-const removeTel = (index) => {
-  if (tels.value.length > 1) {
-    tels.value.splice(index, 1);
-  }
+const removeTel = index => {
+    if (tels.value.length > 1) {
+        tels.value.splice(index, 1);
+    }
 };
 
 // Ref to track when to show the selector field
@@ -275,7 +429,6 @@ const showSelector = ref(false);
 
 // Function to remove the connection and hide the selector field
 const removeConnection = () => {
-  showSelector.value = false;
+    showSelector.value = false;
 };
-
 </script>

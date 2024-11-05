@@ -67,7 +67,9 @@ export default defineEventHandler(async event => {
     }
 
     // Apply pagination
-    supabaseQuery = supabaseQuery.range(from, to);
+    supabaseQuery = supabaseQuery
+        .order('created_at', {ascending: false})
+        .range(from, to);
 
     // Execute the query
     const {data, error, count} = await supabaseQuery;
@@ -101,6 +103,7 @@ export default defineEventHandler(async event => {
             ((order.full_price || 0) + (order.insurance_price || 0)).toFixed(
                 2,
             ) || '',
+        bookingCode: order.booking_code!,
     }));
 
     return {

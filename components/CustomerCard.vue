@@ -5,7 +5,9 @@
                 <div class="mt-8 space-y-4 text-center">
                     <div class="avatar">
                         <div class="w-24 rounded-xl">
-                            <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" >
+                            <img
+                                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                            />
                         </div>
                     </div>
                     <div class="flex flex-col items-center gap-2">
@@ -24,7 +26,9 @@
                             </div>
                             <div class="flex flex-col items-start">
                                 <span class="font-semibold">3</span>
-                                <span class="text-sm text-gray-500">Objednávky</span>
+                                <span class="text-sm text-gray-500"
+                                    >Objednávky</span
+                                >
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
@@ -38,25 +42,31 @@
                             </div>
                             <div class="flex flex-col items-start">
                                 <span class="font-semibold">12 378 €</span>
-                                <span class="text-sm text-gray-500">Spotreba</span>
+                                <span class="text-sm text-gray-500"
+                                    >Spotreba</span
+                                >
                             </div>
                         </div>
-                    </div>    
+                    </div>
                 </div>
-                <div class="bg-base-content/10 mx-1 h-px"/>
+                <div class="bg-base-content/10 mx-1 h-px" />
                 <div class="space-y-4">
                     <span class="text-sm opacity-50">DETAILY</span>
                     <div class="space-y-3">
                         <div class="flex gap-2 items-center">
                             <span class="font-semibold">Status:</span>
                             <div class="badge badge-success">Aktívny</div>
-                            <div class="rounded-full bg-success bg-opacity-20 h-7 w-7 flex items-center justify-center">
+                            <div
+                                class="rounded-full bg-success bg-opacity-20 h-7 w-7 flex items-center justify-center"
+                            >
                                 <Icon
                                     icon="heroicons:globe-alt"
                                     class="text-success h-5 w-5"
                                 />
                             </div>
-                            <div class="rounded-full bg-neutral-content bg-opacity-20 h-7 w-7 flex items-center justify-center">
+                            <div
+                                class="rounded-full bg-neutral-content bg-opacity-20 h-7 w-7 flex items-center justify-center"
+                            >
                                 <Icon
                                     icon="heroicons:device-phone-mobile-20-solid"
                                     class="text-gray-400 h-5 w-5"
@@ -81,6 +91,6 @@
                     <div class="btn btn-primary">Upraviť</div>
                 </div>
             </div>
-        </div>   
+        </div>
     </div>
 </template>

@@ -3,13 +3,14 @@
 import {serverSupabaseClient} from '#supabase/server';
 import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
+import {getPdfServiceUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseClient<Database>(event);
 
-    const orderId = getRouterParam(event, 'id');
+    const bookingCode = getRouterParam(event, 'booking_code');
 
-    if (!orderId) {
+    if (!bookingCode) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Missing order ID',
@@ -21,7 +22,7 @@ export default defineEventHandler(async event => {
         .select(
             '*, ORDER_ACTIVITY (*), PAYMENTS_LOG (*), ORDER_PAYMENTS (*), ORDER_DETAILS(*), BUSINESS_CASES (*), ORDERING_PERSON (*, ACCOUNTS (*)), TRAVELERS (*)',
         )
-        .eq('id', orderId)
+        .eq('booking_code', bookingCode)
         .limit(1)
         .single();
 
@@ -73,20 +74,24 @@ export default defineEventHandler(async event => {
                 order.ORDER_DETAILS[0].id?.toString(),
             name: order.ORDER_DETAILS[0].vacation_name || '',
             image: order.ORDER_DETAILS[0].vacation_thumbnail || '',
+            roomType: order.ORDER_DETAILS[0].room_type || '',
+            startDate: order.ORDER_DETAILS[0].date_from || '',
+            endDate: order.ORDER_DETAILS[0].date_to || '',
+            catering: order.ORDER_DETAILS[0].catering || '',
         },
         products: productsFromPayments,
         price: (order.full_price + order.insurance_price).toString(),
         businessCase: order.BUSINESS_CASES[0]?.id?.toString() || '',
         customer: {
-            id: order.ORDERING_PERSON[0].id,
-            name: `${order.ORDERING_PERSON[0].first_name || ''} ${order.ORDERING_PERSON[0].last_name || ''}`.trim(),
-            email: order.ORDERING_PERSON[0].email || '',
-            phone: order.ORDERING_PERSON[0].phone || '',
-            avatar: order.ORDERING_PERSON[0].ACCOUNTS?.avatar || '',
-            street: order.ORDERING_PERSON[0].street || '',
-            zip: order.ORDERING_PERSON[0].zip || '',
-            city: order.ORDERING_PERSON[0].city || '',
-            country: order.ORDERING_PERSON[0].country || '',
+            id: order.ORDERING_PERSON[0]?.id,
+            name: `${order.ORDERING_PERSON[0]?.first_name || ''} ${order.ORDERING_PERSON[0]?.last_name || ''}`.trim(),
+            email: order.ORDERING_PERSON[0]?.email || '',
+            phone: order.ORDERING_PERSON[0]?.phone || '',
+            avatar: order.ORDERING_PERSON[0]?.ACCOUNTS?.avatar || '',
+            street: order.ORDERING_PERSON[0]?.street || '',
+            zip: order.ORDERING_PERSON[0]?.zip || '',
+            city: order.ORDERING_PERSON[0]?.city || '',
+            country: order.ORDERING_PERSON[0]?.country || '',
         },
         payments: order.PAYMENTS_LOG.map(payment => ({
             method: payment.source,
@@ -103,27 +108,31 @@ export default defineEventHandler(async event => {
             dateOfBirth: traveler.date_of_birth,
             avatar: '',
         })),
-        documents: [
-            {
-                type: 'pdf',
-                name: `Faktura-${order.ORDERING_PERSON[0].first_name}_${order.ORDERING_PERSON[0].last_name}.pdf`,
-                createdAt: order.created_at,
-                url: `https://dev-holidayo-pdf-service.vercel.app/holidayo-invoice/${order.session_id}`,
-            },
-            {
-                type: 'pdf',
-                name: `Kontrakt-${order.ORDERING_PERSON[0].first_name}_${order.ORDERING_PERSON[0].last_name}.pdf`,
-                createdAt: order.created_at,
-                url:
-                    order.travel_office === 'hydrotour'
-                        ? `https://dev-holidayo-pdf-service.vercel.app/contract-hydrotour/${order.external_id}`
-                        : `https://dev-holidayo-pdf-service.vercel.app/contract-dt/${order.session_id}`,
-            },
-        ],
+        documents: order.ORDERING_PERSON[0]?.email
+            ? [
+                  {
+                      type: 'pdf',
+                      name: `Faktura-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
+                      createdAt: order.created_at,
+                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}`,
+                  },
+                  {
+                      type: 'pdf',
+                      name: `Kontrakt-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
+                      createdAt: order.created_at,
+                      url:
+                          order.travel_office === 'hydrotour'
+                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}`
+                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}`,
+                  },
+              ]
+            : [],
         activity: order.ORDER_ACTIVITY.map(activity => ({
             date: activity.created_at,
             message: activity.order_activity,
         })),
+        bookingCode: order.booking_code!,
+        sessionId: order.session_id,
     };
 
     if (insuranceProduct) {

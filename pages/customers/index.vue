@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -57,7 +57,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <th>ID</th>
@@ -76,7 +76,7 @@
                     <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <td>
@@ -94,7 +94,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>
@@ -124,9 +124,7 @@
                         </td>
                         <td>
                             <div class="flex gap-2">
-                                <span class="font-semibold">
-                                    2
-                                </span>
+                                <span class="font-semibold"> 2 </span>
                             </div>
                         </td>
                         <td>
@@ -180,9 +178,7 @@ import {Icon} from '@iconify/vue';
 import {
     type OrderListItem,
     statusToLabels,
-    paymentStatusToLabels,
     statusToColor,
-    paymentStatusToColor,
 } from '~/types/client/orders';
 
 const orders = ref<OrderListItem[]>([]);
@@ -196,16 +192,6 @@ const selectedStatus = ref('');
 const getStatusColor = (status: OrderListItem['status']) => {
     return (
         statusToColor[status] || {
-            bg: 'bg-warning',
-            text: 'text-warning',
-            badge: 'badge-warning',
-        }
-    );
-};
-
-const getPaymentStatusColor = (status: OrderListItem['paymentStatus']) => {
-    return (
-        paymentStatusToColor[status] || {
             bg: 'bg-warning',
             text: 'text-warning',
             badge: 'badge-warning',

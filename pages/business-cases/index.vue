@@ -17,8 +17,11 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        >
-                        <Icon icon="tabler:search" class="text-gray-500 w-4 h-4" />
+                        />
+                        <Icon
+                            icon="tabler:search"
+                            class="text-gray-500 w-4 h-4"
+                        />
                     </label>
                     <button class="btn btn-primary btn-sm" @click="onSearch">
                         Hľadať
@@ -45,17 +48,13 @@
                     @change="onSearch"
                 >
                     <option value="">Všetci agenti</option>
-                    <option
-                       value="MUH">Martin Uhrin
-                    </option>
-                    <option
-                       value="BHR">Beáta Hricová
-                    </option>
+                    <option value="MUH">Martin Uhrin</option>
+                    <option value="BHR">Beáta Hricová</option>
                 </select>
                 <!-- Add new button -->
-                 <div>
+                <div>
                     <NewBusinessCaseDrawer />
-                 </div>
+                </div>
             </div>
             <table class="table">
                 <!-- Table Head -->
@@ -91,7 +90,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>
@@ -119,16 +118,24 @@
                                 <div class="mask mask-circle h-9 w-9">
                                     <img
                                         src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                    >
+                                    />
                                 </div>
                                 <span class="text-sm font-medium">MUH</span>
-                            </div>    
+                            </div>
                         </td>
                         <td>
-                            <span class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>    
+                            <span class="text-sm"
+                                >Lorem ipsum dolor sit amet, consectetur
+                                adipiscing elit.</span
+                            >
                         </td>
                         <th>
-                            <button class="btn btn-ghost btn-sm px-2"><Icon icon="tabler:dots-vertical" class="w-5 h-5"/></button>
+                            <button class="btn btn-ghost btn-sm px-2">
+                                <Icon
+                                    icon="tabler:dots-vertical"
+                                    class="w-5 h-5"
+                                />
+                            </button>
                         </th>
                     </tr>
                 </tbody>
@@ -166,9 +173,7 @@ import {Icon} from '@iconify/vue';
 import {
     type OrderListItem,
     statusToLabels,
-    paymentStatusToLabels,
     statusToColor,
-    paymentStatusToColor,
 } from '~/types/client/orders';
 
 const orders = ref<OrderListItem[]>([]);
@@ -182,16 +187,6 @@ const selectedStatus = ref('');
 const getStatusColor = (status: OrderListItem['status']) => {
     return (
         statusToColor[status] || {
-            bg: 'bg-warning',
-            text: 'text-warning',
-            badge: 'badge-warning',
-        }
-    );
-};
-
-const getPaymentStatusColor = (status: OrderListItem['paymentStatus']) => {
-    return (
-        paymentStatusToColor[status] || {
             bg: 'bg-warning',
             text: 'text-warning',
             badge: 'badge-warning',

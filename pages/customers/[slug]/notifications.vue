@@ -8,9 +8,23 @@
             <div class="space-y-6">
                 <ul class="menu menu-horizontal bg-base-200">
                     <li><NuxtLink to="/customers/single">Prehľad</NuxtLink></li>
-                    <li><NuxtLink to="/customers/single/travelers">Cestovatelia</NuxtLink></li>
-                    <li><NuxtLink class="active" to="/customers/single/notifications">Notifikácie</NuxtLink></li>
-                    <li><NuxtLink to="/customers/single/tracking">História aktivít</NuxtLink></li>
+                    <li>
+                        <NuxtLink to="/customers/single/travelers"
+                            >Cestovatelia</NuxtLink
+                        >
+                    </li>
+                    <li>
+                        <NuxtLink
+                            class="active"
+                            to="/customers/single/notifications"
+                            >Notifikácie</NuxtLink
+                        >
+                    </li>
+                    <li>
+                        <NuxtLink to="/customers/single/tracking"
+                            >História aktivít</NuxtLink
+                        >
+                    </li>
                 </ul>
                 <div class="card bg-base-100 card-bordered">
                     <div>
@@ -34,17 +48,30 @@
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                />
                                             </label>
                                         </td>
                                     </tr>
@@ -55,17 +82,31 @@
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                     </tr>
@@ -76,17 +117,31 @@
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                     </tr>
@@ -97,38 +152,70 @@
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                     </tr>
                                     <!-- row 5 -->
                                     <tr>
                                         <td>
-                                            <span>Iné marketingové upozornenia</span>
+                                            <span
+                                                >Iné marketingové
+                                                upozornenia</span
+                                            >
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                />
                                             </label>
                                         </td>
                                         <td>
                                             <label>
-                                                <input type="checkbox" :disabled="!isEditing" class="checkbox" checked="checked">
+                                                <input
+                                                    type="checkbox"
+                                                    :disabled="!isEditing"
+                                                    class="checkbox"
+                                                    checked="checked"
+                                                />
                                             </label>
                                         </td>
                                     </tr>
@@ -136,7 +223,13 @@
                             </table>
                         </div>
                         <div class="flex p-6">
-                            <button class="btn btn-sm" @click="toggleEditMode">{{ isEditing ? 'Uložiť' : 'Upraviť na žiadosť zákazníka' }}</button>
+                            <button class="btn btn-sm" @click="toggleEditMode">
+                                {{
+                                    isEditing
+                                        ? 'Uložiť'
+                                        : 'Upraviť na žiadosť zákazníka'
+                                }}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -146,11 +239,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import {ref} from 'vue';
 
-const isEditing = ref(false)
+const isEditing = ref(false);
 
 const toggleEditMode = () => {
-  isEditing.value = !isEditing.value
-}
+    isEditing.value = !isEditing.value;
+};
 </script>

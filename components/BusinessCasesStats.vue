@@ -1,7 +1,9 @@
 <template>
     <div class="stats shadow">
         <div class="stat">
-            <div class="stat-figure p-2 bg-secondary/5 rounded-xl text-secondary">
+            <div
+                class="stat-figure p-2 bg-secondary/5 rounded-xl text-secondary"
+            >
                 <Icon icon="tabler:user" class="w-8 h-8" />
             </div>
             <div class="stat-title">Všetky prípady</div>
