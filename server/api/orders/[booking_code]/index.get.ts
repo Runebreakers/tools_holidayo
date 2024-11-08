@@ -1,12 +1,12 @@
 // /api/orders.ts
 
-import {serverSupabaseClient} from '#supabase/server';
+import {serverSupabaseServiceRole} from '#supabase/server';
 import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 import {getPdfServiceUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
-    const supabase = await serverSupabaseClient<Database>(event);
+    const supabase = await serverSupabaseServiceRole<Database>(event);
 
     const bookingCode = getRouterParam(event, 'booking_code');
 

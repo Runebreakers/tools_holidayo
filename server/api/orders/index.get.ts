@@ -1,12 +1,12 @@
 // /api/orders.ts
 
-import {serverSupabaseClient} from '#supabase/server';
+import {serverSupabaseServiceRole} from '#supabase/server';
 import {getQuery} from 'h3';
 import type {OrderListItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
-    const supabase = await serverSupabaseClient<Database>(event);
+    const supabase = await serverSupabaseServiceRole<Database>(event);
     const query = getQuery(event);
 
     // Get pagination parameters
