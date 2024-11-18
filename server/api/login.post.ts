@@ -1,4 +1,5 @@
 import {serverSupabaseClient} from '#supabase/server';
+import {adminList} from '../utils/login';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseClient(event);
@@ -9,18 +10,11 @@ export default defineEventHandler(async event => {
         throw createError('Missing required fields');
     }
 
-    const adminList = [
-        'support@holidayo.com',
-        'matus.zilinsky@gmail.com',
-        'martuhrin@gmail.com',
-        'strnisko@gmail.com',
-    ];
-
     if (!adminList.includes(payload.email)) {
         throw createError('Invalid email or password');
     }
 
-    const {data, error} = await supabase.auth.signInWithPassword({
+    const {error} = await supabase.auth.signInWithPassword({
         email: payload.email,
         password: payload.password,
     });
@@ -28,8 +22,6 @@ export default defineEventHandler(async event => {
     if (error) {
         throw createError(error.message);
     }
-
-    console.log('User logged in:', data.user);
 
     return 'success';
 });
