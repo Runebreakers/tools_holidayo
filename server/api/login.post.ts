@@ -1,7 +1,7 @@
-import {serverSupabaseServiceRole} from '#supabase/server';
+import {serverSupabaseClient} from '#supabase/server';
 
 export default defineEventHandler(async event => {
-    const supabase = await serverSupabaseServiceRole(event);
+    const supabase = await serverSupabaseClient(event);
 
     const payload = await readBody(event);
 
@@ -20,7 +20,7 @@ export default defineEventHandler(async event => {
         throw createError('Invalid email or password');
     }
 
-    const {error} = await supabase.auth.signInWithPassword({
+    const {data, error} = await supabase.auth.signInWithPassword({
         email: payload.email,
         password: payload.password,
     });
@@ -28,6 +28,8 @@ export default defineEventHandler(async event => {
     if (error) {
         throw createError(error.message);
     }
+
+    console.log('User logged in:', data.user);
 
     return 'success';
 });
