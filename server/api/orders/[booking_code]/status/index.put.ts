@@ -75,6 +75,9 @@ export default defineEventHandler(async event => {
     if (newStatus === 'canceled') {
         const res = await fetch(
             `${getAppRequestUrl()}/api/orders/${payload.session_id}/cancel`,
+            {
+                method: 'DELETE',
+            },
         );
 
         if (!res.ok) {

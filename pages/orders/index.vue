@@ -170,7 +170,7 @@
                             >
                         </td>
                         <th>
-                            <NuxtLink :to="`/orders/${order.id}`">
+                            <NuxtLink :to="`/orders/${order.bookingCode}`">
                                 <button class="btn btn-circle btn-sm">
                                     <Icon
                                         icon="heroicons:eye"
