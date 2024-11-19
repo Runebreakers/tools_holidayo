@@ -12,7 +12,6 @@ export function encryptId(id: string): string {
     // @ts-expect-error outdated node types
     const cipher = crypto.createCipheriv(
         'aes-256-cbc',
-        // @ts-expect-error outdated node types
         Buffer.from(key),
         Buffer.from(iv, 'hex'),
     );
@@ -25,7 +24,6 @@ export function decryptId(encryptedId: string): string {
     // @ts-expect-error outdated node types
     const decipher = crypto.createDecipheriv(
         'aes-256-cbc',
-        // @ts-expect-error outdated node types
         Buffer.from(key),
         Buffer.from(iv, 'hex'),
     );
