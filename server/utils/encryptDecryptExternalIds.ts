@@ -9,6 +9,9 @@ const salt = Buffer.from(encodeSalt);
 const key = crypto.pbkdf2Sync(uuid, salt, 100000, 32, 'sha256');
 
 export function encryptId(id: string): string {
+    if (!id) {
+        return '<invalid_id>';
+    }
     // Generate a random IV for each encryption
     const iv = crypto.randomBytes(16);
     // @ts-expect-error node outdated types
@@ -23,6 +26,9 @@ export function encryptId(id: string): string {
 }
 
 export function decryptId(encryptedId: string): string {
+    if (!encryptedId) {
+        return '<invalid_encrypted_id>';
+    }
     // Split the IV and the encrypted data
     const [ivHex, ciphertext] = encryptedId.split(':');
     if (!ivHex || !ciphertext) {
