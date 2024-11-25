@@ -1,12 +1,16 @@
 // /api/orders.ts
 
-import {serverSupabaseServiceRole} from '#supabase/server';
+import {
+    serverSupabaseServiceRole,
+    serverSupabaseSession,
+} from '#supabase/server';
 import {statusToLabels, type OrderStatus} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 import {getAppRequestUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
+    const supabaseSession = await serverSupabaseSession(event);
 
     const bookingCode = getRouterParam(event, 'booking_code');
 
@@ -77,6 +81,10 @@ export default defineEventHandler(async event => {
             `${getAppRequestUrl()}/api/orders/${payload.session_id}/cancel`,
             {
                 method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${supabaseSession?.access_token}`,
+                },
             },
         );
 
