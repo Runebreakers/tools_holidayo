@@ -22,4 +22,7 @@ export default defineNuxtConfig({
             },
         },
     },
+    runtimeConfig: {
+        adminKey: process.env.NUXT_HOLIDAYO_ADMIN_API_KEY!,
+    },
 });

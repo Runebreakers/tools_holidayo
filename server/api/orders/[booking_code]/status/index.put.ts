@@ -84,6 +84,7 @@ export default defineEventHandler(async event => {
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${supabaseSession?.access_token}`,
+                    'x-holidayo-admin': useRuntimeConfig().adminKey,
                 },
             },
         );
