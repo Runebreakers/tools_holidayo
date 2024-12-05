@@ -3,7 +3,7 @@
         <Breadcrumbs title="Detail zákazníka" />
         <div class="grid grid-cols-[1fr_3fr] justify-between gap-6">
             <!-- Left side -->
-            <CustomerCard />
+            <!-- <CustomerCard /> -->
             <!-- Right side -->
             <div class="space-y-6">
                 <ul class="menu menu-horizontal bg-base-200">
