@@ -49,7 +49,7 @@
                                 type="file"
                                 name="file_upload"
                                 class="hidden"
-                            >
+                            />
                         </label>
                     </div>
                 </div>

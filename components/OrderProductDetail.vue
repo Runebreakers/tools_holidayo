@@ -27,7 +27,9 @@
                     @change="onStatusChange"
                 >
                     <option
-                        v-for="(label, status) in statusToLabelsWithoutCancellationRequested"
+                        v-for="(
+                            label, status
+                        ) in statusToLabelsWithoutCancellationRequested"
                         :key="status"
                         :value="status"
                     >
@@ -91,32 +93,59 @@
         </div>
 
         <!-- Status Change Confirmation Modal -->
-        <input id="status-change-modal" v-model="showStatusChangeModal" type="checkbox" class="modal-toggle" >
+        <input
+            id="status-change-modal"
+            v-model="showStatusChangeModal"
+            type="checkbox"
+            class="modal-toggle"
+        />
         <div class="modal">
             <div class="modal-box">
                 <h3 class="font-bold text-lg">Potvrdiť zmenu stavu</h3>
                 <p class="py-4">
                     Ste si istý, že chcete zmeniť stav objednávky na
-                    <strong>{{ agentStatusToLabels[pendingStatus as OrderItem['agentStatus']] }}</strong>?
+                    <strong>{{
+                        agentStatusToLabels[
+                            pendingStatus as OrderItem['agentStatus']
+                        ]
+                    }}</strong
+                    >?
                 </p>
                 <div class="modal-action">
-                    <button class="btn btn-outline" @click="cancelStatusChange">Zrušiť</button>
-                    <button class="btn btn-primary" @click="confirmStatusChange">Potvrdiť</button>
+                    <button class="btn btn-outline" @click="cancelStatusChange">
+                        Zrušiť
+                    </button>
+                    <button
+                        class="btn btn-primary"
+                        @click="confirmStatusChange"
+                    >
+                        Potvrdiť
+                    </button>
                 </div>
             </div>
         </div>
 
         <!-- Cancel Order Confirmation Modal -->
-        <input id="cancel-order-modal" v-model="showCancelOrderModal" type="checkbox" class="modal-toggle" >
+        <input
+            id="cancel-order-modal"
+            v-model="showCancelOrderModal"
+            type="checkbox"
+            class="modal-toggle"
+        />
         <div class="modal">
             <div class="modal-box">
                 <h3 class="font-bold text-lg">Potvrdiť zrušenie objednávky</h3>
                 <p class="py-4">
-                    Ste si istý, že chcete zrušiť túto objednávku? Táto akcia je nevratná.
+                    Ste si istý, že chcete zrušiť túto objednávku? Táto akcia je
+                    nevratná.
                 </p>
                 <div class="modal-action">
-                    <button class="btn btn-outline" @click="cancelCancelOrder">Zrušiť</button>
-                    <button class="btn btn-error" @click="confirmCancelOrder">Potvrdiť</button>
+                    <button class="btn btn-outline" @click="cancelCancelOrder">
+                        Zrušiť
+                    </button>
+                    <button class="btn btn-error" @click="confirmCancelOrder">
+                        Potvrdiť
+                    </button>
                 </div>
             </div>
         </div>
@@ -124,7 +153,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import {ref, computed} from 'vue';
 import dayjs from 'dayjs';
 
 // Import necessary data

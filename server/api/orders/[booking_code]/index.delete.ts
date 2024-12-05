@@ -4,7 +4,6 @@ import {
     serverSupabaseServiceRole,
     serverSupabaseSession,
 } from '#supabase/server';
-import {statusToLabels, type OrderStatus} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 import {getAppRequestUrl} from '~/utils/getRequestUrl';
 

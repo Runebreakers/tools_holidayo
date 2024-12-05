@@ -3,7 +3,7 @@
         <li>
             <NuxtLink
                 :to="`/customers/${userId}`"
-                :class="{ 'active': isActive(`/customers/${userId}`) }"
+                :class="{active: isActive(`/customers/${userId}`)}"
             >
                 Prehľad
             </NuxtLink>
@@ -11,7 +11,7 @@
         <li>
             <NuxtLink
                 :to="`/customers/${userId}/travelers`"
-                :class="{ 'active': isActive(`/customers/${userId}/travelers`) }"
+                :class="{active: isActive(`/customers/${userId}/travelers`)}"
             >
                 Cestovatelia
             </NuxtLink>

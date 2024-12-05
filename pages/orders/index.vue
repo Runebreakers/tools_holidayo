@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -41,7 +41,10 @@
             <div class="tabs tabs-boxed my-4">
                 <!-- All Orders Tab -->
                 <a
-                    :class="['tab relative', selectedTab === '' ? 'tab-active' : '']"
+                    :class="[
+                        'tab relative',
+                        selectedTab === '' ? 'tab-active' : '',
+                    ]"
                     @click="selectTab('')"
                 >
                     Všetky
@@ -56,7 +59,10 @@
                 <a
                     v-for="(label, status) in statusToLabels"
                     :key="status"
-                    :class="['tab relative', selectedTab === status ? 'tab-active' : '']"
+                    :class="[
+                        'tab relative',
+                        selectedTab === status ? 'tab-active' : '',
+                    ]"
                     @click="selectTab(status)"
                 >
                     <span class="font-semibold">{{ label }}</span>
@@ -70,14 +76,13 @@
                 </a>
             </div>
 
-
             <table class="table">
                 <!-- Table Head -->
                 <thead>
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <th>Objednávka</th>
@@ -96,7 +101,7 @@
                     <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <NuxtLink :to="`/orders/${order.bookingCode}`">
@@ -104,14 +109,21 @@
                                 <span class="text-primary font-semibold">{{
                                     order.bookingCode
                                 }}</span>
-                                <br >
+                                <br />
                                 <span class="text-sm opacity-50">{{
                                     dayjs(order.date).format('DD.MM.YYYY hh:mm')
                                 }}</span>
                             </td>
                         </NuxtLink>
                         <td>
-                            <NuxtLink :to="order.customer.sb_user_id ? `/customers/${order.customer.sb_user_id}` : '#'" class="flex items-center gap-3">
+                            <NuxtLink
+                                :to="
+                                    order.customer.sb_user_id
+                                        ? `/customers/${order.customer.sb_user_id}`
+                                        : '#'
+                                "
+                                class="flex items-center gap-3"
+                            >
                                 <div class="avatar">
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
@@ -120,7 +132,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>
@@ -134,9 +146,18 @@
                             </NuxtLink>
                         </td>
                         <td>
-                            <span :class="['font-semibold', 'truncate', 'badge', getAgentStatusColor(order.agentStatus).badge]">{{
-                                agentStatusToLabels[order.agentStatus]
-                            }}</span>
+                            <span
+                                :class="[
+                                    'font-semibold',
+                                    'truncate',
+                                    'badge',
+                                    getAgentStatusColor(order.agentStatus)
+                                        .badge,
+                                ]"
+                                >{{
+                                    agentStatusToLabels[order.agentStatus]
+                                }}</span
+                            >
                         </td>
                         <td>
                             <div
@@ -204,32 +225,32 @@
                 <tbody v-else>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                     <tr>
                         <td colspan="12" class="text-center">
-                            <div class="skeleton w-full h-16"/>
+                            <div class="skeleton w-full h-16" />
                         </td>
                     </tr>
                 </tbody>
@@ -261,9 +282,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue';
+import {ref, onMounted, onUnmounted, watch, computed} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
-import { Icon } from '@iconify/vue';
+import {Icon} from '@iconify/vue';
 import {
     type OrderListItem,
     statusToLabels,
@@ -285,7 +306,9 @@ const total = ref(0);
 const totalPages = ref(0);
 const searchQuery = ref('');
 const selectedTab = ref<OrderListItem['status'] | ''>('');
-const newOrdersCount = ref<Record<OrderListItem['status'], number>>({} as Record<OrderListItem['status'], number>);
+const newOrdersCount = ref<Record<OrderListItem['status'], number>>(
+    {} as Record<OrderListItem['status'], number>,
+);
 const latestUpdateTime = ref<string>(new Date().toISOString());
 
 const getStatusColor = (status: OrderListItem['status']) => {
@@ -381,7 +404,10 @@ const checkForNewOrders = async () => {
 };
 
 const totalNewOrders = computed(() => {
-    return Object.values(newOrdersCount.value).reduce((sum, count) => sum + count, 0);
+    return Object.values(newOrdersCount.value).reduce(
+        (sum, count) => sum + count,
+        0,
+    );
 });
 
 let intervalId: NodeJS.Timeout | undefined;
@@ -431,7 +457,7 @@ const selectTab = (status: OrderListItem['status'] | '') => {
 
     // Reset new orders count for selected status
     if (status) {
-        delete newOrdersCount.value[status];
+        newOrdersCount.value[status] = 0;
     } else {
         // Reset all counts when "Všetky" tab is selected
         newOrdersCount.value = {} as Record<OrderListItem['status'], number>;

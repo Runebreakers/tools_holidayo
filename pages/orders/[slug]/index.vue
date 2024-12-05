@@ -31,7 +31,14 @@
                 <!-- CustomerDetail -->
                 <div class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
                     <h3 class="font-semibold">Zákazník (objednávateľ)</h3>
-                    <NuxtLink :to="order.customer.sb_user_id ? `/customers/${order.customer.sb_user_id}` : '#'" class="flex items-center gap-3">
+                    <NuxtLink
+                        :to="
+                            order.customer.sb_user_id
+                                ? `/customers/${order.customer.sb_user_id}`
+                                : '#'
+                        "
+                        class="flex items-center gap-3"
+                    >
                         <div class="avatar">
                             <div class="mask mask-squircle h-12 w-12">
                                 <img
@@ -40,7 +47,7 @@
                                         'https://avatar.iran.liara.run/public/37'
                                     "
                                     alt="Avatar"
-                                >
+                                />
                             </div>
                         </div>
                         <div>
@@ -94,7 +101,7 @@
                                 <img
                                     :src="travelOfficeData.logo"
                                     alt="Avatar"
-                                >
+                                />
                             </div>
                         </div>
                         <div>
@@ -148,7 +155,7 @@
                                     }}
                                 </div>
                             </div>
-                            <hr >
+                            <hr />
                         </li>
                     </ul>
                 </div>
@@ -237,12 +244,9 @@ const onStatusChange = async (newStatus: OrderItem['agentStatus']) => {
 
 const onCancelOrder = async () => {
     if (!order.value) return;
-    const response = await $fetch(
-        `/api/orders/${order.value.bookingCode}`,
-        {
-            method: 'DELETE',
-        },
-    );
+    const response = await $fetch(`/api/orders/${order.value.bookingCode}`, {
+        method: 'DELETE',
+    });
 
     if (response.statusCode === 200) {
         // Show success toast

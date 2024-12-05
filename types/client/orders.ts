@@ -103,7 +103,7 @@ export const agentStatusToLabels = {
     idle: 'Bez zmeny',
     in_progress: 'Vybavuje sa',
     done: 'Vybavená',
-}
+};
 
 export const agentStatusToColor = {
     idle: {
@@ -124,7 +124,7 @@ export const agentStatusToColor = {
         badge: 'badge-success',
         select: 'select-success',
     },
-}
+};
 
 export type OrderStatus = keyof typeof statusToLabels;
 export type AgentOrderStatus = keyof typeof agentStatusToLabels;

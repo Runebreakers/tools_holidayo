@@ -1,16 +1,14 @@
 // /api/orders.ts
 
+import {serverSupabaseServiceRole} from '#supabase/server';
 import {
-    serverSupabaseServiceRole,
-    serverSupabaseSession,
-} from '#supabase/server';
-import {agentStatusToLabels, statusToLabels, type AgentOrderStatus, type OrderStatus} from '~/types/client/orders';
+    agentStatusToLabels,
+    type AgentOrderStatus,
+} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
-import {getAppRequestUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
-    const supabaseSession = await serverSupabaseSession(event);
 
     const bookingCode = getRouterParam(event, 'booking_code');
 

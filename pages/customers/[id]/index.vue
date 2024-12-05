@@ -37,14 +37,23 @@
                         <div class="card-body gap-0">
                             <div class="card-title flex items-center gap-3">
                                 <div
-                                    class="rounded-xl bg-info bg-opacity-20 h-10 w-10 flex items-center justify-center">
-                                    <Icon icon="heroicons:heart" class="text-info h-6 w-6" />
+                                    class="rounded-xl bg-info bg-opacity-20 h-10 w-10 flex items-center justify-center"
+                                >
+                                    <Icon
+                                        icon="heroicons:heart"
+                                        class="text-info h-6 w-6"
+                                    />
                                 </div>
                                 <div class="items-start">
                                     <p class="font-semibold">Wishlist</p>
-                                    <span class="text-base font-semibold text-info">{{ wishlistItems.length }}</span>
-                                    <span class="text-sm font-normal text-gray-500">&nbsp; Dovoleniek vo
-                                        wishliste</span>
+                                    <span
+                                        class="text-base font-semibold text-info"
+                                        >{{ wishlistItems.length }}</span
+                                    >
+                                    <span
+                                        class="text-sm font-normal text-gray-500"
+                                        >&nbsp; Dovoleniek vo wishliste</span
+                                    >
                                 </div>
                             </div>
                         </div>
@@ -153,26 +162,58 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="order in orders.filter(order => !['draft', 'canceled'].includes(order.status))" :key="order.id">
+                                    <tr
+                                        v-for="order in orders.filter(
+                                            order =>
+                                                !['draft', 'canceled'].includes(
+                                                    order.status,
+                                                ),
+                                        )"
+                                        :key="order.id"
+                                    >
                                         <td>
-                                            <NuxtLink :to="`/orders/${order.id}`">
-                                                <div class="font-semibold text-base">#{{ order.id }}</div>
+                                            <NuxtLink
+                                                :to="`/orders/${order.id}`"
+                                            >
+                                                <div
+                                                    class="font-semibold text-base"
+                                                >
+                                                    #{{ order.id }}
+                                                </div>
                                             </NuxtLink>
                                         </td>
                                         <td>
-                                            <span>{{ formatDate(order.created_at) }}</span>
+                                            <span>{{
+                                                formatDate(order.created_at)
+                                            }}</span>
                                         </td>
                                         <td>
-                                            <div :class="['badge', getStatusBadge(order.status)]">
-                                                {{ getStatusLabel(order.status) }}
+                                            <div
+                                                :class="[
+                                                    'badge',
+                                                    getStatusBadge(
+                                                        order.status,
+                                                    ),
+                                                ]"
+                                            >
+                                                {{
+                                                    getStatusLabel(order.status)
+                                                }}
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="text-base font-medium">{{ order.full_price }} €</span>
+                                            <span class="text-base font-medium"
+                                                >{{ order.full_price }} €</span
+                                            >
                                         </td>
                                         <th>
-                                            <button class="btn btn-ghost btn-sm px-2">
-                                                <Icon icon="tabler:dots-vertical" class="w-5 h-5" />
+                                            <button
+                                                class="btn btn-ghost btn-sm px-2"
+                                            >
+                                                <Icon
+                                                    icon="tabler:dots-vertical"
+                                                    class="w-5 h-5"
+                                                />
                                             </button>
                                         </th>
                                     </tr>
@@ -182,12 +223,13 @@
                     </div>
                 </div>
 
-
                 <div class="card bg-base-100 card-bordered">
                     <div>
                         <div class="card-title p-6 pb-4">
                             Nedokončené objednávky
-                            <span class="text-base font-normal text-gray-500">- za posledných 30 dní</span>
+                            <span class="text-base font-normal text-gray-500"
+                                >- za posledných 30 dní</span
+                            >
                         </div>
                         <div class="mt-1">
                             <table class="table">
@@ -204,19 +246,55 @@
                                 </thead>
                                 <tbody>
                                     <!-- row 1 -->
-                                    <tr v-for="order in orders.filter(order => ['draft', 'canceled'].includes(order.status))">
+                                    <tr
+                                        v-for="order in orders.filter(order =>
+                                            ['draft', 'canceled'].includes(
+                                                order.status,
+                                            ),
+                                        )"
+                                        :key="order.id"
+                                    >
                                         <td>
-                                            <NuxtLink :to="`${getAppRequestUrl()}/dovolenka/${order.ORDER_DETAILS[0].vacation_slug}`" class="flex items-center gap-2">
+                                            <NuxtLink
+                                                :to="`${getAppRequestUrl()}/dovolenka/${order.ORDER_DETAILS[0].vacation_slug}`"
+                                                class="flex items-center gap-2"
+                                            >
                                                 <div class="avatar">
-                                                    <div class="w-10 rounded-xl">
+                                                    <div
+                                                        class="w-10 rounded-xl"
+                                                    >
                                                         <img
-                                                            :src="order.ORDER_DETAILS[0].vacation_thumbnail || ''" >
+                                                            :src="
+                                                                order
+                                                                    .ORDER_DETAILS[0]
+                                                                    .vacation_thumbnail ||
+                                                                ''
+                                                            "
+                                                        />
                                                     </div>
                                                 </div>
                                                 <div class="space-y-1">
-                                                    <span class="text-sm font-medium">{{ order.ORDER_DETAILS[0].vacation_name }}</span>
-                                                    <div class="flex text-yellow-500">
-                                                        <Icon v-for="_ in new Array(order.ORDER_DETAILS[0].vacation_stars)" icon="heroicons:star-16-solid" class="w-4 h-4" />
+                                                    <span
+                                                        class="text-sm font-medium"
+                                                        >{{
+                                                            order
+                                                                .ORDER_DETAILS[0]
+                                                                .vacation_name
+                                                        }}</span
+                                                    >
+                                                    <div
+                                                        class="flex text-yellow-500"
+                                                    >
+                                                        <Icon
+                                                            v-for="(
+                                                                _, index
+                                                            ) in new Array(
+                                                                order.ORDER_DETAILS[0].vacation_stars,
+                                                            )"
+                                                            :key="index"
+                                                            icon="heroicons:star-16-solid"
+                                                            class="w-4 h-4"
+                                                        />
                                                     </div>
                                                 </div>
                                             </NuxtLink>
@@ -225,30 +303,61 @@
                                             <p class="text-sm text-gray-500">
                                                 {{ order.booking_code }}
                                             </p>
-                                            <span class="font-medium">{{ order.travel_office }}</span>
+                                            <span class="font-medium">{{
+                                                order.travel_office
+                                            }}</span>
                                         </td>
                                         <td>
-                                            <span>{{ dayjs(order.ORDER_DETAILS[0].date_from).format('DD.MM.YYYY') }}</span>
+                                            <span>{{
+                                                dayjs(
+                                                    order.ORDER_DETAILS[0]
+                                                        .date_from,
+                                                ).format('DD.MM.YYYY')
+                                            }}</span>
                                             <p class="text-primary font-medium">
-                                                {{ getNightsCount(order.ORDER_DETAILS[0].date_from, order.ORDER_DETAILS[0].date_to) }} nocí
+                                                {{
+                                                    getNightsCount(
+                                                        order.ORDER_DETAILS[0]
+                                                            .date_from,
+                                                        order.ORDER_DETAILS[0]
+                                                            .date_to,
+                                                    )
+                                                }}
+                                                nocí
                                             </p>
                                         </td>
                                         <td>
                                             <div class="flex gap-3">
-                                                <Icon icon="tabler:plane-departure" class="text-primary w-6 h-6" />
-                                                {{ order.ORDER_DETAILS[0].departure_location }}
+                                                <Icon
+                                                    icon="tabler:plane-departure"
+                                                    class="text-primary w-6 h-6"
+                                                />
+                                                {{
+                                                    order.ORDER_DETAILS[0]
+                                                        .departure_location
+                                                }}
                                             </div>
                                         </td>
                                         <td>
                                             <div
-class="tooltip tooltip-bottom text-base font-medium"
-                                                data-tip="dospelí: 2, deti: 1">
-                                                {{ order.full_price + order.insurance_price }} €
+                                                class="tooltip tooltip-bottom text-base font-medium"
+                                                data-tip="dospelí: 2, deti: 1"
+                                            >
+                                                {{
+                                                    order.full_price +
+                                                    order.insurance_price
+                                                }}
+                                                €
                                             </div>
                                         </td>
                                         <th>
-                                            <button class="btn btn-ghost btn-sm px-2">
-                                                <Icon icon="tabler:dots-vertical" class="w-5 h-5" />
+                                            <button
+                                                class="btn btn-ghost btn-sm px-2"
+                                            >
+                                                <Icon
+                                                    icon="tabler:dots-vertical"
+                                                    class="w-5 h-5"
+                                                />
                                             </button>
                                         </th>
                                     </tr>
@@ -261,17 +370,16 @@ class="tooltip tooltip-bottom text-base font-medium"
             </div>
         </div>
     </div>
-
 </template>
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import {ref, onMounted} from 'vue';
+import {useRoute} from 'vue-router';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import CustomerCard from '~/components/CustomerCard.vue';
-import { Icon } from '@iconify/vue';
-import type { Account, Order, Traveler, WishlistItem } from '~/types/client/user';
+import {Icon} from '@iconify/vue';
+import type {Account, Order, Traveler, WishlistItem} from '~/types/client/user';
 import dayjs from 'dayjs';
-import { statusToColor, statusToLabels } from '~/types/client/orders';
+import {statusToColor, statusToLabels} from '~/types/client/orders';
 
 const formatDate = (dateStr: string) => {
     return dayjs(dateStr).format('DD.MM.YYYY, HH:mm');

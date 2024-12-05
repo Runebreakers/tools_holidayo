@@ -1,8 +1,8 @@
 // /api/users.ts
 
-import { serverSupabaseServiceRole } from '#supabase/server';
-import { getQuery, createError } from 'h3';
-import type { Database } from '~/types/database.types';
+import {serverSupabaseServiceRole} from '#supabase/server';
+import {getQuery, createError} from 'h3';
+import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
     const supabase = serverSupabaseServiceRole<Database>(event);
@@ -21,9 +21,7 @@ export default defineEventHandler(async event => {
     const to = page * pageSize - 1;
 
     // Build the Supabase query
-    let supabaseQuery = supabase
-        .from('ACCOUNTS')
-        .select('*', { count: 'exact' }); // Get the exact count for pagination
+    let supabaseQuery = supabase.from('ACCOUNTS').select('*', {count: 'exact'}); // Get the exact count for pagination
 
     // Apply search filter if provided
     if (search) {
@@ -35,17 +33,19 @@ export default defineEventHandler(async event => {
 
     // Validate and apply sorting if provided
     if (sortBy && allowedSortColumns.includes(sortBy) && sortOrder) {
-        supabaseQuery = supabaseQuery.order(sortBy, { ascending: sortOrder === 'asc' });
+        supabaseQuery = supabaseQuery.order(sortBy, {
+            ascending: sortOrder === 'asc',
+        });
     }
 
     // Apply pagination
     supabaseQuery = supabaseQuery.range(from, to);
 
     // Fetch the data
-    const { data: accountsData, error, count } = await supabaseQuery;
+    const {data: accountsData, error, count} = await supabaseQuery;
 
     if (error) {
-        throw createError({ statusCode: 500, statusMessage: error.message });
+        throw createError({statusCode: 500, statusMessage: error.message});
     }
 
     // Return the users and pagination info
