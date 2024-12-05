@@ -8,40 +8,41 @@
                 <span class="text-sm opacity-50">{{ formattedOrderDate }}</span>
             </div>
 
-            <div class="flex gap-2">
-                <div :class="['badge', paymentStatusColorClass]">
-                    {{
-                        orderStatus === 'canceled'
-                            ? 'Zrušená'
-                            : paymentStatusLabel
-                    }}
-                </div>
-                <div class="badge badge-primary">Odoslané do CK</div>
-            </div>
-
             <!-- Payment Status and Order Status -->
             <div class="flex items-center gap-4">
+                <div :class="['badge', paymentStatusColorClass]">
+                    {{ isCanceled ? 'Zrušená' : paymentStatusLabel }}
+                </div>
+                <div class="badge badge-primary">Odoslané do CK</div>
+
                 <label for="order-status">Stav:</label>
                 <!-- Order Status Dropdown -->
                 <select
                     id="order-status"
-                    v-model="selectedStatus"
+                    :value="currentStatus"
                     name="order-status"
                     class="select select-bordered select-sm"
                     :class="statusColorClass"
-                    :disabled="orderStatus === 'canceled'"
-                    @change="$emit('status-change', selectedStatus)"
+                    :disabled="isCanceled"
+                    @change="onStatusChange"
                 >
                     <option
-                        v-for="(
-                            label, status
-                        ) in statusToLabelsWithoutCancellationRequested"
+                        v-for="(label, status) in statusToLabelsWithoutCancellationRequested"
                         :key="status"
                         :value="status"
                     >
                         {{ label }}
                     </option>
                 </select>
+
+                <!-- Cancel order button -->
+                <button
+                    class="btn btn-error btn-sm"
+                    :disabled="isCanceled"
+                    @click="onCancelOrder"
+                >
+                    Zrušiť objednávku
+                </button>
             </div>
         </div>
 
@@ -88,26 +89,59 @@
                 <p class="font-semibold text-right">{{ price }} €</p>
             </div>
         </div>
+
+        <!-- Status Change Confirmation Modal -->
+        <input id="status-change-modal" v-model="showStatusChangeModal" type="checkbox" class="modal-toggle" >
+        <div class="modal">
+            <div class="modal-box">
+                <h3 class="font-bold text-lg">Potvrdiť zmenu stavu</h3>
+                <p class="py-4">
+                    Ste si istý, že chcete zmeniť stav objednávky na
+                    <strong>{{ agentStatusToLabels[pendingStatus as OrderItem['agentStatus']] }}</strong>?
+                </p>
+                <div class="modal-action">
+                    <button class="btn btn-outline" @click="cancelStatusChange">Zrušiť</button>
+                    <button class="btn btn-primary" @click="confirmStatusChange">Potvrdiť</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel Order Confirmation Modal -->
+        <input id="cancel-order-modal" v-model="showCancelOrderModal" type="checkbox" class="modal-toggle" >
+        <div class="modal">
+            <div class="modal-box">
+                <h3 class="font-bold text-lg">Potvrdiť zrušenie objednávky</h3>
+                <p class="py-4">
+                    Ste si istý, že chcete zrušiť túto objednávku? Táto akcia je nevratná.
+                </p>
+                <div class="modal-action">
+                    <button class="btn btn-outline" @click="cancelCancelOrder">Zrušiť</button>
+                    <button class="btn btn-error" @click="confirmCancelOrder">Potvrdiť</button>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import {ref, computed, watch} from 'vue';
+import { ref, computed } from 'vue';
+import dayjs from 'dayjs';
+
+// Import necessary data
 import {
-    statusToColor,
-    statusToLabels,
     paymentStatusToLabels,
     paymentStatusToColor,
     type OrderItem,
+    agentStatusToColor,
+    agentStatusToLabels,
 } from '~/types/client/orders';
-import dayjs from 'dayjs';
 
 // Props Definition
 const props = defineProps<{
     orderId: string | number;
     orderDate: string;
     paymentStatus: OrderItem['paymentStatus'];
-    orderStatus: OrderItem['status'];
+    orderStatus: OrderItem['agentStatus'];
     products: Array<{
         id: string | number;
         name: string;
@@ -118,15 +152,20 @@ const props = defineProps<{
     subtotal: string;
     tax: string;
     price: string;
+    isCanceled: boolean;
 }>();
 
 // Emit Event Definition
 const emits = defineEmits<{
-    (e: 'status-change', newStatus: OrderItem['status']): void;
+    (e: 'status-change', newStatus: OrderItem['agentStatus']): void;
+    (e: 'cancel-order'): void;
 }>();
 
 // Reactive Variables
-const selectedStatus = ref(props.orderStatus);
+const currentStatus = ref(props.orderStatus);
+const pendingStatus = ref<OrderItem['agentStatus'] | undefined>();
+const showStatusChangeModal = ref(false);
+const showCancelOrderModal = ref(false);
 
 // Computed Properties
 const formattedOrderDate = computed(() => {
@@ -134,7 +173,7 @@ const formattedOrderDate = computed(() => {
 });
 
 const statusColorClass = computed(() => {
-    return statusToColor[selectedStatus.value]?.select || 'select-primary';
+    return agentStatusToColor[currentStatus.value]?.select || 'select-primary';
 });
 
 const paymentStatusLabel = computed(() => {
@@ -142,26 +181,52 @@ const paymentStatusLabel = computed(() => {
 });
 
 const paymentStatusColorClass = computed(() => {
-    return props.orderStatus === 'canceled'
+    return props.isCanceled
         ? 'badge-error'
         : paymentStatusToColor[props.paymentStatus]?.badge || 'badge-primary';
 });
 
 const statusToLabelsWithoutCancellationRequested = computed(() => {
     return Object.fromEntries(
-        Object.entries(statusToLabels).filter(
+        Object.entries(agentStatusToLabels).filter(
             ([status]) => status !== 'cancelation_requested',
         ),
     );
 });
 
-// Watch for changes in selectedStatus
-watch(selectedStatus, newStatus => {
-    console.log(newStatus);
-    // Emit the status-change event to the parent component
-    // This allows the parent to handle status updates (e.g., saving to the database)
-    // The @change event on the select element also handles this
+// Methods for Status Change
+const onStatusChange = (event: Event) => {
+    const target = event.target as HTMLSelectElement;
+    pendingStatus.value = target.value as OrderItem['agentStatus'];
+    // Show the confirmation modal
+    showStatusChangeModal.value = true;
+};
 
-    emits('status-change', newStatus);
-});
+const confirmStatusChange = () => {
+    if (!pendingStatus.value) return;
+    showStatusChangeModal.value = false;
+    currentStatus.value = pendingStatus.value;
+    // Emit the status-change event to the parent component
+    emits('status-change', currentStatus.value);
+};
+
+const cancelStatusChange = () => {
+    showStatusChangeModal.value = false;
+    // No need to change currentStatus; it remains the same
+};
+
+// Methods for Order Cancellation
+const onCancelOrder = () => {
+    showCancelOrderModal.value = true;
+};
+
+const confirmCancelOrder = () => {
+    showCancelOrderModal.value = false;
+    // Emit the cancel-order event to the parent component
+    emits('cancel-order');
+};
+
+const cancelCancelOrder = () => {
+    showCancelOrderModal.value = false;
+};
 </script>

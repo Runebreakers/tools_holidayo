@@ -92,6 +92,7 @@ export default defineEventHandler(async event => {
             zip: order.ORDERING_PERSON[0]?.zip || '',
             city: order.ORDERING_PERSON[0]?.city || '',
             country: order.ORDERING_PERSON[0]?.country || '',
+            sb_user_id: order.sb_user_id || '',
         },
         payments: order.PAYMENTS_LOG.map(payment => ({
             method: payment.source,
@@ -133,6 +134,7 @@ export default defineEventHandler(async event => {
         })),
         bookingCode: order.booking_code!,
         sessionId: order.session_id,
+        agentStatus: order.agent_status || 'idle',
     };
 
     if (insuranceProduct) {

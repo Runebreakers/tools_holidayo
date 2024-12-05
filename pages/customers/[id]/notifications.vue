@@ -53,7 +53,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -62,7 +62,7 @@
                                                     type="checkbox"
                                                     :disabled="!isEditing"
                                                     class="checkbox"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -71,7 +71,7 @@
                                                     type="checkbox"
                                                     :disabled="!isEditing"
                                                     class="checkbox"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                     </tr>
@@ -86,7 +86,7 @@
                                                     type="checkbox"
                                                     :disabled="!isEditing"
                                                     class="checkbox"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -96,7 +96,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -106,7 +106,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                     </tr>
@@ -122,7 +122,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -131,7 +131,7 @@
                                                     type="checkbox"
                                                     :disabled="!isEditing"
                                                     class="checkbox"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -141,7 +141,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                     </tr>
@@ -157,7 +157,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -167,7 +167,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -177,7 +177,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                     </tr>
@@ -196,7 +196,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -205,7 +205,7 @@
                                                     type="checkbox"
                                                     :disabled="!isEditing"
                                                     class="checkbox"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                         <td>
@@ -215,7 +215,7 @@
                                                     :disabled="!isEditing"
                                                     class="checkbox"
                                                     checked="checked"
-                                                />
+                                                >
                                             </label>
                                         </td>
                                     </tr>

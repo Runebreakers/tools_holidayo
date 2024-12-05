@@ -1,7 +1,7 @@
 export interface OrderListItem {
     id: string;
     date: string;
-    customer: Pick<OrderCustomer, 'name' | 'email' | 'avatar'>;
+    customer: Pick<OrderCustomer, 'name' | 'email' | 'avatar' | 'sb_user_id'>;
     businessCase: string;
     status:
         | 'active'
@@ -19,6 +19,7 @@ export interface OrderListItem {
         | 'needs_extra_attention';
     price: string;
     bookingCode: number;
+    agentStatus: 'idle' | 'in_progress' | 'done';
 }
 
 export interface OrderItem extends OrderListItem {
@@ -81,6 +82,7 @@ export interface OrderCustomer {
     city: string;
     zip: string;
     country: string;
+    sb_user_id: string;
 }
 
 export const paymentLogsMethodsToLabel = {
@@ -90,14 +92,42 @@ export const paymentLogsMethodsToLabel = {
 };
 
 export const statusToLabels = {
-    active: 'Vybavuje sa',
-    completed: 'Vybavená',
-    canceled: 'Stornovaná',
     draft: 'Návrh',
+    active: 'Aktívna',
     cancelation_requested: 'Žiadosť o stornovanie',
+    canceled: 'Stornovaná',
+    completed: 'Dokončená',
 };
 
+export const agentStatusToLabels = {
+    idle: 'Bez zmeny',
+    in_progress: 'Vybavuje sa',
+    done: 'Vybavená',
+}
+
+export const agentStatusToColor = {
+    idle: {
+        bg: 'bg-primary',
+        text: 'text-primary',
+        badge: 'badge-primary',
+        select: 'select-primary',
+    },
+    in_progress: {
+        bg: 'bg-warning',
+        text: 'text-warning',
+        badge: 'badge-warning',
+        select: 'select-warning',
+    },
+    done: {
+        bg: 'bg-success',
+        text: 'text-success',
+        badge: 'badge-success',
+        select: 'select-success',
+    },
+}
+
 export type OrderStatus = keyof typeof statusToLabels;
+export type AgentOrderStatus = keyof typeof agentStatusToLabels;
 
 export const paymentStatusToLabels = {
     failed: 'Zlyhalo',

@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -35,35 +35,55 @@
                         Hľadať
                     </button>
                 </div>
-                <!-- Status Dropdown -->
-                <select
-                    v-model="selectedStatus"
-                    class="select select-bordered select-sm w-full max-w-xs"
-                    @change="onSearch"
-                >
-                    <option value="">Všetky statusy</option>
-                    <option
-                        v-for="(label, status) in statusToLabels"
-                        :key="status"
-                        :value="status"
-                    >
-                        {{ label }}
-                    </option>
-                </select>
             </div>
+
+            <!-- Status Tabs -->
+            <div class="tabs tabs-boxed my-4">
+                <!-- All Orders Tab -->
+                <a
+                    :class="['tab relative', selectedTab === '' ? 'tab-active' : '']"
+                    @click="selectTab('')"
+                >
+                    Všetky
+                    <span
+                        v-if="totalNewOrders > 0"
+                        class="badge badge-xs badge-error absolute top-0 right-0"
+                    >
+                        {{ totalNewOrders }}
+                    </span>
+                </a>
+                <!-- Status-specific Tabs -->
+                <a
+                    v-for="(label, status) in statusToLabels"
+                    :key="status"
+                    :class="['tab relative', selectedTab === status ? 'tab-active' : '']"
+                    @click="selectTab(status)"
+                >
+                    <span class="font-semibold">{{ label }}</span>
+                    <!-- Show badge if there are new orders for this status -->
+                    <span
+                        v-if="newOrdersCount[status]"
+                        class="badge badge-xs badge-error absolute top-0 right-0"
+                    >
+                        {{ newOrdersCount[status] }}
+                    </span>
+                </a>
+            </div>
+
+
             <table class="table">
                 <!-- Table Head -->
                 <thead>
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <th>Objednávka</th>
                         <th>Zákazník</th>
-                        <th>Business Case</th>
-                        <th>Status</th>
+                        <th>Zásah agenta</th>
+                        <th>Stav</th>
                         <th>Platba</th>
                         <th>Cena</th>
                         <th />
@@ -71,12 +91,12 @@
                 </thead>
 
                 <!-- Table Body -->
-                <tbody>
+                <tbody v-if="!loading">
                     <!-- Iterate over orders -->
                     <tr v-for="order in orders" :key="order.id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <NuxtLink :to="`/orders/${order.bookingCode}`">
@@ -84,14 +104,14 @@
                                 <span class="text-primary font-semibold">{{
                                     order.bookingCode
                                 }}</span>
-                                <br />
+                                <br >
                                 <span class="text-sm opacity-50">{{
                                     dayjs(order.date).format('DD.MM.YYYY hh:mm')
                                 }}</span>
                             </td>
                         </NuxtLink>
                         <td>
-                            <div class="flex items-center gap-3">
+                            <NuxtLink :to="order.customer.sb_user_id ? `/customers/${order.customer.sb_user_id}` : '#'" class="flex items-center gap-3">
                                 <div class="avatar">
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
@@ -100,7 +120,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        />
+                                        >
                                     </div>
                                 </div>
                                 <div>
@@ -111,11 +131,11 @@
                                         {{ order.customer.email }}
                                     </div>
                                 </div>
-                            </div>
+                            </NuxtLink>
                         </td>
                         <td>
-                            <span class="text-primary font-semibold">{{
-                                order.businessCase
+                            <span :class="['font-semibold', 'truncate', 'badge', getAgentStatusColor(order.agentStatus).badge]">{{
+                                agentStatusToLabels[order.agentStatus]
                             }}</span>
                         </td>
                         <td>
@@ -181,20 +201,38 @@
                         </th>
                     </tr>
                 </tbody>
-
-                <!-- Table Foot -->
-                <tfoot>
+                <tbody v-else>
                     <tr>
-                        <th />
-                        <th>Objednávka</th>
-                        <th>Zákazník</th>
-                        <th>Business Case</th>
-                        <th>Status</th>
-                        <th>Platba</th>
-                        <th>Cena</th>
-                        <th />
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
                     </tr>
-                </tfoot>
+                    <tr>
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="12" class="text-center">
+                            <div class="skeleton w-full h-16"/>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
             <!-- Pagination Controls -->
             <div class="flex justify-center my-4">
@@ -223,15 +261,17 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch} from 'vue';
+import { ref, onMounted, onUnmounted, watch, computed } from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
-import {Icon} from '@iconify/vue';
+import { Icon } from '@iconify/vue';
 import {
     type OrderListItem,
     statusToLabels,
     paymentStatusToLabels,
     statusToColor,
     paymentStatusToColor,
+    agentStatusToLabels,
+    agentStatusToColor,
 } from '~/types/client/orders';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -240,11 +280,13 @@ dayjs.extend(customParseFormat);
 
 const orders = ref<OrderListItem[]>([]);
 const page = ref(1);
-const pageSize = ref(10);
+const pageSize = ref(10); // Keep pageSize limited to 10 or 50
 const total = ref(0);
 const totalPages = ref(0);
 const searchQuery = ref('');
-const selectedStatus = ref('');
+const selectedTab = ref<OrderListItem['status'] | ''>('');
+const newOrdersCount = ref<Record<OrderListItem['status'], number>>({} as Record<OrderListItem['status'], number>);
+const latestUpdateTime = ref<string>(new Date().toISOString());
 
 const getStatusColor = (status: OrderListItem['status']) => {
     return (
@@ -266,36 +308,100 @@ const getPaymentStatusColor = (status: OrderListItem['paymentStatus']) => {
     );
 };
 
+const getAgentStatusColor = (status: OrderListItem['agentStatus']) => {
+    return (
+        agentStatusToColor[status] || {
+            bg: 'bg-warning',
+            text: 'text-warning',
+            badge: 'badge-warning',
+        }
+    );
+};
+
 const getStatusText = (status: OrderListItem['status']) => {
     return statusToLabels[status] || status;
 };
 
+const loading = ref(false);
+
 const fetchOrders = async () => {
+    loading.value = true;
     try {
         const response = await $fetch('/api/orders', {
             params: {
                 page: page.value,
                 pageSize: pageSize.value,
                 search: searchQuery.value,
-                status: selectedStatus.value,
+                status: selectedTab.value,
             },
         });
 
         orders.value = response.orders;
         total.value = response.total;
         totalPages.value = response.totalPages;
+
+        // Update latestOrderDate with the most recent order date
+        if (orders.value.length > 0) {
+            latestUpdateTime.value = new Date().toISOString();
+        }
     } catch (error) {
         console.error('Error fetching orders:', error);
-        // Handle error appropriately
+    } finally {
+        loading.value = false;
     }
 };
 
-onMounted(() => {
-    fetchOrders();
+const checkForNewOrders = async () => {
+    try {
+        if (!latestUpdateTime.value) {
+            return;
+        }
+
+        const response = await $fetch('/api/orders', {
+            params: {
+                page: 1,
+                pageSize: pageSize.value, // Keep pageSize limited
+                createdAfter: latestUpdateTime.value,
+            },
+        });
+
+        const newOrders = response.orders;
+
+        // Update newOrdersCount for the relevant status
+        newOrders.forEach((order: OrderListItem) => {
+            if (newOrdersCount.value[order.status]) {
+                newOrdersCount.value[order.status]++;
+            } else {
+                newOrdersCount.value[order.status] = 1;
+            }
+        });
+    } catch (error) {
+        console.error('Error checking for new orders:', error);
+    }
+};
+
+const totalNewOrders = computed(() => {
+    return Object.values(newOrdersCount.value).reduce((sum, count) => sum + count, 0);
 });
 
-// Watcher for page and status changes only
-watch([page, selectedStatus], () => {
+let intervalId: NodeJS.Timeout | undefined;
+
+onMounted(() => {
+    fetchOrders();
+
+    intervalId = setInterval(() => {
+        checkForNewOrders();
+    }, 60000); // Check every minute
+});
+
+onUnmounted(() => {
+    if (intervalId) {
+        clearInterval(intervalId);
+    }
+});
+
+// Watcher for page and selectedTab changes
+watch([page], () => {
     fetchOrders();
 });
 
@@ -315,6 +421,22 @@ const nextPage = () => {
 // Search Method
 const onSearch = () => {
     page.value = 1; // Reset to first page on new search
+    fetchOrders();
+};
+
+// Tab Selection Method
+const selectTab = (status: OrderListItem['status'] | '') => {
+    selectedTab.value = status;
+    page.value = 1; // Reset to first page when tab changes
+
+    // Reset new orders count for selected status
+    if (status) {
+        delete newOrdersCount.value[status];
+    } else {
+        // Reset all counts when "Všetky" tab is selected
+        newOrdersCount.value = {} as Record<OrderListItem['status'], number>;
+    }
+
     fetchOrders();
 };
 </script>

@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <Icon
                             icon="tabler:search"
                             class="text-gray-500 w-4 h-4"
@@ -90,7 +90,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        />
+                                        >
                                     </div>
                                 </div>
                                 <div>
@@ -118,7 +118,7 @@
                                 <div class="mask mask-circle h-9 w-9">
                                     <img
                                         src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                    />
+                                    >
                                 </div>
                                 <span class="text-sm font-medium">MUH</span>
                             </div>

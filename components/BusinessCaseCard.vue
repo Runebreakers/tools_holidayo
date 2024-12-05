@@ -82,7 +82,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
@@ -94,7 +94,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                 </div>
 
@@ -115,7 +115,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                     <div class="flex gap-2">
                                         <button
@@ -158,7 +158,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                     <div class="flex gap-2">
                                         <button

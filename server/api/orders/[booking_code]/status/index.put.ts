@@ -4,7 +4,7 @@ import {
     serverSupabaseServiceRole,
     serverSupabaseSession,
 } from '#supabase/server';
-import {statusToLabels, type OrderStatus} from '~/types/client/orders';
+import {agentStatusToLabels, statusToLabels, type AgentOrderStatus, type OrderStatus} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 import {getAppRequestUrl} from '~/utils/getRequestUrl';
 
@@ -23,14 +23,14 @@ export default defineEventHandler(async event => {
 
     const payload = await readBody(event);
 
-    if (!statusToLabels[payload.status as OrderStatus]) {
+    if (!agentStatusToLabels[payload.status as AgentOrderStatus]) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Invalid status',
         });
     }
 
-    const newStatus: OrderStatus = payload.status;
+    const newStatus: AgentOrderStatus = payload.status;
 
     if (!payload.session_id || typeof payload.session_id !== 'string') {
         throw createError({
@@ -41,7 +41,7 @@ export default defineEventHandler(async event => {
 
     const {data: currentOrder, error: currentOrderError} = await supabase
         .from('ORDERS')
-        .select('status')
+        .select('agent_status')
         .eq('booking_code', parseInt(bookingCode, 10))
         .limit(1)
         .single();
@@ -60,42 +60,7 @@ export default defineEventHandler(async event => {
         });
     }
 
-    if (currentOrder.status === newStatus) {
-        return {
-            statusCode: 200,
-            body: {
-                status: 'success',
-            },
-        };
-    }
-
-    if (currentOrder.status === 'canceled') {
-        throw createError({
-            statusCode: 400,
-            statusMessage: 'Cannot change status for canceled order',
-        });
-    }
-
-    if (newStatus === 'canceled') {
-        const res = await fetch(
-            `${getAppRequestUrl()}/api/orders/${payload.session_id}/cancel`,
-            {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${supabaseSession?.access_token}`,
-                    'x-holidayo-admin': useRuntimeConfig().adminKey,
-                },
-            },
-        );
-
-        if (!res.ok) {
-            throw createError({
-                statusCode: 500,
-                statusMessage: 'Failed to cancel order',
-            });
-        }
-
+    if (currentOrder.agent_status === newStatus) {
         return {
             statusCode: 200,
             body: {
@@ -107,7 +72,7 @@ export default defineEventHandler(async event => {
     // update order status
     const {error} = await supabase
         .from('ORDERS')
-        .update({status: newStatus})
+        .update({agent_status: newStatus})
         .eq('booking_code', parseInt(bookingCode, 10));
 
     if (error) {

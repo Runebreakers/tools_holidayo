@@ -10,12 +10,14 @@
                     :order-id="order.bookingCode"
                     :order-date="order.date"
                     :payment-status="order.paymentStatus"
-                    :order-status="order.status"
+                    :order-status="order.agentStatus"
+                    :is-canceled="order.status === 'canceled'"
                     :products="order.products"
                     :subtotal="''"
                     :tax="''"
                     :price="order.price"
                     @status-change="onStatusChange"
+                    @cancel-order="onCancelOrder"
                 />
                 <OrderPaymentsList
                     :payments="order.payments"
@@ -29,7 +31,7 @@
                 <!-- CustomerDetail -->
                 <div class="flex flex-col gap-6 bg-base-100 rounded-lg p-6">
                     <h3 class="font-semibold">Zákazník (objednávateľ)</h3>
-                    <div class="flex items-center gap-3">
+                    <NuxtLink :to="order.customer.sb_user_id ? `/customers/${order.customer.sb_user_id}` : '#'" class="flex items-center gap-3">
                         <div class="avatar">
                             <div class="mask mask-squircle h-12 w-12">
                                 <img
@@ -38,7 +40,7 @@
                                         'https://avatar.iran.liara.run/public/37'
                                     "
                                     alt="Avatar"
-                                />
+                                >
                             </div>
                         </div>
                         <div>
@@ -49,7 +51,7 @@
                                 Zákazník ID {{ order.customer.id }}
                             </div>
                         </div>
-                    </div>
+                    </NuxtLink>
                     <div class="flex items-center gap-3">
                         <div
                             class="rounded-full bg-success bg-opacity-20 h-12 w-12 flex items-center justify-center"
@@ -92,7 +94,7 @@
                                 <img
                                     :src="travelOfficeData.logo"
                                     alt="Avatar"
-                                />
+                                >
                             </div>
                         </div>
                         <div>
@@ -146,7 +148,7 @@
                                     }}
                                 </div>
                             </div>
-                            <hr />
+                            <hr >
                         </li>
                     </ul>
                 </div>
@@ -202,10 +204,10 @@ const onPaymentToCK = (payment: OrderItem['payments'][0]) => {
 };
 
 // Handle Status Change
-const onStatusChange = async (newStatus: OrderItem['status']) => {
+const onStatusChange = async (newStatus: OrderItem['agentStatus']) => {
     console.log('Status change triggered:', newStatus);
     if (!order.value) return;
-    if (order.value.status === newStatus) return;
+    if (order.value.agentStatus === newStatus) return;
     // Update the order status
 
     const response = await $fetch(
@@ -225,6 +227,32 @@ const onStatusChange = async (newStatus: OrderItem['status']) => {
             position: 'bottom-center',
         });
         // order.value.status = newStatus;
+    } else {
+        // Show error toast
+        toast.error('Nastala chyba pri zmene stavu objednávky.', {
+            position: 'bottom-center',
+        });
+    }
+};
+
+const onCancelOrder = async () => {
+    if (!order.value) return;
+    const response = await $fetch(
+        `/api/orders/${order.value.bookingCode}`,
+        {
+            method: 'DELETE',
+        },
+    );
+
+    if (response.statusCode === 200) {
+        // Show success toast
+        toast.success('Stav objednávky bol úspešne zmenený.', {
+            position: 'bottom-center',
+        });
+        // order.value.status = newStatus;
+
+        // reload the order data
+        await fetchOrderById();
     } else {
         // Show error toast
         toast.error('Nastala chyba pri zmene stavu objednávky.', {

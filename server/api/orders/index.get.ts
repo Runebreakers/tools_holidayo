@@ -12,6 +12,7 @@ export default defineEventHandler(async event => {
     // Get pagination parameters
     const page = parseInt(query.page as string, 10) || 1;
     const pageSize = parseInt(query.pageSize as string, 10) || 10;
+    const createdAfter = query.createdAfter as string | undefined;
     const from = (page - 1) * pageSize;
     const to = page * pageSize - 1;
 
@@ -26,12 +27,16 @@ export default defineEventHandler(async event => {
     let supabaseQuery = supabase
         .from('ORDERS')
         .select(
-            '*, BUSINESS_CASES (id), ORDERING_PERSON (first_name, last_name, email, ACCOUNTS (avatar))',
+            '*, BUSINESS_CASES (id), ORDERING_PERSON (first_name, last_name, email, sb_user_id, ACCOUNTS (avatar))',
             {count: 'exact'},
         );
 
     if (statusFilter) {
         supabaseQuery = supabaseQuery.eq('status', statusFilter);
+    }
+
+    if (createdAfter) {
+        supabaseQuery = supabaseQuery.gt('created_at', createdAfter);
     }
 
     if (searchQuery.length > 1) {
@@ -95,6 +100,7 @@ export default defineEventHandler(async event => {
             }`.trim(),
             email: order.ORDERING_PERSON?.[0]?.email || '',
             avatar: order.ORDERING_PERSON?.[0]?.ACCOUNTS?.avatar || '',
+            sb_user_id: order.sb_user_id || '',
         },
         businessCase: order.BUSINESS_CASES?.[0]?.id?.toString() || '',
         status: order.status || 'active',
@@ -104,6 +110,7 @@ export default defineEventHandler(async event => {
                 2,
             ) || '',
         bookingCode: order.booking_code!,
+        agentStatus: order.agent_status || 'idle',
     }));
 
     return {
