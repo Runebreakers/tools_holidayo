@@ -36,7 +36,7 @@
                                         <div class="mask mask-circle h-9 w-9">
                                             <img
                                                 src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/martin.webp"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div class="items-center">
@@ -100,7 +100,7 @@
                                     <div
                                         class="rounded-full bg-warning text-warning text-center leading-3 text-xs bg-opacity-10 h-10 w-10 flex items-center justify-center"
                                     >
-                                        15<br >min
+                                        15<br />min
                                     </div>
                                 </div>
                             </td>
@@ -127,7 +127,7 @@
                                         <div class="mask mask-circle h-9 w-9">
                                             <img
                                                 src="/assets/images/Avatar-men.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div class="items-center">
@@ -215,7 +215,7 @@
                                         <div class="mask mask-circle h-9 w-9">
                                             <img
                                                 src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div class="items-center">
@@ -315,7 +315,7 @@
                                         <div class="mask mask-circle h-9 w-9">
                                             <img
                                                 src="/assets/images/Avatar-men.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div class="items-center">

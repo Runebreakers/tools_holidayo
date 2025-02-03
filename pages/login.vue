@@ -21,7 +21,7 @@
                             placeholder="email"
                             class="input input-bordered"
                             required
-                        >
+                        />
                     </div>
                     <div class="form-control">
                         <label class="label">
@@ -33,7 +33,7 @@
                             placeholder="password"
                             class="input input-bordered"
                             required
-                        >
+                        />
                     </div>
                     <div class="form-control mt-6">
                         <button type="submit" class="btn btn-primary">

@@ -1,6 +1,6 @@
 <template>
     <div class="drawer drawer-end z-10">
-        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" >
+        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
         <div class="drawer-content">
             <label
                 for="my-drawer-4"
@@ -39,7 +39,7 @@
                                 name="radio-2"
                                 class="radio radio-primary"
                                 checked="checked"
-                            >
+                            />
                             <span class="label-text">Muž</span>
                         </label>
                         <label class="label cursor-pointer flex gap-2">
@@ -47,7 +47,7 @@
                                 type="radio"
                                 name="radio-2"
                                 class="radio radio-primary"
-                            >
+                            />
                             <span class="label-text">Žena</span>
                         </label>
                     </div>
@@ -62,7 +62,7 @@
                                 type="text"
                                 placeholder=""
                                 class="input input-md input-bordered w-full max-w-xs"
-                            >
+                            />
                         </label>
                         <label class="form-control w-full max-w-xs">
                             <div class="label">
@@ -72,7 +72,7 @@
                                 type="text"
                                 placeholder=""
                                 class="input input-md input-bordered w-full max-w-xs"
-                            >
+                            />
                         </label>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                             type="text"
                             placeholder=""
                             class="input input-md input-bordered w-full max-w-xs"
-                        >
+                        />
                     </label>
                     <div class="flex gap-2">
                         <button
@@ -127,7 +127,7 @@
                             type="text"
                             placeholder=""
                             class="input input-md input-bordered w-full max-w-xs"
-                        >
+                        />
                     </label>
                     <div class="flex gap-2">
                         <button
@@ -157,7 +157,7 @@
                             type="text"
                             placeholder="Potočná 35"
                             class="input input-md input-bordered w-full"
-                        >
+                        />
                     </div>
 
                     <div class="flex gap-4">
@@ -169,7 +169,7 @@
                                 type="text"
                                 placeholder="Michalová"
                                 class="input input-md input-bordered w-full"
-                            >
+                            />
                         </div>
                         <div class="form-control w-full">
                             <label class="label">
@@ -179,7 +179,7 @@
                                 type="text"
                                 placeholder="97657"
                                 class="input input-md input-bordered w-full"
-                            >
+                            />
                         </div>
                     </div>
 

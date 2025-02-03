@@ -54,7 +54,7 @@
                                 type="checkbox"
                                 class="theme-controller"
                                 value="dark"
-                            >
+                            />
                             <Icon
                                 icon="heroicons:moon"
                                 class="w-6 h-6 swap-on fill-current"
@@ -68,7 +68,7 @@
                             <div class="w-8 h-8 rounded-full">
                                 <img
                                     src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                                >
+                                />
                             </div>
                         </div>
                     </div>
