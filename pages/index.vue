@@ -31,13 +31,23 @@
                         </h2>
                     </div>
                 </NuxtLink>
-                <NuxtLink to="/business-cases">
+                <!-- <NuxtLink to="/business-cases">
                     <div
                         class="text-center items-center flex flex-col gap-6 rounded-xl border border-gray-700 bg-gray-900 py-12 w-64"
                     >
                         <Icon icon="noto:briefcase" class="w-16 h-16" />
                         <h2 class="text-3xl text-white font-semibold">
                             Business cases
+                        </h2>
+                    </div>
+                </NuxtLink> -->
+                <NuxtLink to="/chat">
+                    <div
+                        class="text-center items-center flex flex-col gap-6 rounded-xl border border-gray-700 bg-gray-900 py-12 w-64"
+                    >
+                        <Icon icon="fluent-color:chat-multiple-24" class="w-16 h-16" />
+                        <h2 class="text-3xl text-white font-semibold">
+                            Chat
                         </h2>
                     </div>
                 </NuxtLink>
