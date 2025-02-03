@@ -45,7 +45,7 @@
                         </div>
                         <div class="flex-1">
                             <div class="font-bold flex items-center gap-2">
-                                {{ chat.alias }}
+                                {{ chat.email || chat.alias }}
                                 <!-- Unread badge -->
                                 <span
                                     v-if="chat.unreadCount > 0"
@@ -161,6 +161,7 @@ interface ChatItem {
     lastMessage: string;
     timestamp: string;
     unreadCount: number;
+    email: string;
 }
 
 interface Message {
@@ -210,6 +211,7 @@ async function loadChats() {
             lastMessage: chat.lastMessage || '',
             timestamp: chat.timestamp || '',
             unreadCount: 0,
+            email: chat.email || '',
         }));
         if (currentPage.value === 1) {
             chats.value = loadedChats;
@@ -412,6 +414,7 @@ function handleNewChatInsert(payload: {
             lastMessage: newRow.text,
             timestamp: insertedTime,
             unreadCount: 1,
+            email: newRow.email || '',
         };
         chats.value.unshift(newChat);
         // Play the notification sound for a new chat.

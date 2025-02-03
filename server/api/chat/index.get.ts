@@ -54,6 +54,7 @@ export default defineEventHandler(async event => {
             hour: '2-digit',
             minute: '2-digit',
         }),
+        email: chat.email,
     }));
 
     // Get the total number of distinct chats using a second RPC call.
