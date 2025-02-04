@@ -148,26 +148,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="text-red-600 flex gap-2 cursor-pointer">
-                                <span class="text-base-content underline"
-                                    >Ukončiť chat</span
-                                >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="24px"
-                                    height="24px"
-                                    viewBox="0 0 512 512"
-                                >
-                                    <path
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="32"
-                                        d="M304 336v40a40 40 0 0 1-40 40H104a40 40 0 0 1-40-40V136a40 40 0 0 1 40-40h152c22.09 0 48 17.91 48 40v40m64 160l80-80l-80-80m-192 80h256"
-                                    />
-                                </svg>
-                            </div>
+                            <button
+                                class="text-red-600 disabled:text-gray-500 flex gap-2 cursor-pointer items-center underline disabled:no-underline [&>span]:text-base-content [&>span]:disabled:text-gray-500"
+                                :disabled="isConversationClosed"
+                                @click="closeConversation"
+                            >
+                                <span>Ukončiť chat</span>
+                                <Icon icon="radix-icons:exit" class="h-6 w-6" />
+                            </button>
                         </div>
                         <!-- Body -->
                         <div
@@ -214,13 +202,6 @@
                     >
                         Odoslať
                     </button>
-                    <button
-                        class="btn btn-error"
-                        :disabled="isConversationClosed"
-                        @click="closeConversation"
-                    >
-                        Ukončiť konverzáciu
-                    </button>
                 </div>
             </div>
             <!-- disabled overlay if !chatStatus -->
@@ -238,17 +219,13 @@
 
 <script setup lang="ts">
 import {ref, nextTick, onMounted, onUnmounted, watch, computed} from 'vue';
-//   import { useSupabaseClient } from '#supabase/useSupabaseClient';
 import type {Database} from '~/types/database.types';
 
 // Create an Audio instance (make sure to have /notification.mp3 in your public folder)
-const notificationAudio = new Audio('/notification.mp3');
+const notificationAudio = new Audio('/notification.wav');
 
-/* ──────────────────────────────────────────────── */
-/*               TypeScript Interfaces             */
-/* ──────────────────────────────────────────────── */
 interface ChatItem {
-    id: string; // chat_id from the grouping RPC
+    id: string;
     alias: string;
     avatar: string;
     lastMessage: string;
@@ -264,9 +241,6 @@ interface Message {
     timestamp: string;
 }
 
-/* ──────────────────────────────────────────────── */
-/*                Reactive State                   */
-/* ──────────────────────────────────────────────── */
 const chats = ref<ChatItem[]>([]);
 const currentPage = ref(1);
 const totalPages = ref(1);
@@ -278,9 +252,6 @@ const newMessage = ref('');
 const chatContainer = ref<HTMLElement | null>(null);
 const isConversationClosed = ref(false);
 
-/* ──────────────────────────────────────────────── */
-/*     Update Tab Title with Unread Messages         */
-/* ──────────────────────────────────────────────── */
 const totalUnread = computed(() =>
     chats.value.reduce((sum, chat) => sum + chat.unreadCount, 0),
 );
@@ -289,9 +260,6 @@ watch(totalUnread, newVal => {
     document.title = newVal > 0 ? `(${newVal}) New Messages` : 'Chat';
 });
 
-/* ──────────────────────────────────────────────── */
-/*           Chat List Endpoint Integration          */
-/* ──────────────────────────────────────────────── */
 async function loadChats() {
     try {
         const result = await $fetch('/api/chat', {
@@ -334,9 +302,6 @@ async function loadChatStatus() {
     }
 }
 
-/* ──────────────────────────────────────────────── */
-/*             Methods / Functions                 */
-/* ──────────────────────────────────────────────── */
 async function updateChatStatus() {
     try {
         await $fetch('/api/chat/status', {
@@ -463,9 +428,6 @@ async function sendMessage() {
     });
 }
 
-/* ──────────────────────────────────────────────── */
-/*       Realtime Subscription Integration         */
-/* ──────────────────────────────────────────────── */
 const supabase = useSupabaseClient<Database>();
 let chatChannel: ReturnType<typeof supabase.channel> | null = null;
 
