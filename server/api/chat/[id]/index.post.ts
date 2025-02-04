@@ -5,38 +5,36 @@ import {getRouterParam} from 'h3';
 import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
-    // Get Supabase client using the service role.
     const supabase = await serverSupabaseServiceRole<Database>(event);
     const supabaseUser = await serverSupabaseUser(event);
 
-    // Extract the chat ID from the URL parameters.
     const chatId = getRouterParam(event, 'id');
     if (!chatId) {
         throw createError({statusCode: 400, statusMessage: 'Missing chat ID'});
     }
 
-    // Read the request body (expects a JSON payload).
     const body = (await readBody(event)) as {
         text: string;
         alias?: string | null;
         email?: string | null;
         sb_user_id?: string | null;
+        closedBy?: 'agent' | 'user';
     };
 
-    if (!body.text) {
+    if (!body.text && !body.closedBy) {
         throw createError({
             statusCode: 400,
-            statusMessage: 'Missing text in the request body',
+            statusMessage: 'Missing text or closedBy in the request body',
         });
     }
 
-    // Insert a new row into the CHAT table.
     const {data, error} = await supabase.from('CHAT').insert({
         chat_id: chatId,
-        text: body.text,
+        text: body.text ?? '',
         alias: 'agent',
         email: supabaseUser?.email ?? null,
         sb_user_id: supabaseUser?.id ?? null,
+        closed_by: body.closedBy ?? null, // If closedBy = 'agent', store that
     });
 
     if (error) {

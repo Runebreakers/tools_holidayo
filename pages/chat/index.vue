@@ -18,7 +18,7 @@
                             'toggle toggle-ghost': chatStatus === false,
                         }"
                         @change="updateChatStatus"
-                    />
+                    >
                 </label>
             </div>
         </div>
@@ -118,16 +118,20 @@
 
                 <!-- Message Input & Send Button -->
                 <div v-if="selectedChat" class="flex items-center gap-2">
-                    <input
-                        v-model="newMessage"
-                        type="text"
-                        placeholder="Zadajte správu..."
-                        class="input input-bordered flex-1"
-                        @keyup.enter="sendMessage"
-                    />
-                    <button class="btn btn-primary" @click="sendMessage">
-                        Odoslať
-                    </button>
+                <input
+                    v-model="newMessage"
+                    type="text"
+                    placeholder="Zadajte správu..."
+                    class="input input-bordered flex-1"
+                    :disabled="isConversationClosed"
+                    @keyup.enter="sendMessage"
+                >
+                <button class="btn btn-primary" :disabled="isConversationClosed" @click="sendMessage">
+                    Odoslať
+                </button>
+                <button class="btn btn-error" :disabled="isConversationClosed" @click="closeConversation">
+                    Ukončiť konverzáciu
+                </button>
                 </div>
             </div>
             <!-- disabled overlay if !chatStatus -->
@@ -183,6 +187,7 @@ const selectedChat = ref<ChatItem | null>(null);
 const messages = ref<Message[]>([]);
 const newMessage = ref('');
 const chatContainer = ref<HTMLElement | null>(null);
+const isConversationClosed = ref(false);
 
 /* ──────────────────────────────────────────────── */
 /*     Update Tab Title with Unread Messages         */
@@ -256,24 +261,32 @@ async function updateChatStatus() {
 
 async function selectChat(chat: ChatItem) {
     selectedChat.value = chat;
-    // Mark this chat as read:
+    // Mark this chat as read
     chat.unreadCount = 0;
-    // Clear any existing messages before loading
+    // Clear existing messages
     messages.value = [];
+    // Reset closed state before loading
+    isConversationClosed.value = false;
 
     try {
         const messagesData = await $fetch(`/api/chat/${chat.id}`);
 
+        // Check if any row is closed
+        const conversationIsClosed = (messagesData as any[]).some(
+            row => row.closed_by !== null,
+        );
+        isConversationClosed.value = conversationIsClosed;
+
         messages.value = (
-            messagesData as unknown as {
+            messagesData as {
                 id: number;
                 alias: string;
                 text: string;
                 created_at: string;
+                closed_by: 'agent' | 'user' | null;
             }[]
         ).map(msg => ({
             id: msg.id,
-            // Determine sender based on a field, e.g. if msg.sb_user_id exists, assume 'customer'
             sender: ['agent', 'bot'].includes(msg.alias) ? 'agent' : 'customer',
             content: msg.text,
             timestamp: msg.created_at
@@ -303,6 +316,24 @@ async function selectChat(chat: ChatItem) {
             chatContainer.value.scrollTop = chatContainer.value.scrollHeight;
         }
     });
+}
+
+async function closeConversation() {
+    if (!selectedChat.value || isConversationClosed.value) return;
+
+    try {
+        await $fetch(`/api/chat/${selectedChat.value.id}`, {
+            method: 'POST',
+            body: {
+                text: 'Konverzácia bola ukončená agentom.', // or empty string
+                closedBy: 'agent',
+            },
+        });
+        // Mark the conversation as closed in the UI
+        isConversationClosed.value = true;
+    } catch (err) {
+        console.error('Error closing conversation:', err);
+    }
 }
 
 async function sendMessage() {
