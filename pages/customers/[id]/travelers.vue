@@ -25,7 +25,7 @@
                                                 :src="
                                                     getTravelerAvatar(traveler)
                                                 "
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div

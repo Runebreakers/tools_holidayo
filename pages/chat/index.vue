@@ -18,7 +18,7 @@
                             'toggle toggle-ghost': chatStatus === false,
                         }"
                         @change="updateChatStatus"
-                    >
+                    />
                 </label>
             </div>
         </div>
@@ -118,20 +118,28 @@
 
                 <!-- Message Input & Send Button -->
                 <div v-if="selectedChat" class="flex items-center gap-2">
-                <input
-                    v-model="newMessage"
-                    type="text"
-                    placeholder="Zadajte správu..."
-                    class="input input-bordered flex-1"
-                    :disabled="isConversationClosed"
-                    @keyup.enter="sendMessage"
-                >
-                <button class="btn btn-primary" :disabled="isConversationClosed" @click="sendMessage">
-                    Odoslať
-                </button>
-                <button class="btn btn-error" :disabled="isConversationClosed" @click="closeConversation">
-                    Ukončiť konverzáciu
-                </button>
+                    <input
+                        v-model="newMessage"
+                        type="text"
+                        placeholder="Zadajte správu..."
+                        class="input input-bordered flex-1"
+                        :disabled="isConversationClosed"
+                        @keyup.enter="sendMessage"
+                    />
+                    <button
+                        class="btn btn-primary"
+                        :disabled="isConversationClosed"
+                        @click="sendMessage"
+                    >
+                        Odoslať
+                    </button>
+                    <button
+                        class="btn btn-error"
+                        :disabled="isConversationClosed"
+                        @click="closeConversation"
+                    >
+                        Ukončiť konverzáciu
+                    </button>
                 </div>
             </div>
             <!-- disabled overlay if !chatStatus -->
@@ -272,9 +280,9 @@ async function selectChat(chat: ChatItem) {
         const messagesData = await $fetch(`/api/chat/${chat.id}`);
 
         // Check if any row is closed
-        const conversationIsClosed = (messagesData as any[]).some(
-            row => row.closed_by !== null,
-        );
+        const conversationIsClosed = (
+            messagesData as Database['public']['Tables']['CHAT']['Row'][]
+        ).some(row => row.closed_by !== null);
         isConversationClosed.value = conversationIsClosed;
 
         messages.value = (
