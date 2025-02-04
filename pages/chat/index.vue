@@ -1,9 +1,8 @@
 <template>
-    <div>
+    <div class="container mx-auto flex flex-col gap-4">
         <!-- controls -->
-        <div
-            class="w-screen flex justify-end items-center py-2 px-8 relative z-10"
-        >
+        <div class="flex justify-between pb-2 relative z-10">
+            <h1 class="text-xl font-semibold">Holidayo Live Chat</h1>
             <!-- Chat status switch -->
             <div className="form-control w-32">
                 <label class="label cursor-pointer">
@@ -22,77 +21,159 @@
                 </label>
             </div>
         </div>
-        <div class="flex h-[80dvh]">
+        <div class="flex h-[80dvh] bg-base-100 rounded-2xl">
             <!-- Left Panel: Chat List (30vw) -->
-            <div class="w-[30vw] border-r border-gray-300 p-4 overflow-y-auto">
-                <h2 class="text-xl font-bold mb-4">Chats</h2>
-                <ul>
-                    <li
-                        v-for="chat in chats"
-                        :key="chat.id"
-                        class="flex items-center gap-4 p-2 cursor-pointer hover:bg-gray-100 transition-colors relative"
-                        :class="{
-                            'bg-gray-200':
-                                selectedChat && selectedChat.id === chat.id,
-                        }"
-                        @click="selectChat(chat)"
+            <div class="w-[30vw] border-r border-base-300 overflow-y-auto">
+                <!-- Header -->
+                <div
+                    class="flex gap-4 border-b border-base-300 p-4 bg-base-200/30"
+                >
+                    <label
+                        class="input input-bordered w-full flex items-center gap-2"
                     >
-                        <!-- Avatar: Display initials inside a circle -->
-                        <div
-                            class="w-10 h-10 rounded-full bg-gray-500 flex items-center justify-center text-white font-bold"
+                        <input
+                            type="text"
+                            class="grow"
+                            placeholder="Hľadať v chatoch"
+                        />
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 16 16"
+                            fill="currentColor"
+                            class="h-4 w-4 opacity-70"
                         >
-                            {{ chat.avatar }}
-                        </div>
-                        <div class="flex-1">
-                            <div class="font-bold flex items-center gap-2">
-                                {{ chat.email || chat.alias }}
-                                <!-- Unread badge -->
-                                <span
-                                    v-if="chat.unreadCount > 0"
-                                    class="badge badge-error text-xs"
-                                >
-                                    {{ chat.unreadCount }}
-                                </span>
-                            </div>
+                            <path
+                                fill-rule="evenodd"
+                                d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                    </label>
+                </div>
+                <!-- Body -->
+                <div class="p-4">
+                    <h2 class="text-xl font-medium my-4">Chats</h2>
+                    <ul>
+                        <li
+                            v-for="chat in chats"
+                            :key="chat.id"
+                            class="flex items-center gap-4 p-2 cursor-pointer hover:bg-base-200 my-1 transition-colors relative rounded-xl"
+                            :class="{
+                                'bg-base-300':
+                                    selectedChat && selectedChat.id === chat.id,
+                            }"
+                            @click="selectChat(chat)"
+                        >
+                            <!-- Avatar: Display initials inside a circle -->
                             <div
-                                class="text-sm text-gray-500 truncate max-w-[300px]"
+                                class="w-10 h-10 rounded-full bg-gray-500 flex items-center justify-center text-white font-bold"
                             >
-                                {{ chat.lastMessage }}
+                                {{ chat.avatar }}
                             </div>
-                        </div>
-                        <div class="text-xs text-gray-400 truncate">
-                            {{ chat.timestamp }}
-                        </div>
-                    </li>
-                </ul>
-                <!-- Load More Button -->
-                <div v-if="currentPage < totalPages" class="text-center mt-4">
-                    <button
-                        class="btn btn-outline btn-sm"
-                        @click="loadMoreChats"
+                            <div class="flex-1">
+                                <div class="font-bold flex items-center gap-2">
+                                    {{ chat.email || chat.alias }}
+                                    <!-- Unread badge -->
+                                    <span
+                                        v-if="chat.unreadCount > 0"
+                                        class="badge badge-error text-xs"
+                                    >
+                                        {{ chat.unreadCount }}
+                                    </span>
+                                </div>
+                                <div
+                                    class="text-sm text-gray-500 truncate max-w-[300px]"
+                                >
+                                    {{ chat.lastMessage }}
+                                </div>
+                            </div>
+                            <div class="text-xs text-gray-400 truncate">
+                                {{ chat.timestamp }}
+                            </div>
+                        </li>
+                    </ul>
+                    <!-- Load More Button -->
+                    <div
+                        v-if="currentPage < totalPages"
+                        class="text-center mt-4"
                     >
-                        Load More
-                    </button>
+                        <button
+                            class="btn btn-outline btn-sm"
+                            @click="loadMoreChats"
+                        >
+                            Load More
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- Main Container: Chat History & Message Input (70vw) -->
-            <div class="w-[70vw] flex flex-col p-4">
+            <div class="w-[70vw] flex flex-col">
                 <div
                     ref="chatContainer"
                     class="flex-1 overflow-y-auto mb-4 no-scrollbar"
                 >
                     <div
                         v-if="!selectedChat"
-                        class="text-center text-gray-500 mt-8"
+                        class="text-center text-gray-500 mt-8 p-4"
                     >
                         Vyberte chat zo zoznamu pre zobrazenie histórie správ.
                     </div>
                     <div v-else>
+                        <!-- Header -->
+                        <div
+                            class="flex items-center justify-between w-full h-[81px] border-b border-base-300 p-4 bg-base-200/30"
+                        >
+                            <div class="flex items-center gap-4">
+                                <!-- Avatar: Display initials inside a circle -->
+                                <div
+                                    class="w-10 h-10 rounded-full bg-gray-500 flex items-center justify-center text-white font-bold"
+                                >
+                                    {{ selectedChat.avatar }}
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="font-bold flex items-center gap-2"
+                                    >
+                                        Martin Uhrin
+                                        <!-- Unread badge -->
+                                    </div>
+                                    <div
+                                        class="text-sm text-gray-500 truncate max-w-[300px]"
+                                    >
+                                        {{
+                                            selectedChat.email ||
+                                            selectedChat.alias
+                                        }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-red-600 flex gap-2 cursor-pointer">
+                                <span class="text-base-content underline"
+                                    >Ukončiť chat</span
+                                >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24px"
+                                    height="24px"
+                                    viewBox="0 0 512 512"
+                                >
+                                    <path
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="32"
+                                        d="M304 336v40a40 40 0 0 1-40 40H104a40 40 0 0 1-40-40V136a40 40 0 0 1 40-40h152c22.09 0 48 17.91 48 40v40m64 160l80-80l-80-80m-192 80h256"
+                                    />
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Body -->
                         <div
                             v-for="msg in messages"
                             :key="msg.id"
-                            class="mb-2 flex flex-col"
+                            class="mb-2 flex flex-col p-4"
                             :class="
                                 msg.sender === 'agent'
                                     ? 'items-end'
@@ -117,7 +198,7 @@
                 </div>
 
                 <!-- Message Input & Send Button -->
-                <div v-if="selectedChat" class="flex items-center gap-2">
+                <div v-if="selectedChat" class="flex items-center gap-2 p-4">
                     <input
                         v-model="newMessage"
                         type="text"
