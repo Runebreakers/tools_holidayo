@@ -172,6 +172,12 @@ export const statusToColor = {
         badge: 'badge-warning',
         select: 'select-warning',
     },
+    waiting_for_approval: {
+        bg: 'bg-warning',
+        text: 'text-warning',
+        badge: 'badge-warning',
+        select: 'select-warning',
+    },
 };
 
 export const paymentStatusToColor = {
