@@ -11,12 +11,14 @@
                     :order-date="order.date"
                     :payment-status="order.paymentStatus"
                     :order-status="order.agentStatus"
+                    :order-state-status="order.status"
                     :is-canceled="order.status === 'canceled'"
                     :products="order.products"
                     :subtotal="''"
                     :tax="''"
                     :price="order.price"
                     @status-change="onStatusChange"
+                    @order-status-change="onOrderStatusChange"
                     @cancel-order="onCancelOrder"
                 />
                 <OrderPaymentsList
@@ -219,6 +221,38 @@ const onStatusChange = async (newStatus: OrderItem['agentStatus']) => {
 
     const response = await $fetch(
         `/api/orders/${order.value.bookingCode}/status`,
+        {
+            method: 'PUT',
+            body: {
+                status: newStatus,
+                session_id: order.value.sessionId,
+            },
+        },
+    );
+
+    if (response.statusCode === 200) {
+        // Show success toast
+        toast.success('Stav objednávky bol úspešne zmenený.', {
+            position: 'bottom-center',
+        });
+        // order.value.status = newStatus;
+    } else {
+        // Show error toast
+        toast.error('Nastala chyba pri zmene stavu objednávky.', {
+            position: 'bottom-center',
+        });
+    }
+};
+
+// call orders/bookingCode/order-status
+const onOrderStatusChange = async (newStatus: OrderItem['status']) => {
+    console.log('Order status change triggered:', newStatus);
+    if (!order.value) return;
+    if (order.value.status === newStatus) return;
+    // Update the order status
+
+    const response = await $fetch(
+        `/api/orders/${order.value.bookingCode}/order-status`,
         {
             method: 'PUT',
             body: {

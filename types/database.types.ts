@@ -6669,7 +6669,8 @@ export type Database = {
                 | 'completed'
                 | 'canceled'
                 | 'draft'
-                | 'cancelation_requested';
+                | 'cancelation_requested'
+                | 'waiting_for_approval';
             payment_log_source: 'card' | 'transfer' | 'unknown';
             payment_log_status: 'success' | 'failed';
             payment_status:
@@ -6683,6 +6684,11 @@ export type Database = {
             review_status: 'pending' | 'approved' | 'declined';
             source: 'app' | 'web';
             transportation_type: 'bus' | 'plane' | 'train';
+            travel_office:
+                | 'hydrotour'
+                | 'juventour'
+                | 'fischersk'
+                | 'kartagosk';
             traveler_category: 'adult' | 'child' | 'infant';
             vacation_date_pool_type: 'Zájazd';
         };

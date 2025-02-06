@@ -38,13 +38,32 @@
                 </select>
 
                 <!-- Cancel order button -->
-                <button
-                    class="btn btn-error btn-sm"
-                    :disabled="isCanceled"
-                    @click="onCancelOrder"
-                >
-                    Zrušiť objednávku
-                </button>
+                <!-- Instead of directly showing 'Zrušiť objednávku', do: -->
+                <div v-if="currentOrderStateStatus === 'waiting_for_approval'">
+                    <!-- Two buttons: Approve and Cancel -->
+                    <button
+                        class="btn btn-primary btn-sm"
+                        @click="onApproval(true)"
+                    >
+                        Approve Order
+                    </button>
+                    <button
+                        class="btn btn-error btn-sm"
+                        @click="onApproval(false)"
+                    >
+                        Cancel Order
+                    </button>
+                </div>
+                <div v-else>
+                    <!-- Original single cancel button -->
+                    <button
+                        class="btn btn-error btn-sm"
+                        :disabled="isCanceled"
+                        @click="onCancelOrder"
+                    >
+                        Zrušiť objednávku
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -171,6 +190,7 @@ const props = defineProps<{
     orderDate: string;
     paymentStatus: OrderItem['paymentStatus'];
     orderStatus: OrderItem['agentStatus'];
+    orderStateStatus: OrderItem['status'];
     products: Array<{
         id: string | number;
         name: string;
@@ -187,11 +207,17 @@ const props = defineProps<{
 // Emit Event Definition
 const emits = defineEmits<{
     (e: 'status-change', newStatus: OrderItem['agentStatus']): void;
+    (
+        e: 'order-status-change',
+        newStatus: OrderItem['status'],
+        approvalFlag: boolean,
+    ): void;
     (e: 'cancel-order'): void;
 }>();
 
 // Reactive Variables
 const currentStatus = ref(props.orderStatus);
+const currentOrderStateStatus = ref(props.orderStateStatus);
 const pendingStatus = ref<OrderItem['agentStatus'] | undefined>();
 const showStatusChangeModal = ref(false);
 const showCancelOrderModal = ref(false);
@@ -238,6 +264,14 @@ const confirmStatusChange = () => {
     // Emit the status-change event to the parent component
     emits('status-change', currentStatus.value);
 };
+
+function onApproval(approve: boolean) {
+    // You could set your new status name as needed
+    // e.g. "approved" vs "canceled"
+    const newStatus = approve ? 'draft' : 'canceled';
+    // second param is the 'approvalFlag' for parent logic
+    emits('order-status-change', newStatus, approve);
+}
 
 const cancelStatusChange = () => {
     showStatusChangeModal.value = false;

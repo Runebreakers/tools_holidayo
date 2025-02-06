@@ -8,7 +8,8 @@ export interface OrderListItem {
         | 'completed'
         | 'canceled'
         | 'draft'
-        | 'cancelation_requested';
+        | 'cancelation_requested'
+        | 'waiting_for_approval';
     paymentStatus:
         | 'failed'
         | 'failed_verification_ecdsa'
@@ -97,6 +98,7 @@ export const statusToLabels = {
     cancelation_requested: 'Žiadosť o stornovanie',
     canceled: 'Stornovaná',
     completed: 'Dokončená',
+    waiting_for_approval: 'Čaká na schválenie',
 };
 
 export const agentStatusToLabels = {
