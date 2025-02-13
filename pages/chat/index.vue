@@ -3,6 +3,13 @@
         <!-- controls -->
         <div class="flex justify-between pb-2 relative z-10">
             <h1 class="text-xl font-semibold">Holidayo Live Chat</h1>
+            <!-- hidden audio input -->
+            <audio
+                id="notification"
+                src="/notification.wav"
+                preload="auto"
+                class="hidden"
+            />
             <!-- Chat status switch -->
             <div className="form-control w-32">
                 <label class="label cursor-pointer">
