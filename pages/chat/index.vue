@@ -443,6 +443,12 @@ function handleNewChatInsert(payload: {
     const sender = !['agent', 'bot'].includes(newRow.alias || '')
         ? 'customer'
         : 'agent';
+
+    if (sender === 'customer') {
+        // Play the notification sound for a new chat.
+        notificationAudio.play().catch(err => console.error(err));
+    }
+
     // Format the timestamp.
     const insertedTime = new Date(newRow.created_at).toLocaleTimeString([], {
         hour: '2-digit',
@@ -463,8 +469,6 @@ function handleNewChatInsert(payload: {
         if (!selectedChat.value || selectedChat.value.id !== newRow.chat_id) {
             chats.value[existingChatIndex].unreadCount =
                 (chats.value[existingChatIndex].unreadCount || 0) + 1;
-            // Play the notification sound.
-            notificationAudio.play().catch(err => console.error(err));
         } else {
             const newMessages = messages.value.filter(msg => msg.id > 0);
             // If this chat is open, append the new message.
@@ -499,8 +503,6 @@ function handleNewChatInsert(payload: {
             email: newRow.email || '',
         };
         chats.value.unshift(newChat);
-        // Play the notification sound for a new chat.
-        notificationAudio.play().catch(err => console.error(err));
     }
 }
 
