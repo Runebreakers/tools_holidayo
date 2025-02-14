@@ -27,7 +27,8 @@
         "nuxt": "^3.12.3",
         "nuxt-svgo": "4.0.1",
         "supabase": "1.4.1",
-        "vue": "latest"
+        "vue": "latest",
+        "vue3-emoji-picker": "^1.1.8"
     },
     "devDependencies": {
         "@iconify/vue": "^4.1.2"
