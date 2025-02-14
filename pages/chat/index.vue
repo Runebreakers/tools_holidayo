@@ -8,7 +8,7 @@
             <!-- hidden audio input -->
             <audio
                 id="notification"
-                src="/notification.wav"
+                src="/new-notification.mp3"
                 preload="auto"
                 class="hidden"
             />
@@ -36,7 +36,9 @@
                 class="lg:w-[30vw] w-16 flex flex-col border-r border-base-300 overflow-y-auto drawer lg:drawer-open no-scrollbar"
             >
                 <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
-                <div class="drawer-content flex flex-col lg:hidden overflow-y-auto no-scrollbar">
+                <div
+                    class="drawer-content flex flex-col lg:hidden overflow-y-auto no-scrollbar"
+                >
                     <label
                         for="my-drawer-2"
                         class="btn sticky top-0 z-10 drawer-button lg:hidden bg-base-100 py-10 content-center mb-2 rounded-none"
@@ -92,7 +94,9 @@
                         <div
                             class="flex sticky z-10 top-20 lg:top-0 border-b border-base-300 bg-base-100 rounded-tl-xl"
                         >
-                            <div class="flex gap-4 p-4 bg-base-200/30 w-full rounded-tl-xl">
+                            <div
+                                class="flex gap-4 p-4 bg-base-200/30 w-full rounded-tl-xl"
+                            >
                                 <label
                                     class="input input-bordered w-full flex items-center gap-2"
                                 >
@@ -211,10 +215,10 @@
                     </div>
                     <div v-else>
                         <!-- Header -->
-                        <div
-                            class="flex sticky top-0 bg-base-100 rounded-r-xl"
-                        >
-                            <div class="flex items-center justify-between w-full h-[81px] border-b border-base-300 p-4 bg-base-200/30">
+                        <div class="flex sticky top-0 bg-base-100 rounded-r-xl">
+                            <div
+                                class="flex items-center justify-between w-full h-[81px] border-b border-base-300 p-4 bg-base-200/30"
+                            >
                                 <div class="flex items-center gap-4">
                                     <!-- Avatar: Display initials inside a circle -->
                                     <div
@@ -262,8 +266,13 @@
                                     :disabled="isConversationClosed"
                                     @click="closeConversation"
                                 >
-                                    <span class="hidden lg:flex">Ukončiť chat</span>
-                                    <Icon icon="radix-icons:exit" class="h-6 w-6" />
+                                    <span class="hidden lg:flex"
+                                        >Ukončiť chat</span
+                                    >
+                                    <Icon
+                                        icon="radix-icons:exit"
+                                        class="h-6 w-6"
+                                    />
                                 </button>
                             </div>
                         </div>
@@ -380,7 +389,7 @@ const handleEmojiClick = (emojiObject: {emoji: string}) => {
 };
 
 // Create an Audio instance (make sure to have /notification.mp3 in your public folder)
-const notificationAudio = new Audio('/notification.wav');
+const notificationAudio = new Audio('/new-notification.mp3');
 
 interface ChatItem {
     id: string;
