@@ -332,7 +332,7 @@
                             <emoji-picker
                                 v-if="isEmojiPickerVisible"
                                 class="absolute bottom-14 right-0 z-10"
-                                @emoji-click="handleEmojiClick"
+                                @select="handleEmojiClick"
                             />
                         </div>
                     </div>
@@ -374,7 +374,7 @@
 <script setup lang="ts">
 import {ref, nextTick, onMounted, onUnmounted, watch, computed} from 'vue';
 import type {Database} from '~/types/database.types';
-import EmojiPicker from 'vue3-emoji-picker';
+import EmojiPicker, {type EmojiExt} from 'vue3-emoji-picker';
 import 'vue3-emoji-picker/css';
 
 const isEmojiPickerVisible = ref(false);
@@ -383,9 +383,9 @@ const toggleEmojiPicker = () => {
     isEmojiPickerVisible.value = !isEmojiPickerVisible.value;
 };
 
-const handleEmojiClick = (emojiObject: {emoji: string}) => {
-    newMessage.value += emojiObject.emoji; // Add the selected emoji directly to newMessage
-    isEmojiPickerVisible.value = false; // Hide the emoji picker after selection
+const handleEmojiClick = (emojiObject: EmojiExt) => {
+    newMessage.value += emojiObject.i;
+    isEmojiPickerVisible.value = false;
 };
 
 // Create an Audio instance (make sure to have /notification.mp3 in your public folder)
