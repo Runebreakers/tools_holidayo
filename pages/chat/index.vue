@@ -33,13 +33,13 @@
         <div class="flex h-[80dvh] bg-base-100 rounded-2xl">
             <!-- Left Panel: Chat List (30vw) -->
             <div
-                class="lg:w-[30vw] w-16 flex flex-col border-r border-base-300 overflow-y-auto drawer lg:drawer-open"
+                class="lg:w-[30vw] w-16 flex flex-col border-r border-base-300 overflow-y-auto drawer lg:drawer-open no-scrollbar"
             >
                 <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
-                <div class="drawer-content flex flex-col lg:hidden">
+                <div class="drawer-content flex flex-col lg:hidden overflow-y-auto no-scrollbar">
                     <label
                         for="my-drawer-2"
-                        class="btn drawer-button lg:hidden bg-transparent py-10 content-center mb-2 rounded-none"
+                        class="btn sticky top-0 z-10 drawer-button lg:hidden bg-base-100 py-10 content-center mb-2 rounded-none"
                     >
                         <svg
                             class="swap-off fill-current"
@@ -53,7 +53,7 @@
                             />
                         </svg>
                     </label>
-                    <ul>
+                    <ul class="">
                         <li
                             v-for="chat in chats"
                             :key="chat.id"
@@ -79,43 +79,45 @@
                         </li>
                     </ul>
                 </div>
-                <div class="drawer-side">
+                <div class="drawer-side z-10 no-scrollbar">
                     <label
                         for="my-drawer-2"
                         aria-label="close sidebar"
                         class="drawer-overlay"
                     />
                     <div
-                        class="bg-base-100 lg:bg-transparent min-h-full w-80 lg:w-full pt-20 lg:pt-0"
+                        class="bg-base-100 min-h-full w-80 lg:w-full pt-20 lg:pt-0 rounded-tl-xl rounded-bl-xl"
                     >
                         <!-- Header -->
                         <div
-                            class="flex gap-4 border-b border-base-300 p-4 bg-base-200/30"
+                            class="flex sticky z-10 top-20 lg:top-0 border-b border-base-300 bg-base-100 rounded-tl-xl"
                         >
-                            <label
-                                class="input input-bordered w-full flex items-center gap-2"
-                            >
-                                <input
-                                    type="text"
-                                    class="grow"
-                                    placeholder="Hľadať v chatoch"
-                                />
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 16 16"
-                                    fill="currentColor"
-                                    class="h-4 w-4 opacity-70"
+                            <div class="flex gap-4 p-4 bg-base-200/30 w-full rounded-tl-xl">
+                                <label
+                                    class="input input-bordered w-full flex items-center gap-2"
                                 >
-                                    <path
-                                        fill-rule="evenodd"
-                                        d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
-                                        clip-rule="evenodd"
+                                    <input
+                                        type="text"
+                                        class="grow"
+                                        placeholder="Hľadať v chatoch"
                                     />
-                                </svg>
-                            </label>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 16 16"
+                                        fill="currentColor"
+                                        class="h-4 w-4 opacity-70"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>
+                                </label>
+                            </div>
                         </div>
                         <!-- Body -->
-                        <div class="p-4">
+                        <div class="p-4 overflow-y-auto">
                             <h2 class="text-xl font-medium my-4">Chats</h2>
                             <ul>
                                 <li
@@ -210,58 +212,60 @@
                     <div v-else>
                         <!-- Header -->
                         <div
-                            class="flex items-center justify-between w-full h-[81px] border-b border-base-300 p-4 bg-base-200/30"
+                            class="flex sticky top-0 bg-base-100 rounded-r-xl"
                         >
-                            <div class="flex items-center gap-4">
-                                <!-- Avatar: Display initials inside a circle -->
-                                <div
-                                    class="w-10 h-10 rounded-full bg-gray-500 flex items-center justify-center text-white font-bold"
-                                >
-                                    {{ selectedChat.avatar }}
-                                </div>
-                                <div class="flex-1">
+                            <div class="flex items-center justify-between w-full h-[81px] border-b border-base-300 p-4 bg-base-200/30">
+                                <div class="flex items-center gap-4">
+                                    <!-- Avatar: Display initials inside a circle -->
                                     <div
-                                        class="font-bold flex items-center gap-2"
+                                        class="w-10 h-10 rounded-full bg-gray-500 flex items-center justify-center text-white font-bold"
                                     >
-                                        Name Surname
-                                        <!-- Unread badge -->
+                                        {{ selectedChat.avatar }}
                                     </div>
-                                    <div
-                                        class="text-sm text-gray-500 truncate max-w-[300px]"
-                                    >
-                                        <span class="block lg:hidden">
-                                            {{
-                                                (
-                                                    selectedChat.email ||
-                                                    selectedChat.alias
-                                                ).slice(0, 20)
-                                            }}<span
-                                                v-if="
+                                    <div class="flex-1">
+                                        <div
+                                            class="font-bold flex items-center gap-2"
+                                        >
+                                            Name Surname
+                                            <!-- Unread badge -->
+                                        </div>
+                                        <div
+                                            class="text-sm text-gray-500 truncate max-w-[300px]"
+                                        >
+                                            <span class="block lg:hidden">
+                                                {{
                                                     (
                                                         selectedChat.email ||
                                                         selectedChat.alias
-                                                    ).length > 20
-                                                "
-                                                >...</span
-                                            >
-                                        </span>
-                                        <span class="hidden lg:block">
-                                            {{
-                                                selectedChat.email ||
-                                                selectedChat.alias
-                                            }}
-                                        </span>
+                                                    ).slice(0, 20)
+                                                }}<span
+                                                    v-if="
+                                                        (
+                                                            selectedChat.email ||
+                                                            selectedChat.alias
+                                                        ).length > 20
+                                                    "
+                                                    >...</span
+                                                >
+                                            </span>
+                                            <span class="hidden lg:block">
+                                                {{
+                                                    selectedChat.email ||
+                                                    selectedChat.alias
+                                                }}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
+                                <button
+                                    class="text-red-600 disabled:text-gray-500 flex gap-2 cursor-pointer items-center underline disabled:no-underline [&>span]:text-base-content [&>span]:disabled:text-gray-500"
+                                    :disabled="isConversationClosed"
+                                    @click="closeConversation"
+                                >
+                                    <span class="hidden lg:flex">Ukončiť chat</span>
+                                    <Icon icon="radix-icons:exit" class="h-6 w-6" />
+                                </button>
                             </div>
-                            <button
-                                class="text-red-600 disabled:text-gray-500 flex gap-2 cursor-pointer items-center underline disabled:no-underline [&>span]:text-base-content [&>span]:disabled:text-gray-500"
-                                :disabled="isConversationClosed"
-                                @click="closeConversation"
-                            >
-                                <span class="hidden lg:flex">Ukončiť chat</span>
-                                <Icon icon="radix-icons:exit" class="h-6 w-6" />
-                            </button>
                         </div>
                         <!-- Body -->
                         <div

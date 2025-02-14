@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-base-100 sticky top-0 z-10 lg:h-[90px] shadow-sm">
+    <div class="bg-base-100 sticky top-0 lg:h-[90px] shadow-sm z-20">
         <div class="container mx-auto p-4">
             <header>
                 <div
