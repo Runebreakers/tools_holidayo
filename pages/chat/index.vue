@@ -13,7 +13,7 @@
                 class="hidden"
             />
             <!-- Chat status switch -->
-            <div className="form-control w-32">
+            <div className="form-control w-32 z-10">
                 <label class="label cursor-pointer">
                     <span class="label-text text-lg font-semibold">{{
                         chatStatus === true ? 'Online' : 'Offline'
@@ -361,7 +361,7 @@
             <!-- disabled overlay if !chatStatus -->
             <div
                 v-if="!chatStatus"
-                class="absolute h-fill lg:top-[15%] top-[20%] w-full left-0 bottom-0 bg-black bg-opacity-50 flex items-center justify-center"
+                class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center"
             >
                 <div class="text-white text-2xl font-bold">
                     Chat je momentálne offline.
