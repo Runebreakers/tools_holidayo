@@ -107,9 +107,11 @@
         <div class="w-full flex justify-end p-8">
             <div class="grid grid-cols-2 gap-1 gap-x-6 w-fit">
                 <p>Medzisúčet:</p>
-                <p class="text-right">{{ subtotal }} €</p>
+                <p class="text-right">
+                    {{ formatCurrency(parseFloat(subtotal)) }}
+                </p>
                 <p>DPH:</p>
-                <p class="text-right">{{ tax }} €</p>
+                <p class="text-right">{{ formatCurrency(parseFloat(tax)) }}</p>
                 <p class="font-semibold">Spolu:</p>
                 <p class="font-semibold text-right">
                     {{ formatCurrency(parseFloat(price)) }}
