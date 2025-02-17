@@ -3,7 +3,7 @@
 import {serverSupabaseServiceRole} from '#supabase/server';
 import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
-import {getPdfServiceUrl} from '~/utils/getRequestUrl';
+import {getPdfServiceUrl, getNonVercelRequestUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
@@ -63,6 +63,18 @@ export default defineEventHandler(async event => {
               }
             : undefined;
 
+    const orderDocuments = Object.values(
+        getDocuments(
+            order.travel_office as 'hydrotour' | 'fischersk' | 'kartagosk',
+        ),
+    ).map(url => {
+        return {
+            type: 'pdf',
+            name: url.split('/')[url.split('/').length - 1],
+            createdAt: order.created_at,
+            url: url,
+        };
+    }) as OrderItem['documents'];
     const mappedData: OrderItem = {
         id: order.id.toString(),
         date: order.created_at,
@@ -113,6 +125,7 @@ export default defineEventHandler(async event => {
         })),
         documents: order.ORDERING_PERSON[0]?.email
             ? [
+                  ...orderDocuments,
                   {
                       type: 'pdf',
                       name: `Faktura-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
@@ -147,3 +160,29 @@ export default defineEventHandler(async event => {
         orderDetail: mappedData,
     };
 });
+
+const getDocuments = (
+    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk',
+) => {
+    if (travelOffice === 'hydrotour') {
+        return {
+            ckVop: `${getNonVercelRequestUrl()}/documents/01-HDT-Vseobecne_podmienky.pdf`,
+            holidayoVop: `${getNonVercelRequestUrl()}/obchodne-podmienky`,
+            certificatInsPoist: `${getNonVercelRequestUrl()}/documents/02HDT-CPI2024.pdf`,
+            ecpInfoDoc: `${getNonVercelRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
+            ecpKompletPoist: `${getNonVercelRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
+            ecpVpp: `${getNonVercelRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
+            ecpGdpr: `${getNonVercelRequestUrl()}/documents/04-ECP_GDPR.pdf`,
+        };
+    }
+
+    return {
+        ckVop: `${getNonVercelRequestUrl()}/documents/01-DT-Vseobecne_podmienky.pdf`,
+        holidayoVop: `${getNonVercelRequestUrl()}/obchodne-podmienky`,
+        certificatInsPoist: `${getNonVercelRequestUrl()}/documents/02DT-CPI2024.pdf`,
+        ecpInfoDoc: `${getNonVercelRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
+        ecpKompletPoist: `${getNonVercelRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
+        ecpVpp: `${getNonVercelRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
+        ecpGdpr: `${getNonVercelRequestUrl()}/documents/04-ECP_GDPR.pdf`,
+    };
+};
