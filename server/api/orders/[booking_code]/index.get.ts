@@ -3,7 +3,7 @@
 import {serverSupabaseServiceRole} from '#supabase/server';
 import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
-import {getPdfServiceUrl, getNonVercelRequestUrl} from '~/utils/getRequestUrl';
+import {getPdfServiceUrl, getAppRequestUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
@@ -130,7 +130,7 @@ export default defineEventHandler(async event => {
                       type: 'pdf',
                       name: `Faktura-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
                       createdAt: order.created_at,
-                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}`,
+                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}?apiKey=cfa5ab92-6ddc-4cfc-85b5-34a49c116f04`,
                   },
                   {
                       type: 'pdf',
@@ -138,8 +138,8 @@ export default defineEventHandler(async event => {
                       createdAt: order.created_at,
                       url:
                           order.travel_office === 'hydrotour'
-                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}`
-                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}`,
+                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}?apiKey=cfa5ab92-6ddc-4cfc-85b5-34a49c116f04`
+                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}?apiKey=cfa5ab92-6ddc-4cfc-85b5-34a49c116f04`,
                   },
               ]
             : [],
@@ -166,23 +166,23 @@ const getDocuments = (
 ) => {
     if (travelOffice === 'hydrotour') {
         return {
-            ckVop: `${getNonVercelRequestUrl()}/documents/01-HDT-Vseobecne_podmienky.pdf`,
-            holidayoVop: `${getNonVercelRequestUrl()}/obchodne-podmienky`,
-            certificatInsPoist: `${getNonVercelRequestUrl()}/documents/02HDT-CPI2024.pdf`,
-            ecpInfoDoc: `${getNonVercelRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
-            ecpKompletPoist: `${getNonVercelRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
-            ecpVpp: `${getNonVercelRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
-            ecpGdpr: `${getNonVercelRequestUrl()}/documents/04-ECP_GDPR.pdf`,
+            ckVop: `${getAppRequestUrl()}/documents/01-HDT-Vseobecne_podmienky.pdf`,
+            holidayoVop: `${getAppRequestUrl()}/obchodne-podmienky`,
+            certificatInsPoist: `${getAppRequestUrl()}/documents/02HDT-CPI2024.pdf`,
+            ecpInfoDoc: `${getAppRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
+            ecpKompletPoist: `${getAppRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
+            ecpVpp: `${getAppRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
+            ecpGdpr: `${getAppRequestUrl()}/documents/04-ECP_GDPR.pdf`,
         };
     }
 
     return {
-        ckVop: `${getNonVercelRequestUrl()}/documents/01-DT-Vseobecne_podmienky.pdf`,
-        holidayoVop: `${getNonVercelRequestUrl()}/obchodne-podmienky`,
-        certificatInsPoist: `${getNonVercelRequestUrl()}/documents/02DT-CPI2024.pdf`,
-        ecpInfoDoc: `${getNonVercelRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
-        ecpKompletPoist: `${getNonVercelRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
-        ecpVpp: `${getNonVercelRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
-        ecpGdpr: `${getNonVercelRequestUrl()}/documents/04-ECP_GDPR.pdf`,
+        ckVop: `${getAppRequestUrl()}/documents/01-DT-Vseobecne_podmienky.pdf`,
+        holidayoVop: `${getAppRequestUrl()}/obchodne-podmienky`,
+        certificatInsPoist: `${getAppRequestUrl()}/documents/02DT-CPI2024.pdf`,
+        ecpInfoDoc: `${getAppRequestUrl()}/documents/01-ECP_Informacny-dokument.pdf`,
+        ecpKompletPoist: `${getAppRequestUrl()}/documents/02-ECP_Komplexne-cestovne-poistenie-k-zajazdom.pdf`,
+        ecpVpp: `${getAppRequestUrl()}/documents/03-ECP_Vseobecne-poistne-podmienky.pdf`,
+        ecpGdpr: `${getAppRequestUrl()}/documents/04-ECP_GDPR.pdf`,
     };
 };
