@@ -33,6 +33,8 @@ export interface OrderItem extends OrderListItem {
         startDate: string;
         endDate: string;
         catering: string;
+        vacationCity: string;
+        vacationCountry: string;
     };
     products: {
         id: string;

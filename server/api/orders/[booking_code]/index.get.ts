@@ -78,6 +78,8 @@ export default defineEventHandler(async event => {
             startDate: order.ORDER_DETAILS[0].date_from || '',
             endDate: order.ORDER_DETAILS[0].date_to || '',
             catering: order.ORDER_DETAILS[0].catering || '',
+            vacationCity: order.ORDER_DETAILS[0].vacation_city || '',
+            vacationCountry: order.ORDER_DETAILS[0].vacation_country || '',
         },
         products: productsFromPayments,
         price: (order.full_price + order.insurance_price).toString(),
