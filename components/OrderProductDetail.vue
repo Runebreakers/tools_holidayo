@@ -89,11 +89,15 @@
                         </div>
                     </td>
                     <td>
-                        <span class="font-semibold">{{ product.price }} €</span>
+                        <span class="font-semibold">{{
+                            formatCurrency(product.price)
+                        }}</span>
                     </td>
                     <td>{{ product.quantity }}x</td>
                     <th>
-                        <span class="font-semibold">{{ product.total }} €</span>
+                        <span class="font-semibold"
+                            >{{ formatCurrency(product.total) }}
+                        </span>
                     </th>
                 </tr>
             </tbody>
@@ -103,11 +107,15 @@
         <div class="w-full flex justify-end p-8">
             <div class="grid grid-cols-2 gap-1 gap-x-6 w-fit">
                 <p>Medzisúčet:</p>
-                <p class="text-right">{{ subtotal }} €</p>
+                <p class="text-right">
+                    {{ formatCurrency(parseFloat(subtotal)) }}
+                </p>
                 <p>DPH:</p>
-                <p class="text-right">{{ tax }} €</p>
+                <p class="text-right">{{ formatCurrency(parseFloat(tax)) }}</p>
                 <p class="font-semibold">Spolu:</p>
-                <p class="font-semibold text-right">{{ price }} €</p>
+                <p class="font-semibold text-right">
+                    {{ formatCurrency(parseFloat(price)) }}
+                </p>
             </div>
         </div>
 

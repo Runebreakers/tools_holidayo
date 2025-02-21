@@ -3,7 +3,7 @@
 import {serverSupabaseServiceRole} from '#supabase/server';
 import type {OrderItem} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
-import {getPdfServiceUrl} from '~/utils/getRequestUrl';
+import {getPdfServiceUrl, getDocuments} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
@@ -63,6 +63,19 @@ export default defineEventHandler(async event => {
               }
             : undefined;
 
+    const orderDocuments = Object.values(
+        getDocuments(
+            order.travel_office as 'hydrotour' | 'fischersk' | 'kartagosk',
+        ),
+    ).map(url => {
+        return {
+            type: 'pdf',
+            name: url.split('/')[url.split('/').length - 1],
+            createdAt: order.created_at,
+            url: url,
+        };
+    }) as OrderItem['documents'];
+    const pdfServiceApiKey = process.env.PDF_SERVICE_API_KEY;
     const mappedData: OrderItem = {
         id: order.id.toString(),
         date: order.created_at,
@@ -78,6 +91,8 @@ export default defineEventHandler(async event => {
             startDate: order.ORDER_DETAILS[0].date_from || '',
             endDate: order.ORDER_DETAILS[0].date_to || '',
             catering: order.ORDER_DETAILS[0].catering || '',
+            vacationCity: order.ORDER_DETAILS[0].vacation_city || '',
+            vacationCountry: order.ORDER_DETAILS[0].vacation_country || '',
         },
         products: productsFromPayments,
         price: (order.full_price + order.insurance_price).toString(),
@@ -111,11 +126,12 @@ export default defineEventHandler(async event => {
         })),
         documents: order.ORDERING_PERSON[0]?.email
             ? [
+                  ...orderDocuments,
                   {
                       type: 'pdf',
                       name: `Faktura-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
                       createdAt: order.created_at,
-                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}`,
+                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}?apiKey=${pdfServiceApiKey}`,
                   },
                   {
                       type: 'pdf',
@@ -123,8 +139,8 @@ export default defineEventHandler(async event => {
                       createdAt: order.created_at,
                       url:
                           order.travel_office === 'hydrotour'
-                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}`
-                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}`,
+                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}?apiKey=${pdfServiceApiKey}`
+                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}?apiKey=${pdfServiceApiKey}`,
                   },
               ]
             : [],

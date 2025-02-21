@@ -7,7 +7,7 @@
             <!-- Filters -->
             <div class="flex items-center gap-2 m-4">
                 <!-- Search Bar -->
-                <div class="flex items-center gap-2 max-w-[350px] m-4">
+                <div class="flex items-center gap-2 m-4">
                     <label
                         class="input input-bordered input-sm flex items-center gap-2 grow"
                     >
@@ -34,6 +34,18 @@
                     <button class="btn btn-primary btn-sm" @click="onSearch">
                         Hľadať
                     </button>
+
+                    <div
+                        v-if="selectedTab === '' || selectedTab === 'draft'"
+                        class="flex flex-row gap-2"
+                    >
+                        <input
+                            type="checkbox"
+                            class="checkbox"
+                            v-model="showDraftOrderWithoutCustomerName"
+                        />
+                        Nezobrazovať prázdne objednávky
+                    </div>
                 </div>
             </div>
 
@@ -98,7 +110,18 @@
                 <!-- Table Body -->
                 <tbody v-if="!loading">
                     <!-- Iterate over orders -->
-                    <tr v-for="order in orders" :key="order.id">
+                    <tr
+                        v-for="order in orders.filter(order => {
+                            if (!showDraftOrderWithoutCustomerName) {
+                                return order.status === 'draft' &&
+                                    !order.customer.name
+                                    ? false
+                                    : true;
+                            }
+                            return true;
+                        })"
+                        :key="order.id"
+                    >
                         <th>
                             <label>
                                 <input type="checkbox" class="checkbox" />
@@ -134,6 +157,12 @@
                                             alt="Avatar"
                                         />
                                     </div>
+                                    <Icon
+                                        v-if="!!order.customer.sb_user_id"
+                                        color="green"
+                                        icon="lets-icons:check-fill"
+                                        class="w-6 h-6 swap-off fill-current absolute -right-2 -bottom-2"
+                                    />
                                 </div>
                                 <div>
                                     <div class="font-semibold">
@@ -310,6 +339,7 @@ const newOrdersCount = ref<Record<OrderListItem['status'], number>>(
     {} as Record<OrderListItem['status'], number>,
 );
 const latestUpdateTime = ref<string>(new Date().toISOString());
+const showDraftOrderWithoutCustomerName = ref<boolean>(true);
 
 const getStatusColor = (status: OrderListItem['status']) => {
     return (

@@ -10,7 +10,10 @@
             </div>
             <div class="p-5 pt-0 space-y-2">
                 <div class="flex justify-between gap-3 text-sm opacity-60">
-                    <div>📍 Turecko, Alanya</div>
+                    <div>
+                        📍 {{ hotelData.vacationCity }},
+                        {{ hotelData.vacationCountry }}
+                    </div>
                     <div>#{{ hotelData.id }} - Term ID</div>
                 </div>
                 <div class="font-bold flex gap-2 items-center">
