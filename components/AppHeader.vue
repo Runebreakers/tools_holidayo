@@ -43,6 +43,14 @@
                                 Chat
                             </NuxtLink>
                         </li>
+                        <li>
+                            <NuxtLink
+                                :class="{active: isActive('/vacation-search')}"
+                                to="/vacation-search"
+                            >
+                                Vacation Search
+                            </NuxtLink>
+                        </li>
                     </ul>
                     <div class="flex gap-4 items-center">
                         <label class="swap swap-rotate">
