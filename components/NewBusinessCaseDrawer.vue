@@ -16,7 +16,10 @@
                         class="flex flex-row justify-between text-xl text-gray-600"
                     >
                         Nový biznis prípad
-                        <button class="bg-gray-200 p-2 rounded-[6px]">
+                        <button
+                            class="bg-gray-200 p-2 rounded-[6px]"
+                            @click="closeModal"
+                        >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="18"
@@ -296,4 +299,8 @@
     </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const closeModal = () => {
+    document.getElementById('my-drawer')?.click();
+};
+</script>
