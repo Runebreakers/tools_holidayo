@@ -1,259 +1,299 @@
 <template>
-    <div class="drawer drawer-end z-10">
-        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
+    <div class="drawer z-30">
+        <input id="my-drawer" type="checkbox" class="drawer-toggle" />
         <div class="drawer-content">
-            <label
-                for="my-drawer-4"
-                class="drawer-button btn btn-sm btn-primary"
-                >Nový business case</label
-            >
+            <!-- Page content here -->
+            <label for="my-drawer" class="btn btn-primary drawer-button">
+                Nový business case
+            </label>
         </div>
-        <div class="drawer-side z-10">
-            <label
-                for="my-drawer-4"
-                aria-label="close sidebar"
-                class="drawer-overlay"
-            />
-            <div
-                class="menu bg-base-200 text-base-content min-h-full w-96 p-4 z-11 space-y-4"
-            >
+        <div class="drawer-side">
+            <label for="my-drawer" class="drawer-overlay"></label>
+            <ul class="menu bg-base-100 text-base-content min-h-full w-1/3 p-4">
                 <!-- Sidebar content here -->
-
-                <div class="items-center justify-between flex">
-                    <h3 class="card-title">Nový business case</h3>
-                    <!-- Close button with click event to close the drawer -->
-                    <button
-                        class="p-2 bg-neutral/5 rounded-xl text-neutral"
-                        @click="closeDrawer"
+                <div class="flex flex-col overflow-y-scroll gap-4">
+                    <div
+                        class="flex flex-row justify-between text-xl text-gray-600"
                     >
-                        <Icon icon="tabler:x" class="w-5 h-5" />
-                    </button>
-                </div>
-
-                <!-- Gender selection -->
-                <div class="space-y-4">
-                    <div class="flex gap-6 items-center">
-                        <label class="label cursor-pointer flex gap-2">
-                            <input
-                                type="radio"
-                                name="radio-2"
-                                class="radio radio-primary"
-                                checked="checked"
-                            />
-                            <span class="label-text">Muž</span>
-                        </label>
-                        <label class="label cursor-pointer flex gap-2">
-                            <input
-                                type="radio"
-                                name="radio-2"
-                                class="radio radio-primary"
-                            />
-                            <span class="label-text">Žena</span>
-                        </label>
+                        Nový biznis prípad
+                        <button class="bg-gray-200 p-2 rounded-[6px]">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="18"
+                                height="18"
+                                viewBox="0 0 18 18"
+                                fill="none"
+                            >
+                                <path
+                                    d="M13.5 4.5L4.5 13.5"
+                                    stroke="#4B465C"
+                                    style="
+                                        stroke: #4b465c;
+                                        stroke: color(
+                                            display-p3 0.2941 0.2745 0.3608
+                                        );
+                                        stroke-opacity: 1;
+                                    "
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M13.5 4.5L4.5 13.5"
+                                    stroke="white"
+                                    stroke-opacity="0.2"
+                                    style="stroke: white; stroke-opacity: 0.2"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M4.5 4.5L13.5 13.5"
+                                    stroke="#4B465C"
+                                    style="
+                                        stroke: #4b465c;
+                                        stroke: color(
+                                            display-p3 0.2941 0.2745 0.3608
+                                        );
+                                        stroke-opacity: 1;
+                                    "
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M4.5 4.5L13.5 13.5"
+                                    stroke="white"
+                                    stroke-opacity="0.2"
+                                    style="stroke: white; stroke-opacity: 0.2"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Destinácia alebo hotel
+                        <input class="input input-bordered" />
                     </div>
 
-                    <!-- First name and Last name -->
-                    <div class="flex gap-4 justify-between items-center">
-                        <label class="form-control w-full max-w-xs">
-                            <div class="label">
-                                <span class="label-text">Meno</span>
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Doprava
+                        <div class="flex flex-row gap-4">
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    type="radio"
+                                    name="radio-4"
+                                    class="radio-sm radio-red-200"
+                                />
+                                <div class="text-gray-500">Letecká</div>
                             </div>
-                            <input
-                                type="text"
-                                placeholder=""
-                                class="input input-md input-bordered w-full max-w-xs"
-                            />
-                        </label>
-                        <label class="form-control w-full max-w-xs">
-                            <div class="label">
-                                <span class="label-text">Priezvisko</span>
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    type="radio"
+                                    name="radio-4"
+                                    class="radio-sm radio-red-200"
+                                />
+                                <div class="text-gray-500">Autobusová</div>
                             </div>
-                            <input
-                                type="text"
-                                placeholder=""
-                                class="input input-md input-bordered w-full max-w-xs"
-                            />
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Email Fields -->
-                <div
-                    v-for="(email, index) in emails"
-                    :key="`email-${index}`"
-                    class="flex gap-4 justify-between items-end"
-                >
-                    <label class="form-control w-full max-w-xs">
-                        <div class="label">
-                            <span class="label-text">Email</span>
-                        </div>
-                        <input
-                            v-model="email.value"
-                            type="text"
-                            placeholder=""
-                            class="input input-md input-bordered w-full max-w-xs"
-                        />
-                    </label>
-                    <div class="flex gap-2">
-                        <button
-                            v-if="emails.length > 1"
-                            class="remove-email p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                            @click="removeEmail(index)"
-                        >
-                            <Icon icon="tabler:minus" class="w-5 h-5" />
-                        </button>
-                        <button
-                            v-if="index === emails.length - 1"
-                            class="add-email p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                            @click="addEmail"
-                        >
-                            <Icon icon="tabler:plus" class="w-5 h-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Telephone Fields -->
-                <div
-                    v-for="(tel, index) in tels"
-                    :key="`tel-${index}`"
-                    class="flex gap-4 justify-between items-end"
-                >
-                    <label class="form-control w-full max-w-xs">
-                        <div class="label">
-                            <span class="label-text">Tel. číslo</span>
-                        </div>
-                        <input
-                            v-model="tel.value"
-                            type="text"
-                            placeholder=""
-                            class="input input-md input-bordered w-full max-w-xs"
-                        />
-                    </label>
-                    <div class="flex gap-2">
-                        <button
-                            v-if="tels.length > 1"
-                            class="remove-tel p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                            @click="removeTel(index)"
-                        >
-                            <Icon icon="tabler:minus" class="w-5 h-5" />
-                        </button>
-                        <button
-                            v-if="index === tels.length - 1"
-                            class="add-tel p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                            @click="addTel"
-                        >
-                            <Icon icon="tabler:plus" class="w-5 h-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Address Fields -->
-                <div class="space-y-4">
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Ulica a č.</span>
-                        </label>
-                        <input
-                            type="text"
-                            placeholder="Potočná 35"
-                            class="input input-md input-bordered w-full"
-                        />
-                    </div>
-
-                    <div class="flex gap-4">
-                        <div class="form-control w-full">
-                            <label class="label">
-                                <span class="label-text">Obec</span>
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Michalová"
-                                class="input input-md input-bordered w-full"
-                            />
-                        </div>
-                        <div class="form-control w-full">
-                            <label class="label">
-                                <span class="label-text">PSČ</span>
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="97657"
-                                class="input input-md input-bordered w-full"
-                            />
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    type="radio"
+                                    name="radio-4"
+                                    class="radio-sm radio-red-200"
+                                />
+                                <div class="text-gray-500">Vlastná</div>
+                            </div>
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    type="radio"
+                                    name="radio-4"
+                                    class="radio-sm radio-red-200"
+                                />
+                                <div class="text-gray-500">Vlaková</div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="form-control w-full">
-                        <label class="label">
-                            <span class="label-text">Krajina</span>
-                        </label>
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Letisko
                         <select class="select select-bordered w-full">
-                            <option selected>Slovensko</option>
-                            <option>Česko</option>
-                            <option>Rakúsko</option>
+                            <option selected>Martin Uhrin</option>
+                            <option>Beata Hricová</option>
+                            <option>Peter Strnisko</option>
                             <option>TBD</option>
                         </select>
                     </div>
 
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Poznámka</span>
-                        </label>
-                        <textarea
-                            placeholder="Poznámka"
-                            class="textarea textarea-bordered w-full"
-                        />
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Minimálna úroveň hotela
+                        <div class="flex flex-row gap-3">
+                            <button>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                >
+                                    <path
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        d="M11.9998 17.75L5.82784 20.995L7.00684 14.122L2.00684 9.25495L8.90684 8.25495L11.9928 2.00195L15.0788 8.25495L21.9788 9.25495L16.9788 14.122L18.1578 20.995L11.9998 17.75Z"
+                                        stroke="#D1D5DB"
+                                        style="
+                                            stroke: #d1d5db;
+                                            stroke: color(
+                                                display-p3 0.8196 0.8353 0.8588
+                                            );
+                                            stroke-opacity: 1;
+                                        "
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Strava
+                        <select class="select select-bordered w-full">
+                            <option selected>Martin Uhrin</option>
+                            <option>Beata Hricová</option>
+                            <option>Peter Strnisko</option>
+                            <option>TBD</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Preferovaný typ izby
+                        <select class="select select-bordered w-full">
+                            <option selected>Martin Uhrin</option>
+                            <option>Beata Hricová</option>
+                            <option>Peter Strnisko</option>
+                            <option>TBD</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Maximálna celková cena
+                        <input class="input input-bordered" />
+                    </div>
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Termíny a dĺžka (počet nocí)
+                            <input class="input input-bordered" />
+                        </div>
+
+                        <div class="flex flex-row gap-2 flex-0.5">
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
+                            >
+                                From
+                                <input class="input input-bordered" />
+                            </div>
+
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
+                            >
+                                To
+                                <input class="input input-bordered" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Počet nocí od:
+                            <input class="input input-bordered" />
+                        </div>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Počet nocí do:
+                            <input class="input input-bordered" />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-row gap-2 flex-0.5">
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                            >
+                                From
+                                <select class="select select-bordered w-full">
+                                    <option selected>Martin Uhrin</option>
+                                    <option>Beata Hricová</option>
+                                    <option>Peter Strnisko</option>
+                                    <option>TBD</option>
+                                </select>
+                            </div>
+
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                            >
+                                To
+                                <select class="select select-bordered w-full">
+                                    <option selected>Martin Uhrin</option>
+                                    <option>Beata Hricová</option>
+                                    <option>Peter Strnisko</option>
+                                    <option>TBD</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Veky detí
+                            <input
+                                class="input input-bordered"
+                                placeholder="Oddeľujte čiarkou (,)"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                        Poznámka
+                        <textarea class="input input-bordered min-h-[100px]" />
+                    </div>
+
+                    <label class="text-lg text-gray-600"
+                        >Kontaktné údaje:</label
+                    >
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Meno
+                            <input class="input input-bordered" />
+                        </div>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Priezvisko
+                            <input class="input input-bordered" />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Email
+                        <input class="input input-bordered" />
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Tel. číslo
+                        <input class="input input-bordered" />
+                    </div>
+
+                    <div class="flex flex-row">
+                        <button class="btn btn-primary inline-block">
+                            Vytvoriť
+                        </button>
                     </div>
                 </div>
-
-                <!-- Action Buttons -->
-                <div class="flex justify-start gap-4 mt-6">
-                    <button class="btn btn-primary">Vytvoriť</button>
-                    <button class="btn btn-ghost" @click="closeDrawer">
-                        Zrušiť
-                    </button>
-                </div>
-            </div>
+            </ul>
         </div>
     </div>
 </template>
 
-<script setup>
-import {ref} from 'vue';
-
-// Initialize email and telephone fields with a default empty field
-const emails = ref([{value: ''}]);
-const tels = ref([{value: ''}]);
-
-// Function to add a new email field
-const addEmail = () => {
-    emails.value.push({value: ''});
-};
-
-// Function to remove an email field
-const removeEmail = index => {
-    if (emails.value.length > 1) {
-        emails.value.splice(index, 1);
-    }
-};
-
-// Function to add a new telephone field
-const addTel = () => {
-    tels.value.push({value: ''});
-};
-
-// Function to remove a telephone field
-const removeTel = index => {
-    if (tels.value.length > 1) {
-        tels.value.splice(index, 1);
-    }
-};
-
-// Function to close the drawer
-const closeDrawer = () => {
-    const drawerCheckbox = document.getElementById('my-drawer-4');
-    if (drawerCheckbox) {
-        drawerCheckbox.checked = false;
-    }
-};
-</script>
+<script setup lang="ts"></script>
