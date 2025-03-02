@@ -78,54 +78,46 @@
                     </div>
                     <div class="flex flex-col gap-2 text-gray-500">
                         Destinácia alebo hotel
-                        <input class="input input-bordered" />
+                        <input
+                            v-model="destinationOrHotel"
+                            class="input input-bordered"
+                        />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Doprava
                         <div class="flex flex-row gap-4">
-                            <div class="flex flex-row gap-2">
+                            <div
+                                v-for="transport in transportOptions"
+                                :key="transport"
+                                class="flex flex-row gap-2"
+                            >
                                 <input
+                                    :checked="selectedTransport === transport"
+                                    v-model="selectedTransport"
                                     type="radio"
-                                    name="radio-4"
+                                    :value="transport"
+                                    :name="transport"
                                     class="radio-sm radio-red-200"
                                 />
-                                <div class="text-gray-500">Letecká</div>
-                            </div>
-                            <div class="flex flex-row gap-2">
-                                <input
-                                    type="radio"
-                                    name="radio-4"
-                                    class="radio-sm radio-red-200"
-                                />
-                                <div class="text-gray-500">Autobusová</div>
-                            </div>
-                            <div class="flex flex-row gap-2">
-                                <input
-                                    type="radio"
-                                    name="radio-4"
-                                    class="radio-sm radio-red-200"
-                                />
-                                <div class="text-gray-500">Vlastná</div>
-                            </div>
-                            <div class="flex flex-row gap-2">
-                                <input
-                                    type="radio"
-                                    name="radio-4"
-                                    class="radio-sm radio-red-200"
-                                />
-                                <div class="text-gray-500">Vlaková</div>
+                                <div class="text-gray-500">{{ transport }}</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Letisko
-                        <select class="select select-bordered w-full">
-                            <option selected>Martin Uhrin</option>
-                            <option>Beata Hricová</option>
-                            <option>Peter Strnisko</option>
-                            <option>TBD</option>
+                        <select
+                            v-model="selectedAirport"
+                            class="select select-bordered w-full"
+                        >
+                            <option
+                                v-for="airport in airportOptions"
+                                :key="airport"
+                                :value="airport"
+                            >
+                                {{ airport }}
+                            </option>
                         </select>
                     </div>
 
@@ -191,33 +183,51 @@
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Strava
-                        <select class="select select-bordered w-full">
-                            <option selected>Martin Uhrin</option>
-                            <option>Beata Hricová</option>
-                            <option>Peter Strnisko</option>
-                            <option>TBD</option>
+                        <select
+                            v-model="selectedDiet"
+                            class="select select-bordered w-full"
+                        >
+                            <option
+                                v-for="option in dietOptions"
+                                :key="option"
+                                :value="option"
+                            >
+                                {{ option }}
+                            </option>
                         </select>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Preferovaný typ izby
-                        <select class="select select-bordered w-full">
-                            <option selected>Martin Uhrin</option>
-                            <option>Beata Hricová</option>
-                            <option>Peter Strnisko</option>
-                            <option>TBD</option>
+                        <select
+                            v-model="selectedRoomType"
+                            class="select select-bordered w-full"
+                        >
+                            <option
+                                v-for="option in roomTypeOptions"
+                                :key="option"
+                                :value="option"
+                            >
+                                {{ option }}
+                            </option>
                         </select>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Maximálna celková cena
-                        <input class="input input-bordered" />
+                        <input
+                            class="input input-bordered"
+                            v-model="maxiumTotalPrice"
+                        />
                     </div>
 
                     <div class="flex flex-row gap-2">
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Termíny a dĺžka (počet nocí)
-                            <input class="input input-bordered" />
+                            <input
+                                v-model="nightLengths"
+                                class="input input-bordered"
+                            />
                         </div>
 
                         <div class="flex flex-row gap-2 flex-0.5">
@@ -225,14 +235,20 @@
                                 class="flex flex-col gap-2 text-gray-500 w-[60px]"
                             >
                                 From
-                                <input class="input input-bordered" />
+                                <input
+                                    v-model="nightFrom"
+                                    class="input input-bordered"
+                                />
                             </div>
 
                             <div
                                 class="flex flex-col gap-2 text-gray-500 w-[60px]"
                             >
                                 To
-                                <input class="input input-bordered" />
+                                <input
+                                    v-model="nightTo"
+                                    class="input input-bordered"
+                                />
                             </div>
                         </div>
                     </div>
@@ -254,24 +270,36 @@
                             <div
                                 class="flex flex-col gap-2 text-gray-500 w-[80px]"
                             >
-                                From
-                                <select class="select select-bordered w-full">
-                                    <option selected>Martin Uhrin</option>
-                                    <option>Beata Hricová</option>
-                                    <option>Peter Strnisko</option>
-                                    <option>TBD</option>
+                                Dospelí
+                                <select
+                                    v-model="adults"
+                                    class="select select-bordered w-full"
+                                >
+                                    <option
+                                        v-for="option in adultChildrenOptions"
+                                        :key="option"
+                                        :value="option"
+                                    >
+                                        {{ option }}
+                                    </option>
                                 </select>
                             </div>
 
                             <div
                                 class="flex flex-col gap-2 text-gray-500 w-[80px]"
                             >
-                                To
-                                <select class="select select-bordered w-full">
-                                    <option selected>Martin Uhrin</option>
-                                    <option>Beata Hricová</option>
-                                    <option>Peter Strnisko</option>
-                                    <option>TBD</option>
+                                Deti
+                                <select
+                                    v-model="children"
+                                    class="select select-bordered w-full"
+                                >
+                                    <option
+                                        v-for="option in adultChildrenOptions"
+                                        :key="option"
+                                        :value="option"
+                                    >
+                                        {{ option }}
+                                    </option>
                                 </select>
                             </div>
                         </div>
@@ -279,6 +307,7 @@
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Veky detí
                             <input
+                                v-model="childrenAge"
                                 class="input input-bordered"
                                 placeholder="Oddeľujte čiarkou (,)"
                             />
@@ -287,7 +316,10 @@
 
                     <div class="flex flex-col gap-2 text-gray-500 flex-1">
                         Poznámka
-                        <textarea class="input input-bordered min-h-[100px]" />
+                        <textarea
+                            v-model="note"
+                            class="input input-bordered min-h-[100px]"
+                        />
                     </div>
 
                     <label class="text-lg text-gray-600"
@@ -297,23 +329,29 @@
                     <div class="flex flex-row gap-2">
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Meno
-                            <input class="input input-bordered" />
+                            <input
+                                v-model="firstName"
+                                class="input input-bordered"
+                            />
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Priezvisko
-                            <input class="input input-bordered" />
+                            <input
+                                v-model="lastName"
+                                class="input input-bordered"
+                            />
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Email
-                        <input class="input input-bordered" />
+                        <input v-model="email" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Tel. číslo
-                        <input class="input input-bordered" />
+                        <input v-model="phone" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-row">
@@ -332,5 +370,30 @@ const closeModal = () => {
     document.getElementById('my-drawer')?.click();
 };
 
+// Options
+const transportOptions = ['Letecká', 'Autobusová', 'Vlastná', 'Vlaková'];
+const airportOptions = ['Airport'];
+const dietOptions = ['Strava'];
+const roomTypeOptions = ['Preferovaný typ izby'];
+const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+
+// Business case informations ref
+const destinationOrHotel = ref<string>('');
+const selectedTransport = ref<string>(transportOptions[0]);
+const selectedAirport = ref<string>(airportOptions[0]);
+const selectedDiet = ref<string>(dietOptions[0]);
 const selectedStar = ref<number>(0);
+const selectedRoomType = ref<string>(roomTypeOptions[0]);
+const maxiumTotalPrice = ref<string>('');
+const nightLengths = ref<string>('');
+const nightFrom = ref<string>('');
+const nightTo = ref<string>('');
+const adults = ref<string>('1');
+const children = ref<string>('1');
+const childrenAge = ref<string>('');
+const note = ref<string>('');
+const firstName = ref<string>('');
+const lastName = ref<string>('');
+const email = ref<string>('');
+const phone = ref<string>('');
 </script>
