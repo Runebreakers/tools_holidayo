@@ -230,7 +230,7 @@
                             />
                         </div>
 
-                        <div class="flex flex-row gap-2 flex-0.5">
+                        <!-- <div class="flex flex-row gap-2 flex-0.5">
                             <div
                                 class="flex flex-col gap-2 text-gray-500 w-[60px]"
                             >
@@ -250,18 +250,24 @@
                                     class="input input-bordered"
                                 />
                             </div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="flex flex-row gap-2">
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Počet nocí od:
-                            <input class="input input-bordered" />
+                            <input
+                                v-model="nightFrom"
+                                class="input input-bordered"
+                            />
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Počet nocí do:
-                            <input class="input input-bordered" />
+                            <input
+                                v-model="nightTo"
+                                class="input input-bordered"
+                            />
                         </div>
                     </div>
 
