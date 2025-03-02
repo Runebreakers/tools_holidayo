@@ -1,0 +1,36 @@
+import {serverSupabaseServiceRole} from '#supabase/server';
+import {getRouterParam} from 'h3';
+import type {Database} from '~/types/database.types';
+
+export default defineEventHandler(async event => {
+    const supabase = await serverSupabaseServiceRole<Database>(event);
+    const businessCaseId = getRouterParam(event, 'id');
+
+    if (!businessCaseId) {
+        throw createError({statusCode: 400, statusMessage: 'Missing ID'});
+    }
+
+    const {data, error} = await supabase
+        .from('BUSINESS_CASES')
+        .select(
+            `
+            *,
+            BUSINESS_CASE_EVENTS (*).
+            BUSINESS_CASE_NOTES (*),
+            TAILORED_VACATIONS_SUBMISSION (*)
+          `,
+        )
+        .eq('id', businessCaseId)
+        .single();
+
+    if (error) {
+        console.error(
+            'Error fetching messages for business case id',
+            businessCaseId,
+            error,
+        );
+        throw createError({statusCode: 500, statusMessage: error.message});
+    }
+
+    return data;
+});
