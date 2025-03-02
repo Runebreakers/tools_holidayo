@@ -360,9 +360,15 @@
                         <input v-model="phone" class="input input-bordered" />
                     </div>
 
-                    <div class="flex flex-row">
+                    <div class="flex flex-row gap-3">
                         <button class="btn btn-primary inline-block">
                             Vytvoriť
+                        </button>
+                        <button
+                            @click="closeModal"
+                            class="btn btn-soft inline-block"
+                        >
+                            Zrušiť
                         </button>
                     </div>
                 </div>
