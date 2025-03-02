@@ -98,7 +98,7 @@
                                     type="radio"
                                     :value="transport"
                                     :name="transport"
-                                    class="radio-sm radio-red-200"
+                                    class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
                                 />
                                 <div class="text-gray-500">{{ transport }}</div>
                             </div>
