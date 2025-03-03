@@ -112,19 +112,14 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Letisko
-                        <div class="dropdown max-w-full">
-                            <div
-                                tabindex="3"
-                                role="button"
+                        <details class="dropdown">
+                            <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
-                                <p class="flex flex-1 w-full overflow-hidden">
-                                    {{ selectedAirport.join(',') }}
-                                </p>
-                            </div>
+                                {{ selectedAirport.join(',') }}
+                            </summary>
                             <ul
-                                tabindex="3"
-                                class="dropdown-content menu bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
@@ -140,7 +135,7 @@
                                     <a>{{ airport }}</a>
                                 </li>
                             </ul>
-                        </div>
+                        </details>
                     </div>
 
                     <div
@@ -213,52 +208,42 @@
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Strava
-                        <div class="dropdown max-w-full">
-                            <div
-                                tabindex="1"
-                                role="button"
+                        <details class="dropdown">
+                            <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
-                                <p class="flex flex-1 w-full overflow-hidden">
-                                    {{ selectedMealTypes.join(',') }}
-                                </p>
-                            </div>
+                                {{ selectedMealTypes.join(',') }}
+                            </summary>
                             <ul
-                                tabindex="1"
-                                class="dropdown-content menu bg-base-100 rounded-box z-20 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
                                         'mb-1 rounded-[6px]',
-                                        selectedMealTypes.includes(mealType)
+                                        selectedMealTypes.includes(meal)
                                             ? 'bg-purple-300'
                                             : '',
                                     ]"
-                                    @click="onClickMealType(mealType)"
-                                    v-for="mealType in dietOptions"
-                                    :key="mealType"
+                                    @click="onClickMealType(meal)"
+                                    v-for="meal in dietOptions"
+                                    :key="meal"
                                 >
-                                    <a>{{ mealType }}</a>
+                                    <a>{{ meal }}</a>
                                 </li>
                             </ul>
-                        </div>
+                        </details>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Preferovaný typ izby
-                        <div class="dropdown max-w-full">
-                            <div
-                                tabindex="2"
-                                role="button"
+                        <details class="dropdown">
+                            <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
-                                <p class="flex flex-1 w-full overflow-hidden">
-                                    {{ selectedRoomType.join(',') }}
-                                </p>
-                            </div>
+                                {{ selectedRoomType.join(',') }}
+                            </summary>
                             <ul
-                                tabindex="2"
-                                class="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
@@ -274,7 +259,7 @@
                                     <a>{{ roomType }}</a>
                                 </li>
                             </ul>
-                        </div>
+                        </details>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
