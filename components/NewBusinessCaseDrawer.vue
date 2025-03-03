@@ -125,7 +125,7 @@
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedAirport.includes(airport)
-                                            ? 'bg-purple-300'
+                                            ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
                                     @click="onClickAirport(airport)"
@@ -221,7 +221,7 @@
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedMealTypes.includes(meal)
-                                            ? 'bg-purple-300'
+                                            ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
                                     @click="onClickMealType(meal)"
@@ -249,7 +249,7 @@
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedRoomType.includes(roomType)
-                                            ? 'bg-purple-300'
+                                            ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
                                     @click="onClickRoomType(roomType)"
