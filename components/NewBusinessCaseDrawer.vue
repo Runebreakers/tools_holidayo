@@ -114,7 +114,7 @@
                         Letisko
                         <div class="dropdown max-w-full">
                             <div
-                                tabindex="0"
+                                tabindex="3"
                                 role="button"
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
@@ -123,8 +123,8 @@
                                 </p>
                             </div>
                             <ul
-                                tabindex="0"
-                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                                tabindex="3"
+                                class="dropdown-content menu bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
@@ -215,7 +215,7 @@
                         Strava
                         <div class="dropdown max-w-full">
                             <div
-                                tabindex="0"
+                                tabindex="1"
                                 role="button"
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
@@ -224,8 +224,8 @@
                                 </p>
                             </div>
                             <ul
-                                tabindex="0"
-                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                                tabindex="1"
+                                class="dropdown-content menu bg-base-100 rounded-box z-20 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
@@ -248,7 +248,7 @@
                         Preferovaný typ izby
                         <div class="dropdown max-w-full">
                             <div
-                                tabindex="0"
+                                tabindex="2"
                                 role="button"
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
@@ -257,8 +257,8 @@
                                 </p>
                             </div>
                             <ul
-                                tabindex="0"
-                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                                tabindex="2"
+                                class="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow-sm"
                             >
                                 <li
                                     :class="[
