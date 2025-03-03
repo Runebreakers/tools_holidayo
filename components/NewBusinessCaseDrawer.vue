@@ -509,6 +509,8 @@ const onCreate = async () => {
         travelers: `${adults.value}+${children.value}${childrenAge.value ? `(${childrenAge.value})` : ''}`,
         message: note.value,
         min_stars: selectedStar.value,
+        first_name: firstName.value,
+        last_name: lastName.value,
     };
     await fetch(`${getAppRequestUrl()}/api/business-cases/`, {
         method: 'POST',
