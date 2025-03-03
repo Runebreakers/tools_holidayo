@@ -102,13 +102,15 @@
                                     :name="transport"
                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
                                 />
-                                <div class="text-gray-500">{{ transport }}</div>
+                                <div class="text-gray-500">
+                                    {{ getTransportTypeLabel(transport) }}
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div
-                        v-if="selectedTransport === 'Letecká'"
+                        v-if="selectedTransport === 'plane'"
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Letisko
@@ -139,7 +141,7 @@
                     </div>
 
                     <div
-                        v-if="selectedTransport === 'Autobusová'"
+                        v-if="selectedTransport === 'bus'"
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Napíšte preferované mesto odjazdu
@@ -418,7 +420,10 @@
                     </div>
 
                     <div class="flex flex-row gap-3">
-                        <button class="btn btn-primary inline-block">
+                        <button
+                            @click="onCreate"
+                            class="btn btn-primary inline-block"
+                        >
                             Vytvoriť
                         </button>
                         <button
@@ -436,6 +441,22 @@
 
 <script setup lang="ts">
 // Helpers
+
+const getTransportTypeLabel = (transport: string) => {
+    switch (transport) {
+        case 'plane':
+            return 'Letecká';
+        case 'bus':
+            return 'Autobusová';
+        case 'car':
+            return 'Vlastná';
+        case 'train':
+            return 'Vlaková';
+        default:
+            return '';
+    }
+};
+
 const onClickAirport = (airport: string) => {
     const isIncluded = selectedAirport.value.includes(airport);
     if (isIncluded) {
@@ -471,8 +492,32 @@ const closeModal = () => {
     document.getElementById('my-drawer')?.click();
 };
 
+// API calls
+const onCreate = async () => {
+    const payload = {
+        full_name: `${firstName.value} ${lastName.value}`,
+        email: email.value,
+        phone: phone.value,
+        transport: selectedTransport.value,
+        destination: destinationOrHotel.value,
+        airport: selectedAirport.value.join(', '),
+        bus_top: busStop.value,
+        room: selectedRoomType.value.join(', '),
+        meal: selectedMealTypes.value.join(', '),
+        max_price: maxiumTotalPrice.value,
+        dates: `${startDate.value} - ${endDate.value}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+        travelers: `${adults.value}+${children.value}${childrenAge.value ? `(${childrenAge.value})` : ''}`,
+        message: note.value,
+        min_stars: selectedStar.value,
+    };
+    await fetch(`${getAppRequestUrl()}/api/business-cases/`, {
+        method: 'POST',
+        body: {...payload},
+    });
+};
+
 // Options
-const transportOptions = ['Letecká', 'Autobusová', 'Vlastná', 'Vlaková'];
+const transportOptions = ['plane', 'bus', 'car', 'train'];
 const airportOptions = [
     'Bratislava',
     'Košice',
