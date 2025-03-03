@@ -442,6 +442,12 @@
 <script setup lang="ts">
 // Helpers
 
+// date: 2025-03-06
+// return: dd.mm.yyyy
+const formatDate = (date: string) => {
+    return date.split('-').reverse().join('.');
+};
+
 const getTransportTypeLabel = (transport: string) => {
     switch (transport) {
         case 'plane':
@@ -505,7 +511,7 @@ const onCreate = async () => {
         room: selectedRoomType.value.join(', '),
         meal: selectedMealTypes.value.join(', '),
         max_price: maxiumTotalPrice.value,
-        dates: `${startDate.value} - ${endDate.value}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+        dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
         travelers: `${adults.value}+${children.value}${childrenAge.value ? `(${childrenAge.value})` : ''}`,
         message: note.value,
         min_stars: selectedStar.value,
