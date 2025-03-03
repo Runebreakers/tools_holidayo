@@ -9,7 +9,9 @@
         </div>
         <div class="drawer-side">
             <label for="my-drawer" class="drawer-overlay"></label>
-            <ul class="menu bg-base-100 text-base-content min-h-full w-1/3 p-4">
+            <ul
+                class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
+            >
                 <!-- Sidebar content here -->
                 <div class="flex flex-col overflow-y-scroll gap-4">
                     <div
@@ -110,18 +112,35 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Letisko
-                        <select
-                            v-model="selectedAirport"
-                            class="select select-bordered w-full"
-                        >
-                            <option
-                                v-for="airport in airportOptions"
-                                :key="airport"
-                                :value="airport"
+                        <div class="dropdown max-w-full">
+                            <div
+                                tabindex="0"
+                                role="button"
+                                class="input input-bordered flex items-center text-sm w-full"
                             >
-                                {{ airport }}
-                            </option>
-                        </select>
+                                <p class="flex flex-1 w-full overflow-hidden">
+                                    {{ selectedAirport.join(',') }}
+                                </p>
+                            </div>
+                            <ul
+                                tabindex="0"
+                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedAirport.includes(airport)
+                                            ? 'bg-purple-300'
+                                            : '',
+                                    ]"
+                                    @click="onClickAirport(airport)"
+                                    v-for="airport in airportOptions"
+                                    :key="airport"
+                                >
+                                    <a>{{ airport }}</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
                     <div
@@ -194,34 +213,68 @@
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Strava
-                        <select
-                            v-model="selectedDiet"
-                            class="select select-bordered w-full"
-                        >
-                            <option
-                                v-for="option in dietOptions"
-                                :key="option"
-                                :value="option"
+                        <div class="dropdown max-w-full">
+                            <div
+                                tabindex="0"
+                                role="button"
+                                class="input input-bordered flex items-center text-sm w-full"
                             >
-                                {{ option }}
-                            </option>
-                        </select>
+                                <p class="flex flex-1 w-full overflow-hidden">
+                                    {{ selectedMealTypes.join(',') }}
+                                </p>
+                            </div>
+                            <ul
+                                tabindex="0"
+                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedMealTypes.includes(mealType)
+                                            ? 'bg-purple-300'
+                                            : '',
+                                    ]"
+                                    @click="onClickMealType(mealType)"
+                                    v-for="mealType in dietOptions"
+                                    :key="mealType"
+                                >
+                                    <a>{{ mealType }}</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Preferovaný typ izby
-                        <select
-                            v-model="selectedRoomType"
-                            class="select select-bordered w-full"
-                        >
-                            <option
-                                v-for="option in roomTypeOptions"
-                                :key="option"
-                                :value="option"
+                        <div class="dropdown max-w-full">
+                            <div
+                                tabindex="0"
+                                role="button"
+                                class="input input-bordered flex items-center text-sm w-full"
                             >
-                                {{ option }}
-                            </option>
-                        </select>
+                                <p class="flex flex-1 w-full overflow-hidden">
+                                    {{ selectedRoomType.join(',') }}
+                                </p>
+                            </div>
+                            <ul
+                                tabindex="0"
+                                class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedRoomType.includes(roomType)
+                                            ? 'bg-purple-300'
+                                            : '',
+                                    ]"
+                                    @click="onClickRoomType(roomType)"
+                                    v-for="roomType in roomTypeOptions"
+                                    :key="roomType"
+                                >
+                                    <a>{{ roomType }}</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -389,6 +442,38 @@
 </template>
 
 <script setup lang="ts">
+// Helpers
+const onClickAirport = (airport: string) => {
+    const isIncluded = selectedAirport.value.includes(airport);
+    if (isIncluded) {
+        selectedAirport.value = selectedAirport.value.filter(
+            v => v !== airport,
+        );
+    } else {
+        selectedAirport.value.push(airport);
+    }
+};
+
+const onClickMealType = (meal: string) => {
+    const isIncluded = selectedMealTypes.value.includes(meal);
+    if (isIncluded) {
+        selectedMealTypes.value = selectedMealTypes.value.filter(
+            v => v !== meal,
+        );
+    } else {
+        selectedMealTypes.value.push(meal);
+    }
+};
+
+const onClickRoomType = (room: string) => {
+    const isIncluded = selectedRoomType.value.includes(room);
+    if (isIncluded) {
+        selectedRoomType.value = selectedRoomType.value.filter(v => v !== room);
+    } else {
+        selectedRoomType.value.push(room);
+    }
+};
+
 const closeModal = () => {
     document.getElementById('my-drawer')?.click();
 };
@@ -444,10 +529,10 @@ const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
 // Business case informations ref
 const destinationOrHotel = ref<string>('');
 const selectedTransport = ref<string>(transportOptions[0]);
-const selectedAirport = ref<string>(airportOptions[0]);
-const selectedDiet = ref<string>(dietOptions[0]);
+const selectedAirport = ref<string[]>([]);
+const selectedMealTypes = ref<string[]>([]);
 const selectedStar = ref<number>(0);
-const selectedRoomType = ref<string>(roomTypeOptions[0]);
+const selectedRoomType = ref<string[]>([]);
 const maxiumTotalPrice = ref<string>('');
 const nightLengths = ref<string>('');
 const nightFrom = ref<string>('');
