@@ -384,9 +384,50 @@ const closeModal = () => {
 
 // Options
 const transportOptions = ['Letecká', 'Autobusová', 'Vlastná', 'Vlaková'];
-const airportOptions = ['Airport'];
-const dietOptions = ['Strava'];
-const roomTypeOptions = ['Preferovaný typ izby'];
+const airportOptions = [
+    'Bratislava',
+    'Košice',
+    'Poprad',
+    'Piešťany',
+    'Sliač',
+    'Žilina',
+    'Viedeň',
+    'Ostrava',
+    'Brno',
+    'Budapešť',
+    'Katovice',
+    'Krakov',
+    'Debrecín',
+    'Mníchov',
+    'Pardubice',
+    'Praha',
+    'Varšava',
+    'Řešov',
+];
+const dietOptions = [
+    'Nezáleží',
+    'Bez stravy',
+    'Raňajky',
+    'Obed',
+    'Večera',
+    'Polpenzia',
+    'Polpenzia s nápojmi',
+    'Plná penzia',
+    'Plná penzia s nápojmi',
+    'Light all inclusive',
+    'All inclusive',
+    'All inclusive premium',
+    'Ultra all inclusive',
+];
+const roomTypeOptions = [
+    'Nezáleží',
+    'Štandardná izba',
+    'Izba s výhľadom na more',
+    'Rodinná izba',
+    'Apartmán',
+    'Vila',
+    'Suita',
+];
 const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
 
 // Business case informations ref
