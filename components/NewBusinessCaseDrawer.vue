@@ -273,10 +273,18 @@
                     <div class="flex flex-row gap-2">
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
                             Termíny a dĺžka (počet nocí)
-                            <input
-                                v-model="nightLengths"
-                                class="input input-bordered"
-                            />
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    v-model="startDate"
+                                    type="date"
+                                    class="input input-bordered flex-1"
+                                />
+                                <input
+                                    v-model="endDate"
+                                    type="date"
+                                    class="input input-bordered flex-1"
+                                />
+                            </div>
                         </div>
 
                         <!-- <div class="flex flex-row gap-2 flex-0.5">
@@ -519,7 +527,8 @@ const selectedMealTypes = ref<string[]>([]);
 const selectedStar = ref<number>(0);
 const selectedRoomType = ref<string[]>([]);
 const maxiumTotalPrice = ref<string>('');
-const nightLengths = ref<string>('');
+const startDate = ref<string>('');
+const endDate = ref<string>('');
 const nightFrom = ref<string>('');
 const nightTo = ref<string>('');
 const adults = ref<string>('1');
