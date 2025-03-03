@@ -182,3 +182,16 @@
         </div>
     </div>
 </template>
+<script lang="ts" setup>
+import {onMounted} from 'vue';
+const slug = useRoute().params.slug;
+// API calls
+const fetchBusinessCaseDetail = async () => {
+    const response = await $fetch(`/api/business-cases/${slug}`);
+    console.log(JSON.stringify(response));
+};
+// Life cycle
+onMounted(() => {
+    fetchBusinessCaseDetail();
+});
+</script>
