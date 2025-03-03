@@ -105,7 +105,10 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col gap-2 text-gray-500">
+                    <div
+                        v-if="selectedTransport === 'Letecká'"
+                        class="flex flex-col gap-2 text-gray-500"
+                    >
                         Letisko
                         <select
                             v-model="selectedAirport"
@@ -119,6 +122,14 @@
                                 {{ airport }}
                             </option>
                         </select>
+                    </div>
+
+                    <div
+                        v-if="selectedTransport === 'Autobusová'"
+                        class="flex flex-col gap-2 text-gray-500"
+                    >
+                        Napíšte preferované mesto odjazdu
+                        <input v-model="busStop" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -449,4 +460,5 @@ const firstName = ref<string>('');
 const lastName = ref<string>('');
 const email = ref<string>('');
 const phone = ref<string>('');
+const busStop = ref<string>('');
 </script>
