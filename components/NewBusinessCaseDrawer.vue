@@ -518,9 +518,11 @@ const onCreate = async () => {
         first_name: firstName.value,
         last_name: lastName.value,
     };
-    await fetch(`${getAppRequestUrl()}/api/business-cases/`, {
+    await $fetch(`/api/business-cases/`, {
         method: 'POST',
-        body: {...payload},
+        body: {
+            ...payload,
+        },
     });
 };
 
