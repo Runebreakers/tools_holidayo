@@ -512,7 +512,7 @@ const onCreate = async () => {
         meal: selectedMealTypes.value.join(', '),
         max_price: maxiumTotalPrice.value,
         dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
-        travelers: `${adults.value}+${children.value}${childrenAge.value ? `(${childrenAge.value})` : ''}`,
+        travelers: `${adults.value}+${children.value}${childrenAge.value ? ` (${childrenAge.value})` : ''}`,
         message: note.value,
         min_stars: selectedStar.value,
         first_name: firstName.value,
