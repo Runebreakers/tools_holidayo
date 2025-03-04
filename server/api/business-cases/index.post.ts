@@ -22,7 +22,7 @@ export default defineEventHandler(async event => {
                 country: 'Slovakia',
                 created_at: new Date().toISOString(),
                 email: payload.email,
-                sb_user_id: '',
+                sb_user_id: undefined,
                 status: 'in_progress',
                 name: payload.full_name.split(' ')[0],
                 surname: payload.full_name.split(' ')[1],
@@ -33,6 +33,7 @@ export default defineEventHandler(async event => {
         .select('id');
 
     if (businessCaseError) {
+        console.log(businessCaseError);
         return 'Error while creating business cases';
     }
 
@@ -43,7 +44,7 @@ export default defineEventHandler(async event => {
                 full_name: payload.full_name,
                 email: payload.email,
                 phone: payload.phone,
-                sb_user_id: '',
+                sb_user_id: undefined,
                 transport: payload.transport,
                 destination: payload.destination,
                 airport: payload.airport,
@@ -61,7 +62,7 @@ export default defineEventHandler(async event => {
 
     if (error) {
         console.log(error);
-        return 'Error while creating business cases';
+        return 'Error while creating vacations submissions';
     }
 
     const {error: businessCaseEventError} = await supabase
@@ -78,7 +79,7 @@ export default defineEventHandler(async event => {
 
     if (businessCaseEventError) {
         console.log(error);
-        return 'Error while creating business cases';
+        return 'Error while creating business cases events';
     }
 
     return 'success';

@@ -55,7 +55,9 @@
                 </select>
                 <!-- Add new button -->
                 <div>
-                    <NewBusinessCaseDrawer />
+                    <NewBusinessCaseDrawer
+                        @create-business-case-success="fetchBusinessCases"
+                    />
                 </div>
             </div>
             <table class="table">

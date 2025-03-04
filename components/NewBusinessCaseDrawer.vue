@@ -441,6 +441,12 @@
 
 <script setup lang="ts">
 import {toast} from '@steveyuowo/vue-hot-toast';
+import {defineEmits} from 'vue';
+
+const emit = defineEmits<{
+    (e: 'create-business-case-success'): void;
+}>();
+
 // Helpers
 
 // date: 2025-03-06
@@ -529,6 +535,8 @@ const onCreate = async () => {
     if (response !== 'success') {
         toast.error(response);
     } else {
+        emit('create-business-case-success');
+        closeModal();
         toast.success('Successfully create a bussiness case');
     }
 };
