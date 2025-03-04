@@ -440,6 +440,7 @@
 </template>
 
 <script setup lang="ts">
+import {toast} from '@steveyuowo/vue-hot-toast';
 // Helpers
 
 // date: 2025-03-06
@@ -518,12 +519,18 @@ const onCreate = async () => {
         first_name: firstName.value,
         last_name: lastName.value,
     };
-    await $fetch(`/api/business-cases/`, {
+    const response = await $fetch(`/api/business-cases/`, {
         method: 'POST',
         body: {
             ...payload,
         },
     });
+
+    if (response !== 'success') {
+        toast.error(response);
+    } else {
+        toast.success('Successfully create a bussiness case');
+    }
 };
 
 // Options

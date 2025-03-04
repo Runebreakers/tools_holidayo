@@ -96,14 +96,14 @@
                         </NuxtLink>
                         <td>
                             <div class="flex items-center gap-3">
-                                <div class="avatar">
+                                <!-- <div class="avatar">
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
                                             :src="'https://avatar.iran.liara.run/public/37'"
                                             alt="Avatar"
                                         />
                                     </div>
-                                </div>
+                                </div> -->
                                 <div>
                                     <div class="font-semibold">
                                         {{ businessCaseItem.name }}
@@ -146,6 +146,9 @@
                                         class="mask mask-squircle h-[38px] w-[38px]"
                                     >
                                         <img
+                                            v-if="
+                                                businessCaseItem.agency?.avatar
+                                            "
                                             :src="
                                                 businessCaseItem.agency
                                                     ?.avatar ??
