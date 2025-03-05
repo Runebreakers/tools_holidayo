@@ -303,15 +303,15 @@ const getBusinessCaseSecondaryColor = (
 const getBusinessCaseStatusLabel = (status: string) => {
     switch (status) {
         case 'in_progress':
-            return 'Rozpraacované';
+            return 'Rozpracované';
         case 'reservation':
-            return 'Reservation';
+            return 'Rozpracované';
         case 'paid':
             return 'Zaplatené';
         case 'ended':
             return 'Ukončené';
         case 'closed':
-            return 'Closed';
+            return 'Uzavreté';
         default:
             return '';
     }
