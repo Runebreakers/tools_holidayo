@@ -5,15 +5,15 @@
                 Posledné aktivity
                 <div class="flex items-center gap-2">
                     <ModalNewActivity />
-                    <button class="btn btn-sm">
+                    <button class="btn btn-sm bg-[#e9e7fd] text-[#7367F0]">
                         <Icon
                             icon="tabler:calendar-plus"
                             class="w-4 h-4"
                         />udalosť
                     </button>
-                    <button class="btn btn-sm">
+                    <!-- <button class="btn btn-sm">
                         <Icon icon="tabler:mail-forward" class="w-4 h-4" />email
-                    </button>
+                    </button> -->
                 </div>
             </div>
             <div class="mt-1">

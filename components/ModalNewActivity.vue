@@ -1,6 +1,9 @@
 <template>
     <!-- Open modal button -->
-    <button class="btn btn-sm" onclick="my_modal_1.showModal()">
+    <button
+        class="btn btn-sm bg-[#e9e7fd] text-[#7367F0]"
+        onclick="my_modal_1.showModal()"
+    >
         <Icon icon="tabler:plus" class="w-4 h-4" /> aktivita
     </button>
 

@@ -12,7 +12,7 @@
                             >Prehľad</NuxtLink
                         >
                     </li>
-                    <li>
+                    <!-- <li>
                         <NuxtLink to="/business-cases/single/travelers"
                             >Cestovatelia</NuxtLink
                         >
@@ -21,7 +21,7 @@
                         <NuxtLink to="/business-cases/single/vacations"
                             >Dovolenky</NuxtLink
                         >
-                    </li>
+                    </li> -->
                     <li>
                         <NuxtLink to="/business-cases/single/attachments"
                             >Prílohy</NuxtLink
@@ -177,7 +177,7 @@
                     </div>
                 </div>
 
-                <BusinessCasesEmailLog />
+                <!-- <BusinessCasesEmailLog /> -->
             </div>
         </div>
     </div>

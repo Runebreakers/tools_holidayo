@@ -15,7 +15,7 @@ export default defineEventHandler(async event => {
         .select(
             `
             *,
-            BUSINESS_CASES_EVENTS (*).
+            BUSINESS_CASES_EVENTS (*),
             BUSINESS_CASE_NOTES (*),
             TAILORED_VACATIONS_SUBMISSION (*)
           `,

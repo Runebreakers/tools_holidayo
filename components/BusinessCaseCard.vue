@@ -7,13 +7,13 @@
                         <div class="flex gap-4 justify-between items-center">
                             <div class="flex items-center gap-1">
                                 <span class="font-medium text-lg">#BC0293</span>
-                                <Icon
+                                <!-- <Icon
                                     icon="heroicons:link-16-solid"
                                     class="text-primary h-4 w-4"
                                 />
                                 <NuxtLink class="badge badge-primary" to="#"
                                     >#BC0298</NuxtLink
-                                >
+                                > -->
                             </div>
                             <div
                                 class="bg-base-200 px-2 py-1 rounded-lg text-xs text-gray-500"
@@ -341,13 +341,15 @@
                     <div class="mt-4">
                         <p>{{ noteText }}</p>
                     </div>
-                    <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-ghost btn-sm gap-1 px-2">
+                    <div
+                        class="mt-4 items-center flex justify-center text-[#7367F0]"
+                    >
+                        <!-- <button class="btn btn-ghost btn-sm gap-1 px-2">
                             <Icon
                                 icon="tabler:arrow-back-up"
                                 class="h-4 w-4"
                             />Zobraziť predošlú
-                        </button>
+                        </button> -->
                         <button
                             class="btn btn-ghost btn-sm gap-1 px-2"
                             @click="createNewNote"
