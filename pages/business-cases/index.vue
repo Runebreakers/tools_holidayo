@@ -305,7 +305,7 @@ const getBusinessCaseStatusLabel = (status: string) => {
         case 'in_progress':
             return 'Rozpracované';
         case 'reservation':
-            return 'Rozpracované';
+            return 'Rezervácia';
         case 'paid':
             return 'Zaplatené';
         case 'ended':

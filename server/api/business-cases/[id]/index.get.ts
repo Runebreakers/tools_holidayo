@@ -32,5 +32,11 @@ export default defineEventHandler(async event => {
         throw createError({statusCode: 500, statusMessage: error.message});
     }
 
-    return data;
+    const response = {
+        ...data,
+        businessCaseNotes: data.BUSINESS_CASE_NOTES,
+        tailoredVacationsSubmission: data.TAILORED_VACATIONS_SUBMISSION,
+    };
+
+    return response;
 });

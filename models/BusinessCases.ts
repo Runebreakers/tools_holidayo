@@ -34,3 +34,11 @@ export interface BusinessCase {
         avatar: string | null;
     };
 }
+
+export interface BusinessCaseNote {
+    business_case_id: number;
+    created_at: string;
+    id: number;
+    sb_agent_id: string;
+    text: string | null;
+}

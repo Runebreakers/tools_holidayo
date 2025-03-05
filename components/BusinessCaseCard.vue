@@ -6,7 +6,9 @@
                     <div class="space-y-8 text-center">
                         <div class="flex gap-4 justify-between items-center">
                             <div class="flex items-center gap-1">
-                                <span class="font-medium text-lg">#BC0293</span>
+                                <span class="font-medium text-lg"
+                                    >#{{ bcId }}</span
+                                >
                                 <!-- <Icon
                                     icon="heroicons:link-16-solid"
                                     class="text-primary h-4 w-4"
@@ -23,15 +25,20 @@
                         </div>
                         <div class="flex justify-center">
                             <h2 class="card-title font-semibold">
-                                Jožko Mrkvička
+                                {{ title }}
                             </h2>
                         </div>
                         <select
+                            v-model="selectedStatus"
                             class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]"
                         >
-                            <option selected>Ukončené</option>
-                            <option>Han Solo</option>
-                            <option>Greedo</option>
+                            <option
+                                v-for="status in allStatuses"
+                                :key="status"
+                                :value="status"
+                            >
+                                {{ getBusinessCaseStatusLabel(status) }}
+                            </option>
                         </select>
                     </div>
                     <div class="bg-base-content/10 mx-1 h-px" />
@@ -42,15 +49,15 @@
                                 <span class="font-semibold"
                                     >Meno a Priezvisko:</span
                                 >
-                                <span>Jožko Mrkvička</span>
+                                <span>{{ fullName }}</span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <span class="font-semibold">Email:</span>
-                                <span>hischke@gmail.com</span>
+                                <span>{{ email }}</span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <span class="font-semibold">Tel:</span>
-                                <span>+421 905 123 456</span>
+                                <span>{{ phone }}</span>
                             </div>
                         </div>
                     </div>
@@ -364,8 +371,43 @@
     </div>
 </template>
 
-<script setup>
-import {ref} from 'vue';
+<script setup lang="ts">
+import {ref, defineProps} from 'vue';
+
+const {status} = defineProps<{
+    bcId: string;
+    title: string;
+    fullName: string;
+    email: string;
+    phone: string;
+    status: string;
+}>();
+
+const selectedStatus = ref(status ?? 'in_progress');
+const allStatuses = ref<string[]>([
+    'in_progress',
+    'reservation',
+    'paid',
+    'ended',
+    'closed',
+]);
+
+const getBusinessCaseStatusLabel = (status: string) => {
+    switch (status) {
+        case 'in_progress':
+            return 'Rozpracované';
+        case 'reservation':
+            return 'Rezervácia';
+        case 'paid':
+            return 'Zaplatené';
+        case 'ended':
+            return 'Ukončené';
+        case 'closed':
+            return 'Uzavreté';
+        default:
+            return '';
+    }
+};
 
 // States to manage the note modes and note texts
 const editNoteMode = ref(false);
