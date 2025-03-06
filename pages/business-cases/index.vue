@@ -37,7 +37,7 @@
                         :key="status"
                         :value="status"
                     >
-                        {{ getBusinessCaseStatusLabel(status) }}
+                        {{ businessCaseStatusMapping[status].title }}
                     </option>
                 </select>
                 <select
@@ -121,20 +121,18 @@
                             <div
                                 :class="[
                                     'rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block',
-                                    getBusinessCasePrimaryColor(
-                                        businessCaseItem,
-                                        'text',
-                                    ),
-                                    getBusinessCaseSecondaryColor(
-                                        businessCaseItem,
-                                        'bg',
-                                    ),
+                                    businessCaseStatusMapping[
+                                        businessCaseItem.status
+                                    ].text,
+                                    businessCaseStatusMapping[
+                                        businessCaseItem.status
+                                    ].bg,
                                 ]"
                             >
                                 {{
-                                    getBusinessCaseStatusLabel(
-                                        businessCaseItem.status,
-                                    )
+                                    businessCaseStatusMapping[
+                                        businessCaseItem.status
+                                    ].title
                                 }}
                             </div>
                         </td>
@@ -227,6 +225,7 @@ import {ref, onMounted, watch} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
 import type {BusinessCase} from '~/models/BusinessCases';
+import {businessCaseStatusMapping} from '~/types/client/business-cases';
 
 const page = ref(1);
 const pageSize = ref(10);
@@ -258,63 +257,6 @@ const getLatestBusinessCaseNote = (item: BusinessCase) => {
         return item.businessCaseNotes[item.businessCaseNotes.length - 1];
     }
     return '';
-};
-
-const getBusinessCasePrimaryColor = (
-    item: BusinessCase,
-    type: 'bg' | 'text',
-) => {
-    switch (item.status) {
-        case 'in_progress':
-            return `${type}-green-500`;
-        case 'reservation':
-            return '';
-        case 'paid':
-            return '';
-        case 'ended':
-            return '';
-        case 'closed':
-            return '';
-        default:
-            return '';
-    }
-};
-
-const getBusinessCaseSecondaryColor = (
-    item: BusinessCase,
-    type: 'bg' | 'text',
-) => {
-    switch (item.status) {
-        case 'in_progress':
-            return `${type}-green-100`;
-        case 'reservation':
-            return '';
-        case 'paid':
-            return '';
-        case 'ended':
-            return '';
-        case 'closed':
-            return '';
-        default:
-            return '';
-    }
-};
-
-const getBusinessCaseStatusLabel = (status: string) => {
-    switch (status) {
-        case 'in_progress':
-            return 'Rozpracované';
-        case 'reservation':
-            return 'Rezervácia';
-        case 'paid':
-            return 'Zaplatené';
-        case 'ended':
-            return 'Ukončené';
-        case 'closed':
-            return 'Uzavreté';
-        default:
-            return '';
-    }
 };
 
 const fetchBusinessCases = async () => {
