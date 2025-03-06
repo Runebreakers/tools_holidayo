@@ -31,11 +31,19 @@ export default defineEventHandler(async event => {
         );
         throw createError({statusCode: 500, statusMessage: error.message});
     }
+    const {data: userData} = await supabase.auth.admin.getUserById(
+        data.sb_agent_id,
+    );
+    const agency = userData?.user;
+    const name = agency?.email?.split('@')?.[0] ?? '';
 
     const response = {
         ...data,
         businessCaseNotes: data.BUSINESS_CASE_NOTES,
         tailoredVacationsSubmission: data.TAILORED_VACATIONS_SUBMISSION,
+        agency: {
+            name,
+        },
     };
 
     return response;
