@@ -146,20 +146,18 @@
                                         class="mask mask-squircle h-[38px] w-[38px]"
                                     >
                                         <img
-                                            v-if="
-                                                businessCaseItem.agency?.avatar
-                                            "
-                                            :src="
-                                                businessCaseItem.agency
-                                                    ?.avatar ??
-                                                'https://avatar.iran.liara.run/public/37'
-                                            "
+                                            :src="'https://avatar.iran.liara.run/public/37'"
                                             alt="Avatar"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <div
+                                    <!-- <div
+                                        v-if="
+                                            !!businessCaseItem.agency
+                                                ?.first_name &&
+                                            !!businessCaseItem.agency?.last_name
+                                        "
                                         class="font-semibold text-gray-500 uppercase"
                                     >
                                         {{
@@ -173,6 +171,13 @@
                                         {{
                                             businessCaseItem.agency
                                                 ?.last_name?.[1] ?? ''
+                                        }}
+                                    </div> -->
+                                    <div
+                                        class="font-semibold text-gray-500 uppercase"
+                                    >
+                                        {{
+                                            businessCaseItem.agency?.name ?? ''
                                         }}
                                     </div>
                                 </div>

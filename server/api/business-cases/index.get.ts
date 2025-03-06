@@ -1,8 +1,12 @@
-import {serverSupabaseClient} from '#supabase/server';
+import {
+    serverSupabaseClient,
+    serverSupabaseServiceRole,
+} from '#supabase/server';
 import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseClient<Database>(event);
+    const supabaseAdmin = await serverSupabaseServiceRole<Database>(event);
     const query = getQuery(event);
     const page = parseInt(query.page as string) || 1;
     const limit = parseInt(query.limit as string) || 10;
@@ -37,21 +41,21 @@ export default defineEventHandler(async event => {
 
     const result = [];
     for (const item of data) {
-        const {data: agency} = await supabase
-            .from('ACCOUNTS')
-            .select('*')
-            .eq('sb_user_id', item.sb_agent_id)
-            .single();
+        const data = await supabaseAdmin.auth.admin.getUserById(
+            item.sb_agent_id,
+        );
+        const agency = data?.data?.user;
+        const name = agency?.email?.split('@')?.[0] ?? '';
         result.push({
             ...item,
             businessCaseNotes: item.BUSINESS_CASE_NOTES,
             ...(agency && {
                 agency: {
-                    id: agency.sb_user_id,
-                    first_name: agency.first_name,
-                    last_name: agency.last_name,
-                    avatar: agency.avatar,
-                    name: agency.name,
+                    id: item.sb_user_id,
+                    first_name: name.split('.')?.[0] ?? '',
+                    last_name: name.split('.')?.[1] ?? '',
+                    avatar: '',
+                    name: name,
                 },
             }),
         });
