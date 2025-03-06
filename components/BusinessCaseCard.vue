@@ -29,6 +29,7 @@
                             </h2>
                         </div>
                         <select
+                            @change="onStatusChange"
                             v-model="selectedStatus"
                             class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]"
                         >
@@ -373,8 +374,9 @@
 
 <script setup lang="ts">
 import {ref, defineProps} from 'vue';
+import {toast} from '@steveyuowo/vue-hot-toast';
 
-const {status} = defineProps<{
+const {status, bcId} = defineProps<{
     bcId: string;
     title: string;
     fullName: string;
@@ -409,6 +411,20 @@ const getBusinessCaseStatusLabel = (status: string) => {
     }
 };
 
+const changeBusinessCaseStatus = async (status: string) => {
+    await $fetch(`/api/business-cases`, {
+        method: 'PUT',
+        body: {
+            id: bcId,
+            status,
+        },
+    });
+};
+
+const onStatusChange = (event: Event) => {
+    const target = event.target as HTMLSelectElement;
+    changeBusinessCaseStatus(target.value as string);
+};
 // States to manage the note modes and note texts
 const editNoteMode = ref(false);
 const newNoteMode = ref(false);
