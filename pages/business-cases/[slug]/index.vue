@@ -39,7 +39,10 @@
 
                     <BusinessCasesActivitiesList />
 
-                    <div class="grid grid-cols-2 gap-6">
+                    <div
+                        v-if="tailoredVacationSubmisionDetails !== undefined"
+                        class="grid grid-cols-2 gap-6"
+                    >
                         <div class="card bg-base-100 card-bordered">
                             <div class="card-body gap-0">
                                 <div
@@ -91,7 +94,9 @@
                                     <div
                                         class="flex items-center text-sm text-gray-500 w-full"
                                     >
-                                        Tunisko, Turecko
+                                        {{
+                                            tailoredVacationSubmisionDetails.destination
+                                        }}
                                     </div>
                                 </div>
                                 <div class="mt-4 flex items-center gap-3">
@@ -146,8 +151,14 @@
                                             <p class="text-sm text-gray-500">
                                                 Doprava
                                             </p>
-                                            <span class="text-sm text-gray-400"
-                                                >Letecká</span
+                                            <span
+                                                class="text-sm text-gray-400"
+                                                >{{
+                                                    transportTypeMapping[
+                                                        tailoredVacationSubmisionDetails
+                                                            .transport
+                                                    ].text
+                                                }}</span
                                             >
                                         </div>
                                     </div>
@@ -215,7 +226,11 @@
                                         <p
                                             class="font-semibold text-primary text-end text-sm"
                                         >
-                                            2
+                                            {{
+                                                tailoredVacationSubmisionDetails.travelers?.split(
+                                                    '+',
+                                                )?.[0]
+                                            }}
                                         </p>
                                     </div>
                                 </div>
@@ -317,13 +332,32 @@
                                                 Deti
                                             </p>
                                             <span class="text-sm text-gray-400"
-                                                >Vek detí: 12,6</span
+                                                >Vek detí:
+                                                {{
+                                                    tailoredVacationSubmisionDetails.travelers.substring(
+                                                        tailoredVacationSubmisionDetails.travelers.indexOf(
+                                                            '(',
+                                                        ) + 1,
+                                                        tailoredVacationSubmisionDetails.travelers.lastIndexOf(
+                                                            ')',
+                                                        ),
+                                                    )
+                                                }}</span
                                             >
                                         </div>
                                         <p
                                             class="font-semibold text-info text-end text-red-600 text-sm"
                                         >
-                                            2
+                                            {{
+                                                tailoredVacationSubmisionDetails.travelers.substring(
+                                                    tailoredVacationSubmisionDetails.travelers.indexOf(
+                                                        '+',
+                                                    ) + 1,
+                                                    tailoredVacationSubmisionDetails.travelers.lastIndexOf(
+                                                        ' ',
+                                                    ),
+                                                )
+                                            }}
                                         </p>
                                     </div>
                                 </div>
@@ -412,7 +446,10 @@
                                         <p
                                             class="text-sm text-primary text-end"
                                         >
-                                            1 500 €
+                                            {{
+                                                tailoredVacationSubmisionDetails.max_price
+                                            }}
+                                            €
                                         </p>
                                     </div>
                                 </div>
@@ -512,12 +549,20 @@
                                         class="flex items-center justify-between w-full"
                                     >
                                         <p class="text-sm text-[#EA5455]">
-                                            12.08. - 14.09. 2025
+                                            {{
+                                                tailoredVacationSubmisionDetails.dates?.split(
+                                                    ',',
+                                                )?.[0]
+                                            }}
                                         </p>
                                         <p
                                             class="text-sm text-gray-500 text-end"
                                         >
-                                            6-11 nocí
+                                            {{
+                                                tailoredVacationSubmisionDetails.dates?.split(
+                                                    ',',
+                                                )?.[1] ?? ''
+                                            }}
                                         </p>
                                     </div>
                                 </div>
@@ -558,7 +603,9 @@
                                     <div
                                         class="flex items-center text-sm text-gray-500 w-full"
                                     >
-                                        Letecká
+                                        {{
+                                            tailoredVacationSubmisionDetails.meal
+                                        }}
                                     </div>
                                 </div>
                                 <div class="mt-4 flex items-center gap-3">
@@ -637,7 +684,9 @@
                                     >
                                         <div>
                                             <p class="text-sm text-gray-500">
-                                                Štandardná izba, Rodinná izba
+                                                {{
+                                                    tailoredVacationSubmisionDetails.room
+                                                }}
                                             </p>
                                         </div>
                                     </div>
@@ -654,12 +703,21 @@
 </template>
 <script lang="ts" setup>
 import {onMounted} from 'vue';
+import {transportTypeMapping} from '~/types/client/business-cases';
 const slug = useRoute().params.slug;
 const businessCaseDetail = ref();
+const tailoredVacationSubmisionDetails = ref();
+
 // API calls
 const fetchBusinessCaseDetail = async () => {
     const response = await $fetch(`/api/business-cases/${slug}`);
     businessCaseDetail.value = response;
+    if (response.tailoredVacationsSubmission.length > 0) {
+        tailoredVacationSubmisionDetails.value =
+            response.TAILORED_VACATIONS_SUBMISSION?.[
+                response.TAILORED_VACATIONS_SUBMISSION.length - 1
+            ];
+    }
 };
 
 // Life cycle

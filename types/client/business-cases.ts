@@ -25,3 +25,18 @@ export const businessCaseStatusMapping = {
         title: 'Uzavreté',
     },
 };
+
+export const transportTypeMapping = {
+    plane: {
+        text: 'Letecká',
+    },
+    bus: {
+        text: 'Autobusová',
+    },
+    car: {
+        text: 'Vlastná',
+    },
+    train: {
+        text: 'Vlaková',
+    },
+};
