@@ -1,0 +1,24 @@
+import {serverSupabaseServiceRole} from '#supabase/server';
+import {getQuery} from 'h3';
+import type {Database} from '~/types/database.types';
+
+export default defineEventHandler(async event => {
+    const supabase = await serverSupabaseServiceRole<Database>(event);
+    const query = getQuery(event);
+
+    if (!query.businessCaseId) {
+        throw createError('No Id found');
+    }
+    const bcId = query.businessCaseId;
+    const {data, error} = await supabase.storage
+        .from('business-cases')
+        .list(bcId.toString(), {
+            offset: 0,
+        });
+
+    if (error) {
+        throw createError(error.message);
+    }
+    console.log(data);
+    return data;
+});

@@ -719,7 +719,9 @@
                     </template>
 
                     <template v-if="selectedTab === 'attatchment'">
-                        <BusinessCasesAttachments />
+                        <BusinessCasesAttachments
+                            :bcId="businessCaseDetail.id"
+                        />
                     </template>
 
                     <!-- <BusinessCasesEmailLog /> -->

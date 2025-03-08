@@ -110,4 +110,19 @@
         </div>
     </div>
 </template>
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import {onMounted, defineProps} from 'vue';
+const {bcId} = defineProps<{bcId: string}>();
+const getAllAttachments = async () => {
+    await $fetch(`/api/business-cases/attachments`, {
+        method: 'GET',
+        params: {
+            businessCaseId: bcId,
+        },
+    });
+};
+
+onMounted(() => {
+    getAllAttachments();
+});
+</script>
