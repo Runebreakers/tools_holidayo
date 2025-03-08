@@ -141,12 +141,12 @@ const getAllAttachments = async () => {
     });
 };
 
-const getImageUrl = (photoPath: string) => {
-    const {data} = supabase.storage
-        .from(`business-cases/${bcId}`)
-        .getPublicUrl(photoPath);
-    return data.publicUrl;
-};
+// const getImageUrl = (photoPath: string) => {
+//     const {data} = supabase.storage
+//         .from(`business-cases/${bcId}`)
+//         .getPublicUrl(photoPath);
+//     return data.publicUrl;
+// };
 
 const processFile = async (file: File) => {
     const fileName = `${file.name}_${Date.now()}`;
@@ -160,7 +160,7 @@ const processFile = async (file: File) => {
     } else {
         toast.success(`Successfully uploaded ${file.name}`);
     }
-    return getImageUrl(fileName);
+    await getAllAttachments();
 };
 
 onMounted(() => {
