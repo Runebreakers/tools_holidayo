@@ -259,7 +259,7 @@ const selectedFilterAgencyId = ref<string>('');
 
 const getLatestBusinessCaseNote = (item: BusinessCase) => {
     if (item.businessCaseNotes.length > 0) {
-        return item.businessCaseNotes[item.businessCaseNotes.length - 1];
+        return item.businessCaseNotes[item.businessCaseNotes.length - 1].text;
     }
     return '';
 };
