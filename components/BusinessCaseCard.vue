@@ -75,7 +75,7 @@
                                 class="modal-box w-11/12 max-4xl text-center px-14 py-10"
                             >
                                 <h3 class="text-2xl font-bold">
-                                    Jožko Mrkvička
+                                    {{ fullName }}
                                 </h3>
 
                                 <!-- First name and Last name -->
