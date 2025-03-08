@@ -40,3 +40,12 @@ export const transportTypeMapping = {
         text: 'Vlaková',
     },
 };
+
+export interface BusinessCaseNote {
+    business_case_id: number;
+    created_at: string;
+    id: number;
+    sb_agent_id: string;
+    text: string | null;
+    agencyName: string;
+}

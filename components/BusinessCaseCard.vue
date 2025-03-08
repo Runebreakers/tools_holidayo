@@ -294,7 +294,7 @@
                     <div class="mt-4 items-center flex justify-between">
                         <button
                             class="btn btn-primary btn-sm gap-1 px-2"
-                            @click="saveNote"
+                            @click="onEditNote"
                         >
                             Uložiť
                         </button>
@@ -317,7 +317,10 @@
                         />
                     </div>
                     <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-primary btn-sm gap-1 px-2">
+                        <button
+                            @click="onAddNote"
+                            class="btn btn-primary btn-sm gap-1 px-2"
+                        >
                             Uložiť
                         </button>
                         <button
@@ -331,24 +334,39 @@
 
                 <!-- Default note display -->
                 <div v-else class="swap-note">
-                    <div class="mt-4 flex items-center justify-between w-full">
-                        <p class="text-gray-500">Martin Uhrin</p>
-                        <p class="text-sm text-gray-500 text-end">
-                            17.02.2024 11:40
-                        </p>
-                        <button
-                            class="btn btn-ghost btn-sm gap-1 px-2"
-                            @click="editNote"
+                    <div
+                        class="flex flex-col"
+                        v-for="note in notes"
+                        :key="note.id"
+                    >
+                        <div
+                            class="mt-4 flex items-center justify-between w-full"
                         >
-                            <Icon
-                                icon="tabler:edit"
-                                class="text-primary h-4 w-4"
-                            />
-                        </button>
+                            <p class="text-gray-500 capitalize">
+                                {{ note.agencyName }}
+                            </p>
+                            <p class="text-sm text-gray-500 text-end">
+                                {{
+                                    dayjs(note.created_at).format(
+                                        'DD.MM.YYYY, HH:mm',
+                                    )
+                                }}
+                            </p>
+                            <button
+                                class="btn btn-ghost btn-sm gap-1 px-2"
+                                @click="editNote(note.id, note.text ?? '')"
+                            >
+                                <Icon
+                                    icon="tabler:edit"
+                                    class="text-primary h-4 w-4"
+                                />
+                            </button>
+                        </div>
+                        <div class="mt-4">
+                            <p>{{ note.text }}</p>
+                        </div>
                     </div>
-                    <div class="mt-4">
-                        <p>{{ noteText }}</p>
-                    </div>
+
                     <div
                         class="mt-4 items-center flex justify-center text-[#7367F0]"
                     >
@@ -373,8 +391,10 @@
 </template>
 
 <script setup lang="ts">
-import {ref, defineProps} from 'vue';
+import {ref, defineProps, defineEmits} from 'vue';
 import {toast} from '@steveyuowo/vue-hot-toast';
+import type {BusinessCaseNote} from '~/types/client/business-cases';
+import dayjs from 'dayjs';
 
 const {status, bcId} = defineProps<{
     bcId: string;
@@ -383,6 +403,7 @@ const {status, bcId} = defineProps<{
     email: string;
     phone: string;
     status: string;
+    notes: BusinessCaseNote[];
 }>();
 
 const selectedStatus = ref(status ?? 'in_progress');
@@ -421,20 +442,47 @@ const changeBusinessCaseStatus = async (status: string) => {
     });
 };
 
+const emits = defineEmits<{
+    (e: 'add-new-business-case-note-success'): void;
+}>();
+
+const addNewBusinessCaseNote = async (text: string) => {
+    return await $fetch(`/api/business-case-notes`, {
+        method: 'POST',
+        body: {
+            text,
+            bcId,
+        },
+    });
+};
+const updateNewBusinessCaseNote = async () => {
+    if (selectedNoteId.value && noteText.value) {
+        return await $fetch(`/api/business-case-notes`, {
+            method: 'PUT',
+            body: {
+                text: noteText.value,
+                id: selectedNoteId.value,
+            },
+        });
+    }
+    return 'Error while update the note';
+};
+
 const onStatusChange = (event: Event) => {
     const target = event.target as HTMLSelectElement;
     changeBusinessCaseStatus(target.value as string);
 };
 // States to manage the note modes and note texts
+const selectedNoteId = ref<number>();
 const editNoteMode = ref(false);
 const newNoteMode = ref(false);
-const noteText = ref(
-    "Some quick example text to build on the card title and make up the bulk of the card's content.",
-);
+const noteText = ref('');
 const newNoteText = ref('');
 
 // Function to handle editing an existing note
-const editNote = () => {
+const editNote = (noteId: number, currentText: string) => {
+    selectedNoteId.value = noteId;
+    noteText.value = currentText;
     editNoteMode.value = true;
     newNoteMode.value = false;
 };
@@ -448,6 +496,26 @@ const cancelEdit = () => {
 const createNewNote = () => {
     newNoteText.value = '';
     newNoteMode.value = true;
+    editNoteMode.value = false;
+};
+
+const onAddNote = async () => {
+    const res = await addNewBusinessCaseNote(newNoteText.value);
+    newNoteText.value = '';
+    newNoteMode.value = false;
+    editNoteMode.value = false;
+    if (res === 'success') {
+        emits('add-new-business-case-note-success');
+    }
+};
+
+const onEditNote = async () => {
+    const res = await updateNewBusinessCaseNote();
+    noteText.value = '';
+    if (res === 'success') {
+        emits('add-new-business-case-note-success');
+    }
+    newNoteMode.value = false;
     editNoteMode.value = false;
 };
 

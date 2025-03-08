@@ -11,6 +11,10 @@
                     :email="businessCaseDetail.email"
                     :phone="businessCaseDetail.phone_number"
                     :status="businessCaseDetail.status"
+                    :notes="businessCaseNotes"
+                    @add-new-business-case-note-success="
+                        fetchBusinessCaseDetail
+                    "
                 />
                 <!-- Right side -->
                 <div class="space-y-6">
@@ -707,6 +711,7 @@ import {transportTypeMapping} from '~/types/client/business-cases';
 const slug = useRoute().params.slug;
 const businessCaseDetail = ref();
 const tailoredVacationSubmisionDetails = ref();
+const businessCaseNotes = ref();
 
 // API calls
 const fetchBusinessCaseDetail = async () => {
@@ -717,6 +722,9 @@ const fetchBusinessCaseDetail = async () => {
             response.TAILORED_VACATIONS_SUBMISSION?.[
                 response.TAILORED_VACATIONS_SUBMISSION.length - 1
             ];
+    }
+    if (response.businessCaseNotes.length > 0) {
+        businessCaseNotes.value = response.businessCaseNotes;
     }
 };
 

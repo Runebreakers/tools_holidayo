@@ -37,9 +37,21 @@ export default defineEventHandler(async event => {
     const agency = userData?.user;
     const name = agency?.email?.split('@')?.[0] ?? '';
 
+    const businessCaseNotes = [];
+    for (const note of data.BUSINESS_CASE_NOTES) {
+        const {data: noteAgency} = await supabase.auth.admin.getUserById(
+            note.sb_agent_id,
+        );
+        const agencyName = noteAgency?.user?.email?.split('@')?.[0] ?? '';
+        businessCaseNotes.push({
+            ...note,
+            agencyName,
+        });
+    }
+
     const response = {
         ...data,
-        businessCaseNotes: data.BUSINESS_CASE_NOTES,
+        businessCaseNotes,
         tailoredVacationsSubmission: data.TAILORED_VACATIONS_SUBMISSION,
         agency: {
             name,
