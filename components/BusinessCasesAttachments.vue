@@ -16,7 +16,12 @@
                             >
                         </span>
                     </span>
-                    <input type="file" name="file_upload" class="hidden" />
+                    <input
+                        @change="handleSelectPhoto"
+                        type="file"
+                        name="file_upload"
+                        class="hidden"
+                    />
                 </label>
             </div>
         </div>
@@ -112,7 +117,21 @@
 </template>
 <script lang="ts" setup>
 import {onMounted, defineProps} from 'vue';
+import {toast} from '@steveyuowo/vue-hot-toast';
+
 const {bcId} = defineProps<{bcId: string}>();
+const supabase = useSupabaseClient();
+
+const handleSelectPhoto = async (e: Event) => {
+    const fileList = (e.target as HTMLInputElement).files;
+
+    if (!fileList || fileList.length === 0) return;
+
+    const newFiles = Array.from(fileList);
+
+    await processFile(newFiles[0]);
+};
+
 const getAllAttachments = async () => {
     await $fetch(`/api/business-cases/attachments`, {
         method: 'GET',
@@ -120,6 +139,28 @@ const getAllAttachments = async () => {
             businessCaseId: bcId,
         },
     });
+};
+
+const getImageUrl = (photoPath: string) => {
+    const {data} = supabase.storage
+        .from(`business-cases/${bcId}`)
+        .getPublicUrl(photoPath);
+    return data.publicUrl;
+};
+
+const processFile = async (file: File) => {
+    const fileName = `${file.name}_${Date.now()}`;
+    const {error} = await supabase.storage
+        .from(`business-cases/${bcId}`)
+        .upload(fileName, file, {contentType: file.type});
+    if (error) {
+        toast.error(`File upload failed for: ${file.name} ${error}`);
+
+        return '';
+    } else {
+        toast.success(`Successfully uploaded ${file.name}`);
+    }
+    return getImageUrl(fileName);
 };
 
 onMounted(() => {
