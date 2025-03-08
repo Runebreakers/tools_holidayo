@@ -87,6 +87,7 @@
                                             <span class="label-text">Meno</span>
                                         </div>
                                         <input
+                                            v-model="firstNameEdit"
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
@@ -99,15 +100,40 @@
                                             >
                                         </div>
                                         <input
+                                            v-model="lastNameEdit"
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
                                         />
                                     </label>
                                 </div>
+                                <label class="form-control w-full max-w-xs">
+                                    <div class="label">
+                                        <span class="label-text">Email</span>
+                                    </div>
+                                    <input
+                                        v-model="emailEdit"
+                                        type="text"
+                                        placeholder=""
+                                        class="input input-md input-bordered w-full max-w-xs"
+                                    />
+                                </label>
 
-                                <!-- Email Fields -->
-                                <div
+                                <label class="form-control w-full max-w-xs">
+                                    <div class="label">
+                                        <span class="label-text"
+                                            >Tel. číslo</span
+                                        >
+                                    </div>
+                                    <input
+                                        v-model="phoneEdit"
+                                        type="text"
+                                        placeholder=""
+                                        class="input input-md input-bordered w-full max-w-xs"
+                                    />
+                                </label>
+
+                                <!-- <div
                                     v-for="(email, index) in emails"
                                     :key="`email-${index}`"
                                     class="flex gap-4 justify-between items-end"
@@ -149,7 +175,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Telephone Fields -->
                                 <div
                                     v-for="(tel, index) in tels"
                                     :key="`tel-${index}`"
@@ -190,10 +215,10 @@
                                             />
                                         </button>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Agent selector -->
-                                <div class="form-control w-full">
+                                <!-- <div class="form-control w-full">
                                     <label class="label">
                                         <span class="label-text"
                                             >Realizuje aggent</span
@@ -207,10 +232,10 @@
                                         <option>Peter Strnisko</option>
                                         <option>TBD</option>
                                     </select>
-                                </div>
+                                </div> -->
 
                                 <!-- Connected BC -->
-                                <div class="form-control w-full mt-4">
+                                <!-- <div class="form-control w-full mt-4">
                                     <button
                                         class="connection flex gap-2 items-center"
                                         @click="showSelector = true"
@@ -222,7 +247,6 @@
                                         Prepojiť s iným biznis prípadom
                                     </button>
 
-                                    <!-- Show selector and remove button when connection is made -->
                                     <div
                                         v-if="showSelector"
                                         class="mt-4 space-y-4"
@@ -249,7 +273,7 @@
                                             </button>
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Poznámka k prepojeniu (Note for connection) -->
                                 <label
@@ -264,12 +288,20 @@
 
                                 <!-- actions -->
                                 <div class="modal-action">
-                                    <button class="btn btn-primary">
+                                    <button
+                                        @click="editBusinessCaseDetail"
+                                        class="btn btn-primary"
+                                    >
                                         Uložiť
                                     </button>
                                     <form method="dialog">
                                         <!-- if there is a button, it will close the modal -->
-                                        <button class="btn">Close</button>
+                                        <button
+                                            id="close-btn-edit-business-case"
+                                            class="btn"
+                                        >
+                                            Close
+                                        </button>
                                     </form>
                                 </div>
                             </div>
@@ -397,7 +429,7 @@ import {ref, defineProps, defineEmits} from 'vue';
 import type {BusinessCaseNote} from '~/types/client/business-cases';
 import dayjs from 'dayjs';
 
-const {status, bcId} = defineProps<{
+const {status, bcId, email, phone, fullName} = defineProps<{
     bcId: string;
     title: string;
     fullName: string;
@@ -443,6 +475,31 @@ const changeBusinessCaseStatus = async (status: string) => {
     });
 };
 
+const onCloseEditBusinessCaseModal = () => {
+    document.getElementById('close-btn-edit-business-case')?.click();
+};
+
+const editBusinessCaseDetail = async () => {
+    const payload = {
+        name: firstNameEdit.value,
+        surname: lastNameEdit.value,
+        email: emailEdit.value,
+        phone_number: phoneEdit.value,
+    };
+    const response = await $fetch(`/api/business-cases`, {
+        method: 'PUT',
+        body: {
+            id: bcId,
+            ...payload,
+        },
+    });
+
+    if (response === 'success') {
+        onCloseEditBusinessCaseModal();
+        emits('add-new-business-case-note-success');
+    }
+};
+
 const emits = defineEmits<{
     (e: 'add-new-business-case-note-success'): void;
 }>();
@@ -479,6 +536,10 @@ const editNoteMode = ref(false);
 const newNoteMode = ref(false);
 const noteText = ref('');
 const newNoteText = ref('');
+const emailEdit = ref(email ?? '');
+const phoneEdit = ref(phone ?? '');
+const firstNameEdit = ref(fullName?.split(' ')?.[0] ?? '');
+const lastNameEdit = ref(fullName?.split(' ')?.[1] ?? '');
 
 // Function to handle editing an existing note
 const editNote = (noteId: number, currentText: string) => {
