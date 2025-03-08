@@ -334,36 +334,38 @@
 
                 <!-- Default note display -->
                 <div v-else class="swap-note">
-                    <div
-                        class="flex flex-col"
-                        v-for="note in notes"
-                        :key="note.id"
-                    >
+                    <div class="max-h-[300px] overflow-y-scroll">
                         <div
-                            class="mt-4 flex items-center justify-between w-full"
+                            class="flex flex-col"
+                            v-for="note in notes"
+                            :key="note.id"
                         >
-                            <p class="text-gray-500 capitalize">
-                                {{ note.agencyName }}
-                            </p>
-                            <p class="text-sm text-gray-500 text-end">
-                                {{
-                                    dayjs(note.created_at).format(
-                                        'DD.MM.YYYY, HH:mm',
-                                    )
-                                }}
-                            </p>
-                            <button
-                                class="btn btn-ghost btn-sm gap-1 px-2"
-                                @click="editNote(note.id, note.text ?? '')"
+                            <div
+                                class="mt-4 flex items-center justify-between w-full"
                             >
-                                <Icon
-                                    icon="tabler:edit"
-                                    class="text-primary h-4 w-4"
-                                />
-                            </button>
-                        </div>
-                        <div class="mt-4">
-                            <p>{{ note.text }}</p>
+                                <p class="text-gray-500 capitalize">
+                                    {{ note.agencyName }}
+                                </p>
+                                <p class="text-sm text-gray-500 text-end">
+                                    {{
+                                        dayjs(note.created_at).format(
+                                            'DD.MM.YYYY, HH:mm',
+                                        )
+                                    }}
+                                </p>
+                                <button
+                                    class="btn btn-ghost btn-sm gap-1 px-2"
+                                    @click="editNote(note.id, note.text ?? '')"
+                                >
+                                    <Icon
+                                        icon="tabler:edit"
+                                        class="text-primary h-4 w-4"
+                                    />
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <p>{{ note.text }}</p>
+                            </div>
                         </div>
                     </div>
 
