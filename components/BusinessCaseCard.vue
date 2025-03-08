@@ -394,7 +394,6 @@
 
 <script setup lang="ts">
 import {ref, defineProps, defineEmits} from 'vue';
-import {toast} from '@steveyuowo/vue-hot-toast';
 import type {BusinessCaseNote} from '~/types/client/business-cases';
 import dayjs from 'dayjs';
 

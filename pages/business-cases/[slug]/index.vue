@@ -41,7 +41,9 @@
                         </li>
                     </ul>
 
-                    <BusinessCasesActivitiesList />
+                    <BusinessCasesActivitiesList
+                        :bcId="businessCaseDetail.id"
+                    />
 
                     <div
                         v-if="tailoredVacationSubmisionDetails !== undefined"
