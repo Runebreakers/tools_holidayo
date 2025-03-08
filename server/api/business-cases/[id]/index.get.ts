@@ -38,7 +38,10 @@ export default defineEventHandler(async event => {
     const name = agency?.email?.split('@')?.[0] ?? '';
 
     const businessCaseNotes = [];
-    for (const note of data.BUSINESS_CASE_NOTES) {
+    for (const note of data.BUSINESS_CASE_NOTES.sort(
+        (a, b) =>
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    )) {
         const {data: noteAgency} = await supabase.auth.admin.getUserById(
             note.sb_agent_id,
         );
