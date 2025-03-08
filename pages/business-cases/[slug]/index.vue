@@ -718,7 +718,9 @@
                         </div>
                     </template>
 
-                    <template v-if="selectedTab === 'attatchment'"> </template>
+                    <template v-if="selectedTab === 'attatchment'">
+                        <BusinessCasesAttachments />
+                    </template>
 
                     <!-- <BusinessCasesEmailLog /> -->
                 </div>
