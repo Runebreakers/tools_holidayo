@@ -18,10 +18,28 @@
                         <label class="label">
                             <span class="label-text">Vyberte typ aktivity</span>
                         </label>
-                        <select class="select select-bordered w-full">
-                            <option selected>Email</option>
-                            <option>Telefonát</option>
-                            <option>Osobne</option>
+                        <select
+                            v-model="selectedType"
+                            class="select select-bordered w-full"
+                        >
+                            <option
+                                value="email"
+                                :selected="selectedType === 'email'"
+                            >
+                                Email
+                            </option>
+                            <option
+                                value="phone"
+                                :selected="selectedType === 'phone'"
+                            >
+                                Telefonát
+                            </option>
+                            <option
+                                value="in_person"
+                                :selected="selectedType === 'in_person'"
+                            >
+                                Osobne
+                            </option>
                         </select>
                     </div>
 
@@ -49,13 +67,14 @@
                     <!-- Note field -->
                     <div class="form-control">
                         <textarea
+                            v-model="content"
                             placeholder="Poznámka"
                             class="textarea textarea-bordered w-full"
                         />
                     </div>
 
                     <!-- Show more button -->
-                    <div v-if="!showMore" class="form-control w-full mt-4">
+                    <!-- <div v-if="!showMore" class="form-control w-full mt-4">
                         <button
                             class="text-sm font-normal connection flex gap-2 items-center"
                             @click="showMore = true"
@@ -63,7 +82,7 @@
                             Ďalšie nastavenia
                             <Icon icon="tabler:chevron-down" class="h-5 w-5" />
                         </button>
-                    </div>
+                    </div> -->
 
                     <!-- Date and time fields (shown after clicking "show more") -->
                     <div
@@ -160,9 +179,11 @@
 
                     <!-- Actions -->
                     <div class="modal-action pt-4">
-                        <button class="btn btn-primary">Uložiť</button>
+                        <button @click="onCreate" class="btn btn-primary">
+                            Uložiť
+                        </button>
                         <form method="dialog">
-                            <button class="btn">Close</button>
+                            <button id="close-btn" class="btn">Close</button>
                         </form>
                     </div>
                 </div>
@@ -171,8 +192,37 @@
     </div>
 </template>
 
-<script setup>
-import {ref} from 'vue';
+<script setup lang="ts">
+import {ref, defineProps, defineEmits} from 'vue';
+
+const emit = defineEmits<{
+    (e: 'create-business-case-event-success'): void;
+}>();
+
+const selectedType = ref<string>('email');
+const content = ref<string>('');
+const {bcId} = defineProps<{
+    bcId: string;
+}>();
+
+const onCreate = async () => {
+    const payload = {
+        type: selectedType.value,
+        text: content.value,
+        bcId,
+    };
+    const response = await $fetch(`/api/business-cases-events/`, {
+        method: 'POST',
+        body: {
+            ...payload,
+        },
+    });
+
+    if (response === 'success') {
+        onClose();
+        emit('create-business-case-event-success');
+    }
+};
 
 // Reactive properties for current date and time
 const currentDate = new Date();
@@ -180,7 +230,9 @@ const formattedDate = ref(currentDate.toISOString().split('T')[0]);
 const formattedTime = ref(
     currentDate.toTimeString().split(':').slice(0, 2).join(':'),
 );
-
+const onClose = () => {
+    document.getElementById('close-btn')?.click();
+};
 // Show/hide additional fields
 const showMore = ref(false);
 </script>

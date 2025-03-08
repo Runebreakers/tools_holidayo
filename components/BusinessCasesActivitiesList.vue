@@ -4,7 +4,10 @@
             <div class="card-title p-6 pb-4 flex items-center justify-between">
                 Posledné aktivity
                 <div class="flex items-center gap-2">
-                    <ModalNewActivity />
+                    <ModalNewActivity
+                        :bcId="bcId"
+                        @createBusinessCaseEventSuccess="onRefetch"
+                    />
                     <button class="btn btn-sm bg-[#e9e7fd] text-[#7367F0]">
                         <Icon
                             icon="tabler:calendar-plus"
@@ -147,6 +150,7 @@ const fetchActivities = async () => {
             businessCaseId: bcId,
             page: page.value,
             pageSize: pageSize.value,
+            order: 'desc',
         },
     });
     total.value = response.total;
@@ -163,6 +167,11 @@ const nextPage = () => {
 
 const prevPage = () => {
     page.value -= 1;
+    fetchActivities();
+};
+
+const onRefetch = () => {
+    page.value = 1;
     fetchActivities();
 };
 </script>
