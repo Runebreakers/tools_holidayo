@@ -276,7 +276,7 @@ const confirmStatusChange = () => {
 function onApproval(approve: boolean) {
     // You could set your new status name as needed
     // e.g. "approved" vs "canceled"
-    const newStatus = approve ? 'draft' : 'canceled';
+    const newStatus = approve ? 'approved' : 'canceled';
     // second param is the 'approvalFlag' for parent logic
     emits('order-status-change', newStatus, approve);
 }

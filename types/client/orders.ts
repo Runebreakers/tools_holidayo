@@ -9,7 +9,8 @@ export interface OrderListItem {
         | 'canceled'
         | 'draft'
         | 'cancelation_requested'
-        | 'waiting_for_approval';
+        | 'waiting_for_approval'
+        | 'approved';
     paymentStatus:
         | 'failed'
         | 'failed_verification_ecdsa'
@@ -101,6 +102,7 @@ export const statusToLabels = {
     canceled: 'Stornovaná',
     completed: 'Dokončená',
     waiting_for_approval: 'Čaká na schválenie',
+    approved: 'Schválená',
 };
 
 export const agentStatusToLabels = {
@@ -179,6 +181,12 @@ export const statusToColor = {
         text: 'text-warning',
         badge: 'badge-warning',
         select: 'select-warning',
+    },
+    approved: {
+        bg: 'bg-primary',
+        text: 'text-primary',
+        badge: 'badge-primary',
+        select: 'select-primary',
     },
 };
 

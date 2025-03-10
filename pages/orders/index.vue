@@ -40,9 +40,9 @@
                         class="flex flex-row gap-2"
                     >
                         <input
+                            v-model="showDraftOrderWithoutCustomerName"
                             type="checkbox"
                             class="checkbox"
-                            v-model="showDraftOrderWithoutCustomerName"
                         />
                         Nezobrazovať prázdne objednávky
                     </div>

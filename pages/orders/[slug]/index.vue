@@ -274,6 +274,9 @@ const onOrderStatusChange = async (newStatus: OrderItem['status']) => {
             position: 'bottom-center',
         });
     }
+
+    // reload the order data
+    await fetchOrderById();
 };
 
 const onCancelOrder = async () => {
