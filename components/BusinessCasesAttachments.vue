@@ -41,72 +41,32 @@
                         </thead>
                         <!-- Table Body -->
                         <tbody>
-                            <tr>
+                            <tr
+                                v-for="attachment in attachments"
+                                :key="attachment.id"
+                            >
                                 <td>
-                                    <div class="flex items-center gap-3">
-                                        <Icon
+                                    <button @click="download(attachment.name)">
+                                        <div class="flex items-center gap-3">
+                                            <!-- <Icon
                                             icon="tabler:file-type-pdf"
                                             class="text-error w-8 h-8"
-                                        />
-                                        <span
-                                            class="font-semibold text-primary"
-                                        >
-                                            Passport.pdf
-                                        </span>
-                                    </div>
+                                        /> -->
+                                            <span
+                                                class="font-semibold text-primary"
+                                            >
+                                                {{ attachment.name }}
+                                            </span>
+                                        </div>
+                                    </button>
                                 </td>
-                                <td class="justify-end text-end">24.11.2024</td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="flex items-center gap-3">
-                                        <Icon
-                                            icon="tabler:table"
-                                            class="text-success w-8 h-8"
-                                        />
-                                        <span
-                                            class="font-semibold text-primary"
-                                        >
-                                            Document-sheet.xls
-                                        </span>
-                                    </div>
+                                <td class="justify-end text-end">
+                                    {{
+                                        dayjs(attachment.created_at).format(
+                                            'DD.MM.YYYY',
+                                        )
+                                    }}
                                 </td>
-                                <td class="justify-end text-end">24.11.2024</td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="flex items-center gap-3">
-                                        <Icon
-                                            icon="tabler:photo"
-                                            class="text-warning w-8 h-8"
-                                        />
-                                        <span
-                                            class="font-semibold text-primary"
-                                        >
-                                            Passport.jpg
-                                        </span>
-                                    </div>
-                                </td>
-                                <td class="justify-end text-end">24.11.2024</td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="flex items-center gap-3">
-                                        <Icon
-                                            icon="tabler:file-text"
-                                            class="text-info w-8 h-8"
-                                        />
-                                        <span
-                                            class="font-semibold text-primary"
-                                        >
-                                            Passport.doc
-                                        </span>
-                                    </div>
-                                </td>
-                                <td class="justify-end text-end">24.11.2024</td>
                             </tr>
                         </tbody>
                     </table>
@@ -117,10 +77,12 @@
 </template>
 <script lang="ts" setup>
 import {onMounted, defineProps} from 'vue';
+import dayjs from 'dayjs';
 import {toast} from '@steveyuowo/vue-hot-toast';
 
 const {bcId} = defineProps<{bcId: string}>();
 const supabase = useSupabaseClient();
+const attachments = ref();
 
 const handleSelectPhoto = async (e: Event) => {
     const fileList = (e.target as HTMLInputElement).files;
@@ -133,20 +95,27 @@ const handleSelectPhoto = async (e: Event) => {
 };
 
 const getAllAttachments = async () => {
-    await $fetch(`/api/business-cases/attachments`, {
+    const res = await $fetch(`/api/business-cases/attachments`, {
         method: 'GET',
         params: {
             businessCaseId: bcId,
         },
     });
+    attachments.value = res;
 };
 
-// const getImageUrl = (photoPath: string) => {
-//     const {data} = supabase.storage
-//         .from(`business-cases/${bcId}`)
-//         .getPublicUrl(photoPath);
-//     return data.publicUrl;
-// };
+const download = (attachmentName: string) => {
+    getImageUrl(attachmentName).then(url => {
+        window.open(url, '_blank');
+    });
+};
+
+const getImageUrl = async (photoPath: string) => {
+    const {data} = supabase.storage
+        .from(`business-cases/${bcId}`)
+        .getPublicUrl(photoPath);
+    return data.publicUrl;
+};
 
 const processFile = async (file: File) => {
     const fileName = `${file.name}_${Date.now()}`;
@@ -154,6 +123,7 @@ const processFile = async (file: File) => {
         .from(`business-cases/${bcId}`)
         .upload(fileName, file, {contentType: file.type});
     if (error) {
+        console.log(error);
         toast.error(`File upload failed for: ${file.name} ${error}`);
 
         return '';

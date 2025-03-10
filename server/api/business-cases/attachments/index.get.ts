@@ -19,6 +19,13 @@ export default defineEventHandler(async event => {
     if (error) {
         throw createError(error.message);
     }
-    console.log(data);
-    return data;
+
+    return data.map(file => {
+        return {
+            name: file.name,
+            id: file.id,
+            type: file.metadata,
+            created_at: file.created_at,
+        };
+    });
 });
