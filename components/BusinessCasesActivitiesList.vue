@@ -64,12 +64,15 @@
                             <td>
                                 <div class="flex gap-1 items-center">
                                     <div
-                                        :class="[
-                                            'relative rounded-full text-error bg-opacity-10 h-10 w-10 flex items-center justify-center',
-                                            businessCaseEventTypeMapping[
-                                                event.type ?? 'email'
-                                            ].iconBg || 'bg-primary',
-                                        ]"
+                                        class="relative rounded-full text-error bg-opacity-10 h-10 w-10 flex items-center justify-center"
+                                        :class="{
+                                            'bg-red-500 text-red-500':
+                                                event.type === 'email',
+                                            'bg-green-500 text-green-500':
+                                                event.type === 'phone',
+                                            'bg-primary text-primary':
+                                                event.type === 'in_person',
+                                        }"
                                     >
                                         <Icon
                                             :icon="
@@ -77,7 +80,7 @@
                                                     event.type ?? 'email'
                                                 ].icon
                                             "
-                                            class="text-primary h-6 w-6"
+                                            class="h-6 w-6"
                                         />
                                     </div>
                                 </div>
