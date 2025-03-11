@@ -119,15 +119,19 @@
                         </td>
                         <td>
                             <div
-                                :class="[
-                                    'rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block',
-                                    businessCaseStatusMapping[
-                                        businessCaseItem.status
-                                    ].text,
-                                    businessCaseStatusMapping[
-                                        businessCaseItem.status
-                                    ].bg,
-                                ]"
+                                class="rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block"
+                                :class="{
+                                    'text-green-500 bg-green-100':
+                                        businessCaseItem.status ===
+                                            'in_progress' ||
+                                        businessCaseItem.status ===
+                                            'reservation',
+                                    'text-gray-500 bg-gray-100':
+                                        businessCaseItem.status === 'ended' ||
+                                        businessCaseItem.status === 'closed',
+                                    'text-orange-500 bg-orange-100':
+                                        businessCaseItem.status === 'paid',
+                                }"
                             >
                                 {{
                                     businessCaseStatusMapping[
@@ -226,7 +230,7 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch} from 'vue';
+import {ref, onMounted, watch, computed} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
 import type {BusinessCase} from '~/models/BusinessCases';
@@ -247,6 +251,7 @@ const allStatuses = ref<string[]>([
     'ended',
     'closed',
 ]);
+
 const allAgencies = ref<
     {
         id: string;
