@@ -24,8 +24,21 @@ export default defineEventHandler(async event => {
         return {
             name: file.name,
             id: file.id,
-            type: file.metadata,
+            type: getMediaType(file.metadata.mimetype),
             created_at: file.created_at,
         };
     });
 });
+
+const getMediaType = (metadata: string) => {
+    if (metadata.toLowerCase().includes('image')) {
+        return 'image';
+    }
+    if (metadata.toLowerCase().includes('pdf')) {
+        return 'pdf';
+    }
+    if (metadata.toLowerCase().includes('doc')) {
+        return 'doc';
+    }
+    return 'unknown';
+};

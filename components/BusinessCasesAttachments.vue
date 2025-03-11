@@ -48,10 +48,31 @@
                                 <td>
                                     <button @click="download(attachment.name)">
                                         <div class="flex items-center gap-3">
-                                            <!-- <Icon
-                                            icon="tabler:file-type-pdf"
-                                            class="text-error w-8 h-8"
-                                        /> -->
+                                            <Icon
+                                                v-if="attachment.type === 'pdf'"
+                                                icon="tabler:file-type-pdf"
+                                                class="text-error w-8 h-8"
+                                            />
+                                            <Icon
+                                                v-if="attachment.type === 'doc'"
+                                                icon="tabler:file-type-doc"
+                                                class="text-blue-500 w-8 h-8"
+                                            />
+                                            <Icon
+                                                v-if="
+                                                    attachment.type === 'image'
+                                                "
+                                                icon="tabler:photo"
+                                                class="text-green-500 w-8 h-8"
+                                            />
+                                            <Icon
+                                                v-if="
+                                                    attachment.type ===
+                                                    'unknown'
+                                                "
+                                                icon="tabler:file"
+                                                class="text-gray-600 w-8 h-8"
+                                            />
                                             <span
                                                 class="font-semibold text-primary"
                                             >
