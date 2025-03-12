@@ -51,7 +51,7 @@ export default defineEventHandler(async event => {
             businessCaseNotes: item.BUSINESS_CASE_NOTES,
             ...(agency && {
                 agency: {
-                    id: item.sb_user_id,
+                    id: item.sb_agent_id,
                     first_name: name.split('.')?.[0] ?? '',
                     last_name: name.split('.')?.[1] ?? '',
                     avatar: '',

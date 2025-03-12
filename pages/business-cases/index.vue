@@ -282,13 +282,16 @@ const fetchBusinessCases = async () => {
 
         businessCaseItems.value = response.data;
         response.data.forEach(v => {
-            if (v.agency) {
+            const isIncluded = allAgencies.value
+                .map(v => v.id)
+                .includes(v.agency?.id);
+
+            if (v.agency && !isIncluded) {
                 allAgencies.value.push(v.agency);
             }
         });
         total.value = response.total;
         totalPages.value = Math.ceil(response.total / maxItemsPerPage);
-        console.log(allAgencies.value);
     } catch (error) {
         console.error('Error fetching orders:', error);
         // Handle error appropriately
