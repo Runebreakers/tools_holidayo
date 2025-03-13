@@ -764,6 +764,9 @@
                 </div>
             </div>
         </div>
+        <div class="bg-base-100 flex flex-col sm:flex-row items-start rounded-[6px] p-[24px] gap-[26px]">
+            <TableDates />
+        </div>
     </div>
 </template>
 
