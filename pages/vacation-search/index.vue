@@ -61,7 +61,7 @@
                             <select
                                 class="select select-bordered select-md w-full max-w-xs"
                             >
-                                <option value="">Všetky statusy</option>
+                                <option value=""/>
                                 <option
                                     v-for="(label, status) in dateOptions"
                                     :key="status"
@@ -78,7 +78,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -101,20 +101,27 @@
                 </div>
 
                 <!-- Vacation types-->
-                <div class="flex flex-row justify-between item-start">
-                    <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" >
-                        <label class="text-md text-gray-500">Všetko</label>
-                    </div>
-                    <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" >
-                        <label class="text-md text-gray-500"
-                            >First minute</label
-                        >
-                    </div>
-                    <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" >
-                        <label class="text-md text-gray-500">Last moment</label>
+                 <div>
+                    <div class="text-sm text-gray-500">Typ zľavy</div>
+                    <div class="flex flex-row gap-8 item-start">
+                        <div class="form-control">
+                            <label class="label cursor-pointer gap-2">
+                                <input type="radio" name="radio-10" class="radio checked:bg-primary" checked>
+                                <span class="label-text">Všetko</span>
+                            </label>
+                        </div>
+                        <div class="form-control">
+                            <label class="label cursor-pointer gap-2">
+                                <input type="radio" name="radio-10" class="radio checked:bg-primary">
+                                <span class="label-text">First moment</span>
+                            </label>
+                        </div>
+                        <div class="form-control">
+                            <label class="label cursor-pointer gap-2">
+                                <input type="radio" name="radio-10" class="radio checked:bg-primary">
+                                <span class="label-text">Last minute</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -130,7 +137,7 @@
                         <select
                             class="select select-bordered select-md w-full"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -163,7 +170,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -189,7 +196,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -206,7 +213,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Izba</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -227,7 +234,7 @@
                     <select
                         class="select select-bordered select-md w-full "
                     >
-                        <option value="">Izba</option>
+                        <option value=""/>
                         <option
                             v-for="(label, status) in dateOptions"
                             :key="status"
@@ -245,7 +252,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -262,7 +269,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Izba</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -281,7 +288,7 @@
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
+                            <option value=""/>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -596,11 +603,27 @@
                     </div>
                 </div>
                 <div class="col-span-2 flex-col gap-4 flex">
-                    <input
-                        type="text"
-                        class="input input-bordered max-w-[200px]"
-                        placeholder="Hľadať hotel"
-                    >
+                    <div class="w-full flex justify-between items-center">
+                        <input
+                            type="text"
+                            class="input input-bordered max-w-[200px]"
+                            placeholder="Hľadať hotel"
+                        >
+                        <div class="flex gap-8 items-center">
+                            <div class="form-control">
+                                <label class="label cursor-pointer gap-2">
+                                    <input type="radio" name="radio-10" class="radio checked:bg-primary" checked>
+                                    <span class="label-text">List</span>
+                                </label>
+                                </div>
+                                <div class="form-control">
+                                <label class="label cursor-pointer gap-2">
+                                    <input type="radio" name="radio-10" class="radio checked:bg-primary"  >
+                                    <span class="label-text">Mapa</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
                     <table class="table border-[1px] border-gray-300">
                         <!-- Table head -->
                         <thead>

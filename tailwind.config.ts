@@ -1,5 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    daisyui: {
+        themes: ['light', 'dark'],
+     },
+     plugins: [require("daisyui")],
     safelist: [
         'bg-primary',
         'text-primary',
