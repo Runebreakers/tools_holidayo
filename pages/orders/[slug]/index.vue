@@ -49,7 +49,7 @@
                                         'https://avatar.iran.liara.run/public/37'
                                     "
                                     alt="Avatar"
-                                />
+                                >
                             </div>
                         </div>
                         <div>
@@ -103,7 +103,7 @@
                                 <img
                                     :src="travelOfficeData.logo"
                                     alt="Avatar"
-                                />
+                                >
                             </div>
                         </div>
                         <div>
@@ -157,7 +157,7 @@
                                     }}
                                 </div>
                             </div>
-                            <hr />
+                            <hr >
                         </li>
                     </ul>
                 </div>

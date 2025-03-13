@@ -7,14 +7,13 @@
         >
             <!-- Block 1 -->
             <div class="flex-col gap-[20px] flex-1 flex">
-                <div class="flex flex-row gap-[18px]">
+                <div class="flex flex-row gap-[18px] items-end">
                     <!-- Date types-->
                     <div class="flex-col flex flex-1 gap-2">
-                        <div class="text-sm text-gray-500">Termíny a dĺžka</div>
+                        <div class="text-sm text-gray-500">Termíny a dĺžka (noci)</div>
                         <select
                             class="select select-bordered select-md w-full max-w-xs"
                         >
-                            <option value="">Všetky statusy</option>
                             <option
                                 v-for="(label, status) in dateOptions"
                                 :key="status"
@@ -25,6 +24,12 @@
                         </select>
                     </div>
                     <!-- Slider -->
+                    <RangeSlider 
+                        v-model="nights"
+                        width="136px"
+                        :min="0"
+                        :max="20"
+                    />
                 </div>
 
                 <div class="flex flex-row gap-[18px]">
@@ -35,7 +40,7 @@
                             type="text"
                             class="input input-bordered"
                             :value="minPrice"
-                        />
+                        >
                     </div>
                     <!-- Max price -->
                     <div class="flex-col flex flex-1 gap-2">
@@ -44,7 +49,7 @@
                             type="text"
                             class="input input-bordered"
                             :value="maxPrice"
-                        />
+                        >
                     </div>
                 </div>
 
@@ -91,24 +96,24 @@
                             class="input input-bordered"
                             :value="childrenAges"
                             placeholder="Oddeľujte čiarkou (,)"
-                        />
+                        >
                     </div>
                 </div>
 
                 <!-- Vacation types-->
                 <div class="flex flex-row justify-between item-start">
                     <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" />
+                        <input type="radio" class="radio-sm" >
                         <label class="text-md text-gray-500">Všetko</label>
                     </div>
                     <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" />
+                        <input type="radio" class="radio-sm" >
                         <label class="text-md text-gray-500"
                             >First minute</label
                         >
                     </div>
                     <div class="flex flex-row gap-2 item-center">
-                        <input type="radio" class="radio-sm" />
+                        <input type="radio" class="radio-sm" >
                         <label class="text-md text-gray-500">Last moment</label>
                     </div>
                 </div>
@@ -123,7 +128,7 @@
                             Krajiny a destinácie
                         </div>
                         <select
-                            class="select select-bordered select-md w-full max-w-xs"
+                            class="select select-bordered select-md w-full"
                         >
                             <option value="">Všetky statusy</option>
                             <option
@@ -146,27 +151,36 @@
                         type="text"
                         class="input input-bordered"
                         :value="hotelId"
-                    />
+                    >
                 </div>
 
                 <!-- Hotel types -->
-                <div class="flex-col flex flex-1 gap-2">
-                    <div class="text-sm text-gray-500">
-                        Typ ubytovania a hotel *
-                    </div>
-                    <select
-                        class="select select-bordered select-md w-full max-w-xs"
-                    >
-                        <option value="">Všetky statusy</option>
-                        <option
-                            v-for="(label, status) in dateOptions"
-                            :key="status"
-                            :value="status"
+                <div class="flex flex-row gap-[18px] items-end">
+                    <div class="flex-col flex flex-1 gap-2">
+                        <div class="text-sm text-gray-500">
+                            Typ ubytovania a hotel *
+                        </div>
+                        <select
+                            class="select select-bordered select-md w-full max-w-xs"
                         >
-                            {{ label }}
-                        </option>
-                    </select>
-                </div>
+                            <option value="">Všetky statusy</option>
+                            <option
+                                v-for="(label, status) in dateOptions"
+                                :key="status"
+                                :value="status"
+                            >
+                                {{ label }}
+                            </option>
+                        </select>
+                    </div>
+                    <RangeSlider 
+                        v-model="stars"
+                        width="136px"
+                        :min="1"
+                        :max="5"
+                    />
+                </div>    
+                
 
                 <div class="flex flex-row w-full gap-4">
                     <!-- Facilities -->
@@ -209,9 +223,9 @@
             <div class="flex-col gap-[20px] flex-1 flex">
                 <!-- Travel agency -->
                 <div class="flex-col flex flex-1 gap-2">
-                    <div class="text-sm text-gray-500">Travel agency</div>
+                    <div class="text-sm text-gray-500">Cestovná kancelária</div>
                     <select
-                        class="select select-bordered select-md w-full max-w-xs"
+                        class="select select-bordered select-md w-full "
                     >
                         <option value="">Izba</option>
                         <option
@@ -285,9 +299,27 @@
                             type="text"
                             class="input input-bordered"
                             :value="appointmentId"
-                        />
+                        >
                     </div>
                 </div>
+                
+                <div class="flex flex-row w-full gap-8 px-2 mt-10 justify-between">
+                    <RangeSlider 
+                        v-model="beach"
+                        width="100%"
+                        :min="0"
+                        :max="2000"
+                        :step="100"
+                    />
+                    <RangeSlider 
+                        v-model="slope"
+                        width="100%"
+                        :min="0"
+                        :max="2000"
+                        :step="100"
+                    />
+                </div>
+
             </div>
         </div>
 
@@ -520,7 +552,7 @@
                         type="text"
                         class="input input-bordered"
                         placeholder="Hľadať destináciu"
-                    />
+                    >
                     <!-- Filter by destination components-->
                     <div
                         class="flex flex-col border py-[8px] gap-2 max-h-[500px] overflow-y-scroll"
@@ -543,7 +575,7 @@
                                 'Albánsko',
                             ]"
                         />
-                        <div class="w-full bg-gray-200 h-[1px]"></div>
+                        <div class="w-full bg-gray-200 h-[1px]"/>
                         <VacationSearchDestinationFilterItem
                             country="Albánsko"
                             :cities="[
@@ -568,7 +600,7 @@
                         type="text"
                         class="input input-bordered max-w-[200px]"
                         placeholder="Hľadať hotel"
-                    />
+                    >
                     <table class="table border-[1px] border-gray-300">
                         <!-- Table head -->
                         <thead>
@@ -694,10 +726,10 @@
                             />
                         </tbody>
                     </table>
-                    <div class="flex flex-row items-between">
+                    <div class="flex flex-row justify-between w-full">
                         <div class="flex flex-row gap-3 items-center">
                             <select class="select select-bordered select-md">
-                                <option value="">Všetky statusy</option>
+                                <option value="">12</option>
                                 <option
                                     v-for="(label, status) in dateOptions"
                                     :key="status"
@@ -710,6 +742,24 @@
                                 Showing 1 to 7 of 100 entries
                             </div>
                         </div>
+                        <!-- Pagination Controls -->
+                        <div class="flex justify-center">
+                            <div class="join">
+                                <button
+                                    class="join-item btn"
+                                >
+                                    «
+                                </button>
+                                <button class="join-item btn">
+                                    Page 1 of 10
+                                </button>
+                                <button
+                                    class="join-item btn"
+                                >
+                                    »
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -718,18 +768,24 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch} from 'vue';
-import VacationSearchTableRow from '~/components/VacationSearchTableRow.vue';
+    import {ref, onMounted, watch} from 'vue';
+    import VacationSearchTableRow from '~/components/VacationSearchTableRow.vue';
 
-/* Refs */
-const dateOptions = ref<string[]>([]);
-const minPrice = ref<string>('');
-const maxPrice = ref<string>('');
-const adults = ref<string>('');
-const children = ref<string>('');
-const childrenAges = ref<string>('');
-const hotelId = ref<string>('');
-const appointmentId = ref<string>('');
-const imgUrl =
-    'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
+    /* Refs */
+    const dateOptions = ref<string[]>([]);
+    const minPrice = ref<string>('');
+    const maxPrice = ref<string>('');
+    const adults = ref<string>('');
+    const children = ref<string>('');
+    const childrenAges = ref<string>('');
+    const hotelId = ref<string>('');
+    const appointmentId = ref<string>('');
+    const imgUrl =
+        'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
+
+
+    const nights = ref([0, 20])
+    const stars = ref([3, 5])
+    const beach = ref([0, 400])
+    const slope = ref([0, 2000])
 </script>

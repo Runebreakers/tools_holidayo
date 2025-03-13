@@ -5,7 +5,7 @@
                 'flex flex-row gap-2 justify-between px-[14px]',
                 isActive ? 'cursor-pointer' : '',
             ]"
-            v-on:click="onExpand"
+            @click="onExpand"
         >
             <div class="flex flex-row gap-2 items-center">
                 <svg
@@ -99,11 +99,11 @@
             </div>
             <span class="text-gray-500">{{ (cities ?? []).length }}</span>
         </div>
-        <div v-if="isExpand" class="w-full bg-gray-200 h-[1px]"></div>
+        <div v-if="isExpand" class="w-full bg-gray-200 h-[1px]"/>
         <div class="flex flex-col gap-2">
             <div
-                v-if="isExpand"
                 v-for="(city, index) in cities"
+                v-if="isExpand"
                 :key="city"
                 class="flex flex-col gap-2"
             >
@@ -130,7 +130,7 @@
                     </svg>
                     {{ city }}</label
                 >
-                <div class="w-full bg-gray-200 h-[1px]"></div>
+                <div class="w-full bg-gray-200 h-[1px]"/>
             </div>
         </div>
     </div>

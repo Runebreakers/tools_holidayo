@@ -24,6 +24,7 @@
         "dayjs": "1.11.13",
         "eslint-config-prettier": "9.1.0",
         "eslint-plugin-prettier": "5.2.1",
+        "nouislider": "^15.8.1",
         "nuxt": "^3.12.3",
         "nuxt-svgo": "4.0.1",
         "supabase": "1.4.1",
