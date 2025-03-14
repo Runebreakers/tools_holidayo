@@ -23,7 +23,7 @@
                                     <img
                                         :src="getDocumentIcon(document.type)"
                                         alt="Document Icon"
-                                    />
+                                    >
                                 </div>
                             </div>
                             <span class="font-semibold text-primary">{{

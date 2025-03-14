@@ -16,7 +16,7 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <Icon
                             icon="tabler:search"
                             class="text-gray-500 w-4 h-4"
@@ -156,7 +156,7 @@
                                         <img
                                             :src="'https://avatar.iran.liara.run/public/37'"
                                             alt="Avatar"
-                                        />
+                                        >
                                     </div>
                                 </div>
                                 <div>

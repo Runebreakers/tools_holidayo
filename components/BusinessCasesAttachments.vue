@@ -21,7 +21,7 @@
                         name="file_upload"
                         class="hidden"
                         @change="handleSelectPhoto"
-                    />
+                    >
                 </label>
             </div>
         </div>

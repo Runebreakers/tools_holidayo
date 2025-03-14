@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -43,7 +43,7 @@
                             v-model="showDraftOrderWithoutCustomerName"
                             type="checkbox"
                             class="checkbox"
-                        />
+                        >
                         Nezobrazovať prázdne objednávky
                     </div>
                 </div>
@@ -94,7 +94,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <th>Objednávka</th>
@@ -124,7 +124,7 @@
                     >
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" />
+                                <input type="checkbox" class="checkbox" >
                             </label>
                         </th>
                         <NuxtLink :to="`/orders/${order.bookingCode}`">
@@ -132,7 +132,7 @@
                                 <span class="text-primary font-semibold">{{
                                     order.bookingCode
                                 }}</span>
-                                <br />
+                                <br >
                                 <span class="text-sm opacity-50">{{
                                     dayjs(order.date).format('DD.MM.YYYY hh:mm')
                                 }}</span>
@@ -155,7 +155,7 @@
                                                 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
-                                        />
+                                        >
                                     </div>
                                     <Icon
                                         v-if="!!order.customer.sb_user_id"

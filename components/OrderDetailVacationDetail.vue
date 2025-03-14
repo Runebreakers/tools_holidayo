@@ -6,7 +6,7 @@
                     :src="hotelData.image"
                     alt="Product Image"
                     class="rounded-lg"
-                />
+                >
             </div>
             <div class="p-5 pt-0 space-y-2">
                 <div class="flex justify-between gap-3 text-sm opacity-60">

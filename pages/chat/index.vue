@@ -26,7 +26,7 @@
                             'toggle toggle-ghost': chatStatus === false,
                         }"
                         @change="updateChatStatus"
-                    />
+                    >
                 </label>
             </div>
         </div>
@@ -35,7 +35,7 @@
             <div
                 class="lg:w-[30vw] w-16 flex flex-col border-r border-base-300 overflow-y-auto drawer lg:drawer-open no-scrollbar"
             >
-                <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
+                <input id="my-drawer-2" type="checkbox" class="drawer-toggle" >
                 <div
                     class="drawer-content flex flex-col lg:hidden overflow-y-auto no-scrollbar"
                 >
@@ -104,7 +104,7 @@
                                         type="text"
                                         class="grow"
                                         placeholder="Hľadať v chatoch"
-                                    />
+                                    >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         viewBox="0 0 16 16"
@@ -317,7 +317,7 @@
                             class="input flex-1 rounded-xl px-3 w-full focus:outline-none focus:ring-0 focus:border-transparent"
                             :disabled="isConversationClosed"
                             @keyup.enter="sendMessage"
-                        />
+                        >
 
                         <!-- Emoji Picker Button -->
                         <div class="relative">

@@ -1,7 +1,7 @@
 <template>
     <tr class="cursor-pointer">
         <td class="flex flex-row gap-2 items-center">
-            <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" />
+            <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" >
             <label class="font-medium text-gray-500">{{ hotelName }}</label>
         </td>
         <td class="text-gray-500">{{ star }}*</td>

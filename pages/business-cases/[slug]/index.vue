@@ -173,7 +173,7 @@
                                                     >{{
                                                         transportTypeMapping[
                                                             tailoredVacationSubmisionDetails
-                                                                .transport
+                                                                .transport as keyof typeof transportTypeMapping
                                                         ].text
                                                     }}</span
                                                 >
@@ -741,7 +741,8 @@ const selectedTab = ref<'detail' | 'attatchment'>('detail');
 
 // API calls
 const fetchBusinessCaseDetail = async () => {
-    const response = await $fetch(`/api/business-cases/${slug}`);
+    // @ts-ignore
+    const response = await $fetch(`/api/business-cases/${slug}`) as any;
     businessCaseDetail.value = response;
     if (response.tailoredVacationsSubmission.length > 0) {
         tailoredVacationSubmisionDetails.value =
