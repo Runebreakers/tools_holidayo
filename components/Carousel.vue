@@ -9,14 +9,14 @@
         <div
           v-for="(item, index) in images"
           :key="index"
-          class="w-full md:w-1/3 flex-shrink-0"
+          class="w-1/3 flex-shrink-0"
         >
-          <img :src="item" alt="Drink" class="w-full object-cover" >
+          <img :src="item" alt="Drink" class="w-full object-cover p-1 rounded-3xl" >
         </div>
       </div>
   
       <!-- Carousel Navigation Arrows -->
-      <div class="absolute top-1/2 left-5 right-5 flex justify-between transform -translate-y-1/2">
+      <div class="absolute top-1/2 left-3 right-3 flex justify-between transform -translate-y-1/2">
         <!-- Left Arrow -->
         <button class="btn btn-circle" @click="moveToPrev">❮</button>
         <!-- Right Arrow -->
