@@ -741,7 +741,7 @@ const selectedTab = ref<'detail' | 'attatchment'>('detail');
 
 // API calls
 const fetchBusinessCaseDetail = async () => {
-    // @ts-ignore
+    // @eslint-ignore-next-line - need to re-type this response
     const response = await $fetch(`/api/business-cases/${slug}`) as any;
     businessCaseDetail.value = response;
     if (response.tailoredVacationsSubmission.length > 0) {
