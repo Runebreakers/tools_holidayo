@@ -3,7 +3,17 @@
         <Breadcrumbs title="Business case detail" />
         <div class="grid grid-cols-[1fr_3fr] justify-between gap-6">
             <!-- Left side -->
-            <BusinessCaseCard />
+            <BusinessCaseCard
+                v-bind="{
+                    bcId: 'BC-123',
+                    title: 'Lorem ipsum dolor sit amet',
+                    fullName: 'John Doe',
+                    email: 'john@doe.sk',
+                    phone: '+421 905 123 456',
+                    status: 'active',
+                    notes: [],
+                }"
+            />
             <!-- Right side -->
             <div class="space-y-6">
                 <ul class="menu menu-horizontal bg-base-200">
@@ -83,7 +93,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        >
+                                                        />
                                                     </div>
                                                 </div>
                                                 <div class="items-center">
@@ -209,7 +219,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        >
+                                                        />
                                                     </div>
                                                 </div>
                                                 <div class="items-center">
@@ -335,7 +345,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        >
+                                                        />
                                                     </div>
                                                 </div>
                                                 <div class="items-center">

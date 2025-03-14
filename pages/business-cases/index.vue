@@ -16,7 +16,7 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <Icon
                             icon="tabler:search"
                             class="text-gray-500 w-4 h-4"
@@ -37,7 +37,11 @@
                         :key="status"
                         :value="status"
                     >
-                        {{ businessCaseStatusMapping[status].title }}
+                        {{
+                            businessCaseStatusMapping[
+                                status as keyof typeof businessCaseStatusMapping
+                            ].title
+                        }}
                     </option>
                 </select>
                 <select
@@ -152,7 +156,7 @@
                                         <img
                                             :src="'https://avatar.iran.liara.run/public/37'"
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>
@@ -282,8 +286,11 @@ const fetchBusinessCases = async () => {
             },
         });
 
-        businessCaseItems.value = response.data;
+        businessCaseItems.value = response.data as unknown as BusinessCase[];
         response.data.forEach(v => {
+            if (!v.agency) {
+                return;
+            }
             const isIncluded = allAgencies.value
                 .map(v => v.id)
                 .includes(v.agency?.id);

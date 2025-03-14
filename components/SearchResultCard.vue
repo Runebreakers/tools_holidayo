@@ -8,7 +8,7 @@
                     type="text"
                     class="input input-bordered"
                     placeholder="Hľadať destináciu"
-                >
+                />
                 <!-- Filter by destination components-->
                 <div
                     class="flex flex-col border py-[8px] gap-2 max-h-[500px] overflow-y-scroll"
@@ -31,8 +31,9 @@
                             'Albánsko',
                         ]"
                     />
-                    <div class="w-full bg-gray-200 h-[1px]"/>
+                    <div class="w-full bg-gray-200 h-[1px]" />
                     <VacationSearchDestinationFilterItem
+                        :is-active="false"
                         country="Albánsko"
                         :cities="[
                             'Albánsko',
@@ -57,17 +58,26 @@
                         type="text"
                         class="input input-bordered max-w-[200px]"
                         placeholder="Hľadať hotel"
-                    >
+                    />
                     <div class="flex gap-8 items-center">
                         <div class="form-control">
                             <label class="label cursor-pointer gap-2">
-                                <input type="radio" name="radio-10" class="radio checked:bg-primary" checked>
+                                <input
+                                    type="radio"
+                                    name="radio-10"
+                                    class="radio checked:bg-primary"
+                                    checked
+                                />
                                 <span class="label-text">List</span>
                             </label>
-                            </div>
-                            <div class="form-control">
+                        </div>
+                        <div class="form-control">
                             <label class="label cursor-pointer gap-2">
-                                <input type="radio" name="radio-10" class="radio checked:bg-primary"  >
+                                <input
+                                    type="radio"
+                                    name="radio-10"
+                                    class="radio checked:bg-primary"
+                                />
                                 <span class="label-text">Mapa</span>
                             </label>
                         </div>
@@ -94,8 +104,7 @@
                                         style="
                                             fill: #4b465c;
                                             fill: color(
-                                                display-p3 0.2941 0.2745
-                                                    0.3608
+                                                display-p3 0.2941 0.2745 0.3608
                                             );
                                             fill-opacity: 1;
                                         "
@@ -106,10 +115,7 @@
                                         d="M9.99986 14.7913L4.85653 17.4955L5.83903 11.768L1.67236 7.71214L7.42236 6.8788L9.99403 1.66797L12.5657 6.8788L18.3157 7.71214L14.149 11.768L15.1315 17.4955L9.99986 14.7913Z"
                                         fill="white"
                                         fill-opacity="0.2"
-                                        style="
-                                            fill: white;
-                                            fill-opacity: 0.2;
-                                        "
+                                        style="fill: white; fill-opacity: 0.2"
                                     />
                                     <path
                                         fill-rule="evenodd"
@@ -119,8 +125,7 @@
                                         style="
                                             stroke: #4b465c;
                                             stroke: color(
-                                                display-p3 0.2941 0.2745
-                                                    0.3608
+                                                display-p3 0.2941 0.2745 0.3608
                                             );
                                             stroke-opacity: 1;
                                         "
@@ -217,36 +222,27 @@
                     <!-- Pagination Controls -->
                     <div class="flex justify-center">
                         <div class="join">
-                            <button
-                                class="join-item btn"
-                            >
-                                «
-                            </button>
-                            <button class="join-item btn">
-                                Page 1 of 10
-                            </button>
-                            <button
-                                class="join-item btn"
-                            >
-                                »
-                            </button>
+                            <button class="join-item btn">«</button>
+                            <button class="join-item btn">Page 1 of 10</button>
+                            <button class="join-item btn">»</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="bg-base-100 flex flex-col sm:flex-row items-start rounded-[6px] p-[24px] gap-[26px]">
+        <div
+            class="bg-base-100 flex flex-col sm:flex-row items-start rounded-[6px] p-[24px] gap-[26px]"
+        >
             <SearchAvailableDates />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-    const imgUrl =
+const imgUrl =
     'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
 
-    /* Refs */
-    const dateOptions = ref<string[]>([]);
-
+/* Refs */
+const dateOptions = ref<string[]>([]);
 </script>

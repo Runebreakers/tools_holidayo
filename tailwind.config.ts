@@ -2,8 +2,8 @@
 module.exports = {
     daisyui: {
         themes: ['light', 'dark'],
-     },
-     plugins: [require("daisyui")],
+    },
+    plugins: [require('daisyui')],
     safelist: [
         'bg-primary',
         'text-primary',

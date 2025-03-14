@@ -12,18 +12,25 @@
                         'bg-white text-primary': activeTab === 'results',
                     }"
                     class="justify-center border-gray-200 card-bordered cursor-pointer items-center px-[20px] py-[15px] inline-block rounded-tl-[6px] rounded-tr-[6px] font-bold"
-                    @click="activeTab = 'results'; showVacationDetailCard = false"
+                    @click="
+                        activeTab = 'results';
+                        showVacationDetailCard = false;
+                    "
                 >
                     Výsledky
                 </div>
 
                 <div
                     :class="{
-                        'bg-gray-100 text-gray-500': activeTab !== 'vacationDetail',
+                        'bg-gray-100 text-gray-500':
+                            activeTab !== 'vacationDetail',
                         'bg-white text-primary': activeTab === 'vacationDetail',
                     }"
                     class="cursor-pointer relative justify-center px-[20px] py-[10px] inline-block rounded-tl-[6px] rounded-tr-[6px] border-gray-200 card-bordered"
-                    @click="activeTab = 'vacationDetail'; showVacationDetailCard = true"
+                    @click="
+                        activeTab = 'vacationDetail';
+                        showVacationDetailCard = true;
+                    "
                 >
                     <div class="flex flex-col gap-1 items-start font-bold">
                         Fafa Premium Resort*****
@@ -41,19 +48,18 @@
             <SearchResultCard v-if="activeTab === 'results'" />
             <VacationDetailCard v-if="activeTab === 'vacationDetail'" />
         </div>
+        <!-- Modal Hotel Details -->
+        <SearchModalHotel />
     </div>
-
-    <!-- Modal Hotel Details -->
-    <SearchModalHotel />
 </template>
 
 <script lang="ts">
 export default {
-  data() {
-    return {
-      activeTab: 'results', 
-      showVacationDetailCard: false, 
-    };
-  },
+    data() {
+        return {
+            activeTab: 'results',
+            showVacationDetailCard: false,
+        };
+    },
 };
 </script>

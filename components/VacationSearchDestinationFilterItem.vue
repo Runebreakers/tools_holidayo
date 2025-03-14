@@ -99,13 +99,9 @@
             </div>
             <span class="text-gray-500">{{ (cities ?? []).length }}</span>
         </div>
-        <div v-if="isExpand" class="w-full bg-gray-200 h-[1px]"/>
-        <div class="flex flex-col gap-2">
-            <div
-                v-for="(city, index) in cities"
-                v-if="isExpand"
-                class="flex flex-col gap-2"
-            >
+        <div v-if="isExpand" class="w-full bg-gray-200 h-[1px]" />
+        <div v-if="isExpand" class="flex flex-col gap-2">
+            <div v-for="city in cities" :key="city" class="flex flex-col gap-2">
                 <label
                     class="pl-8 flex flex-row items-center gap-2 text-gray-500"
                     ><svg
@@ -129,18 +125,18 @@
                     </svg>
                     {{ city }}</label
                 >
-                <div class="w-full bg-gray-200 h-[1px]"/>
+                <div class="w-full bg-gray-200 h-[1px]" />
             </div>
         </div>
     </div>
 </template>
 <script lang="ts" setup>
 import {defineProps, ref} from 'vue';
-const {isActive} = defineProps({
-    country: String,
-    cities: Array,
-    isActive: Boolean,
-});
+const {isActive} = defineProps<{
+    isActive: boolean;
+    country: string;
+    cities: string[];
+}>();
 const isExpand = ref<boolean>(false);
 const onExpand = () => {
     if (isActive) {
