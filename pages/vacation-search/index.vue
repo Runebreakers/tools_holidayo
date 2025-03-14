@@ -322,6 +322,10 @@
             <SearchAvailableDates />
         </div>
     </div>
+
+    <!-- Modal Hotel -->
+    <SearchModalHotel/>
+
 </template>
 
 <script setup lang="ts">

@@ -16,6 +16,8 @@
         <td class="text-gray-500">150m</td>
         <td class="text-green-500 font-medium">90%</td>
         <td class="text-gray-500 font-bold">999€</td>
+        <td><Icon icon="tabler:eye" class="text-gray-400 h-5 w-5" onclick="my_modal_3.showModal()" />
+        </td>
     </tr>
 </template>
 <script lang="ts" setup>
