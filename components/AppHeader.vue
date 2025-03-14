@@ -27,14 +27,14 @@
                                 Zákazníci
                             </NuxtLink>
                         </li>
-                        <!-- <li>
+                        <li>
                             <NuxtLink
                                 :class="{active: isActive('/business-cases')}"
                                 to="/business-cases"
                             >
                                 Business cases
                             </NuxtLink>
-                        </li> -->
+                        </li>
                         <li>
                             <NuxtLink
                                 :class="{active: isActive('/chat')}"
@@ -131,14 +131,18 @@
                                             Zákazníci
                                         </NuxtLink>
                                     </li>
-                                    <!-- <li>
+                                    <li>
                                         <NuxtLink
-                                            :class="{active: isActive('/business-cases')}"
+                                            :class="{
+                                                active: isActive(
+                                                    '/business-cases',
+                                                ),
+                                            }"
                                             to="/business-cases"
                                         >
                                             Business cases
                                         </NuxtLink>
-                                    </li> -->
+                                    </li>
                                     <li>
                                         <NuxtLink
                                             :class="{active: isActive('/chat')}"

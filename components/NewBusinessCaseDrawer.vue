@@ -1,259 +1,613 @@
 <template>
-    <div class="drawer drawer-end z-10">
-        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" >
+    <div class="drawer z-30">
+        <input id="my-drawer" type="checkbox" class="drawer-toggle" >
         <div class="drawer-content">
-            <label
-                for="my-drawer-4"
-                class="drawer-button btn btn-sm btn-primary"
-                >Nový business case</label
-            >
+            <!-- Page content here -->
+            <label for="my-drawer" class="btn btn-primary drawer-button">
+                Nový business case
+            </label>
         </div>
-        <div class="drawer-side z-10">
-            <label
-                for="my-drawer-4"
-                aria-label="close sidebar"
-                class="drawer-overlay"
-            />
-            <div
-                class="menu bg-base-200 text-base-content min-h-full w-96 p-4 z-11 space-y-4"
+        <div class="drawer-side">
+            <label for="my-drawer" class="drawer-overlay"/>
+            <ul
+                class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
             >
                 <!-- Sidebar content here -->
-
-                <div class="items-center justify-between flex">
-                    <h3 class="card-title">Nový business case</h3>
-                    <!-- Close button with click event to close the drawer -->
-                    <button
-                        class="p-2 bg-neutral/5 rounded-xl text-neutral"
-                        @click="closeDrawer"
+                <div class="flex flex-col overflow-y-scroll gap-4">
+                    <div
+                        class="flex flex-row justify-between text-xl text-gray-600"
                     >
-                        <Icon icon="tabler:x" class="w-5 h-5" />
-                    </button>
-                </div>
-
-                <!-- Gender selection -->
-                <div class="space-y-4">
-                    <div class="flex gap-6 items-center">
-                        <label class="label cursor-pointer flex gap-2">
-                            <input
-                                type="radio"
-                                name="radio-2"
-                                class="radio radio-primary"
-                                checked="checked"
+                        Nový biznis prípad
+                        <button
+                            class="bg-gray-200 p-2 rounded-[6px]"
+                            @click="closeModal"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="18"
+                                height="18"
+                                viewBox="0 0 18 18"
+                                fill="none"
                             >
-                            <span class="label-text">Muž</span>
-                        </label>
-                        <label class="label cursor-pointer flex gap-2">
-                            <input
-                                type="radio"
-                                name="radio-2"
-                                class="radio radio-primary"
-                            >
-                            <span class="label-text">Žena</span>
-                        </label>
+                                <path
+                                    d="M13.5 4.5L4.5 13.5"
+                                    stroke="#4B465C"
+                                    style="
+                                        stroke: #4b465c;
+                                        stroke: color(
+                                            display-p3 0.2941 0.2745 0.3608
+                                        );
+                                        stroke-opacity: 1;
+                                    "
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M13.5 4.5L4.5 13.5"
+                                    stroke="white"
+                                    stroke-opacity="0.2"
+                                    style="stroke: white; stroke-opacity: 0.2"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M4.5 4.5L13.5 13.5"
+                                    stroke="#4B465C"
+                                    style="
+                                        stroke: #4b465c;
+                                        stroke: color(
+                                            display-p3 0.2941 0.2745 0.3608
+                                        );
+                                        stroke-opacity: 1;
+                                    "
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M4.5 4.5L13.5 13.5"
+                                    stroke="white"
+                                    stroke-opacity="0.2"
+                                    style="stroke: white; stroke-opacity: 0.2"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Destinácia alebo hotel
+                        <input
+                            v-model="destinationOrHotel"
+                            class="input input-bordered"
+                        >
                     </div>
 
-                    <!-- First name and Last name -->
-                    <div class="flex gap-4 justify-between items-center">
-                        <label class="form-control w-full max-w-xs">
-                            <div class="label">
-                                <span class="label-text">Meno</span>
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Doprava
+                        <div class="flex flex-row gap-4">
+                            <div
+                                v-for="transport in transportOptions"
+                                :key="transport"
+                                class="flex flex-row gap-2"
+                            >
+                                <input
+                                    v-model="selectedTransport"
+                                    :checked="selectedTransport === transport"
+                                    type="radio"
+                                    :value="transport"
+                                    :name="transport"
+                                    class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
+                                >
+                                <div class="text-gray-500">
+                                    {{ getTransportTypeLabel(transport) }}
+                                </div>
                             </div>
-                            <input
-                                type="text"
-                                placeholder=""
-                                class="input input-md input-bordered w-full max-w-xs"
+                        </div>
+                    </div>
+
+                    <div
+                        v-if="selectedTransport === 'plane'"
+                        class="flex flex-col gap-2 text-gray-500"
+                    >
+                        Letisko
+                        <details class="dropdown">
+                            <summary
+                                class="input input-bordered flex items-center text-sm w-full"
                             >
-                        </label>
-                        <label class="form-control w-full max-w-xs">
-                            <div class="label">
-                                <span class="label-text">Priezvisko</span>
+                                {{ selectedAirport.join(',') }}
+                            </summary>
+                            <ul
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    v-for="airport in airportOptions"
+                                    :key="airport"
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedAirport.includes(airport)
+                                            ? 'bg-[#7367F0] text-white'
+                                            : '',
+                                    ]"
+                                    @click="onClickAirport(airport)"
+                                >
+                                    <a>{{ airport }}</a>
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div
+                        v-if="selectedTransport === 'bus'"
+                        class="flex flex-col gap-2 text-gray-500"
+                    >
+                        Napíšte preferované mesto odjazdu
+                        <input v-model="busStop" class="input input-bordered" >
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Minimálna úroveň hotela
+                        <div class="flex flex-row gap-1">
+                            <button
+                                v-for="item in Array.from(
+                                    {length: 5},
+                                    (_, i) => i + 1,
+                                )"
+                                :key="item"
+                                @click="selectedStar = item"
+                            >
+                                <svg
+                                    v-if="item <= selectedStar"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                >
+                                    <path
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        d="M12.4739 19.4866C12.1824 19.333 11.834 19.3329 11.5423 19.4862L6.65262 22.057C5.91898 22.4427 5.06151 21.8197 5.20165 21.0028L6.13575 15.5575C6.19144 15.2328 6.08369 14.9016 5.84766 14.6718L1.887 10.8165C1.29273 10.2381 1.62033 9.22924 2.44108 9.11029L7.90499 8.31842C8.23085 8.2712 8.51258 8.06659 8.6583 7.77132L11.1034 2.81701C11.4702 2.07376 12.53 2.07376 12.8968 2.81701L15.3419 7.77133C15.4876 8.06659 15.7694 8.2712 16.0952 8.31842L21.5591 9.11029C22.3799 9.22924 22.7075 10.2381 22.1132 10.8165L18.1526 14.6718C17.9165 14.9016 17.8088 15.2328 17.8645 15.5575L18.7982 21.0005C18.9384 21.8178 18.08 22.4408 17.3464 22.0542L12.4739 19.4866Z"
+                                        fill="#FFBE00"
+                                        style="
+                                            fill: #ffbe00;
+                                            fill: color(display-p3 1 0.7451 0);
+                                            fill-opacity: 1;
+                                        "
+                                    />
+                                </svg>
+                                <svg
+                                    v-if="item > selectedStar"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                >
+                                    <path
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        d="M11.9998 17.75L5.82784 20.995L7.00684 14.122L2.00684 9.25495L8.90684 8.25495L11.9928 2.00195L15.0788 8.25495L21.9788 9.25495L16.9788 14.122L18.1578 20.995L11.9998 17.75Z"
+                                        stroke="#D1D5DB"
+                                        style="
+                                            stroke: #d1d5db;
+                                            stroke: color(
+                                                display-p3 0.8196 0.8353 0.8588
+                                            );
+                                            stroke-opacity: 1;
+                                        "
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Strava
+                        <details class="dropdown">
+                            <summary
+                                class="input input-bordered flex items-center text-sm w-full"
+                            >
+                                {{ selectedMealTypes.join(',') }}
+                            </summary>
+                            <ul
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    v-for="meal in dietOptions"
+                                    :key="meal"
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedMealTypes.includes(meal)
+                                            ? 'bg-[#7367F0] text-white'
+                                            : '',
+                                    ]"
+                                    @click="onClickMealType(meal)"
+                                >
+                                    <a>{{ meal }}</a>
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Preferovaný typ izby
+                        <details class="dropdown">
+                            <summary
+                                class="input input-bordered flex items-center text-sm w-full"
+                            >
+                                {{ selectedRoomType.join(',') }}
+                            </summary>
+                            <ul
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                            >
+                                <li
+                                    v-for="roomType in roomTypeOptions"
+                                    :key="roomType"
+                                    :class="[
+                                        'mb-1 rounded-[6px]',
+                                        selectedRoomType.includes(roomType)
+                                            ? 'bg-[#7367F0] text-white'
+                                            : '',
+                                    ]"
+                                    @click="onClickRoomType(roomType)"
+                                >
+                                    <a>{{ roomType }}</a>
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Maximálna celková cena
+                        <input
+                            v-model="maxiumTotalPrice"
+                            class="input input-bordered"
+                        >
+                    </div>
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Termíny a dĺžka (počet nocí)
+                            <div class="flex flex-row gap-2">
+                                <input
+                                    v-model="startDate"
+                                    type="date"
+                                    class="input input-bordered flex-1"
+                                >
+                                <input
+                                    v-model="endDate"
+                                    type="date"
+                                    class="input input-bordered flex-1"
+                                >
                             </div>
-                            <input
-                                type="text"
-                                placeholder=""
-                                class="input input-md input-bordered w-full max-w-xs"
+                        </div>
+
+                        <!-- <div class="flex flex-row gap-2 flex-0.5">
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
                             >
-                        </label>
-                    </div>
-                </div>
+                                From
+                                <input
+                                    v-model="nightFrom"
+                                    class="input input-bordered"
+                                />
+                            </div>
 
-                <!-- Email Fields -->
-                <div
-                    v-for="(email, index) in emails"
-                    :key="`email-${index}`"
-                    class="flex gap-4 justify-between items-end"
-                >
-                    <label class="form-control w-full max-w-xs">
-                        <div class="label">
-                            <span class="label-text">Email</span>
-                        </div>
-                        <input
-                            v-model="email.value"
-                            type="text"
-                            placeholder=""
-                            class="input input-md input-bordered w-full max-w-xs"
-                        >
-                    </label>
-                    <div class="flex gap-2">
-                        <button
-                            v-if="emails.length > 1"
-                            class="remove-email p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                            @click="removeEmail(index)"
-                        >
-                            <Icon icon="tabler:minus" class="w-5 h-5" />
-                        </button>
-                        <button
-                            v-if="index === emails.length - 1"
-                            class="add-email p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                            @click="addEmail"
-                        >
-                            <Icon icon="tabler:plus" class="w-5 h-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Telephone Fields -->
-                <div
-                    v-for="(tel, index) in tels"
-                    :key="`tel-${index}`"
-                    class="flex gap-4 justify-between items-end"
-                >
-                    <label class="form-control w-full max-w-xs">
-                        <div class="label">
-                            <span class="label-text">Tel. číslo</span>
-                        </div>
-                        <input
-                            v-model="tel.value"
-                            type="text"
-                            placeholder=""
-                            class="input input-md input-bordered w-full max-w-xs"
-                        >
-                    </label>
-                    <div class="flex gap-2">
-                        <button
-                            v-if="tels.length > 1"
-                            class="remove-tel p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                            @click="removeTel(index)"
-                        >
-                            <Icon icon="tabler:minus" class="w-5 h-5" />
-                        </button>
-                        <button
-                            v-if="index === tels.length - 1"
-                            class="add-tel p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                            @click="addTel"
-                        >
-                            <Icon icon="tabler:plus" class="w-5 h-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Address Fields -->
-                <div class="space-y-4">
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Ulica a č.</span>
-                        </label>
-                        <input
-                            type="text"
-                            placeholder="Potočná 35"
-                            class="input input-md input-bordered w-full"
-                        >
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
+                            >
+                                To
+                                <input
+                                    v-model="nightTo"
+                                    class="input input-bordered"
+                                />
+                            </div>
+                        </div> -->
                     </div>
 
-                    <div class="flex gap-4">
-                        <div class="form-control w-full">
-                            <label class="label">
-                                <span class="label-text">Obec</span>
-                            </label>
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Počet nocí od:
                             <input
-                                type="text"
-                                placeholder="Michalová"
-                                class="input input-md input-bordered w-full"
+                                v-model="nightFrom"
+                                class="input input-bordered"
                             >
                         </div>
-                        <div class="form-control w-full">
-                            <label class="label">
-                                <span class="label-text">PSČ</span>
-                            </label>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Počet nocí do:
                             <input
-                                type="text"
-                                placeholder="97657"
-                                class="input input-md input-bordered w-full"
+                                v-model="nightTo"
+                                class="input input-bordered"
                             >
                         </div>
                     </div>
 
-                    <div class="form-control w-full">
-                        <label class="label">
-                            <span class="label-text">Krajina</span>
-                        </label>
-                        <select class="select select-bordered w-full">
-                            <option selected>Slovensko</option>
-                            <option>Česko</option>
-                            <option>Rakúsko</option>
-                            <option>TBD</option>
-                        </select>
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-row gap-2 flex-0.5">
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                            >
+                                Dospelí
+                                <select
+                                    v-model="adults"
+                                    class="select select-bordered w-full"
+                                >
+                                    <option
+                                        v-for="option in adultChildrenOptions"
+                                        :key="option"
+                                        :value="option"
+                                    >
+                                        {{ option }}
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div
+                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                            >
+                                Deti
+                                <select
+                                    v-model="children"
+                                    class="select select-bordered w-full"
+                                >
+                                    <option
+                                        v-for="option in adultChildrenOptions"
+                                        :key="option"
+                                        :value="option"
+                                    >
+                                        {{ option }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Veky detí
+                            <input
+                                v-model="childrenAge"
+                                class="input input-bordered"
+                                placeholder="Oddeľujte čiarkou (,)"
+                            >
+                        </div>
                     </div>
 
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Poznámka</span>
-                        </label>
+                    <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                        Poznámka
                         <textarea
-                            placeholder="Poznámka"
-                            class="textarea textarea-bordered w-full"
+                            v-model="note"
+                            class="input input-bordered min-h-[100px]"
                         />
                     </div>
-                </div>
 
-                <!-- Action Buttons -->
-                <div class="flex justify-start gap-4 mt-6">
-                    <button class="btn btn-primary">Vytvoriť</button>
-                    <button class="btn btn-ghost" @click="closeDrawer">
-                        Zrušiť
-                    </button>
+                    <label class="text-lg text-gray-600"
+                        >Kontaktné údaje:</label
+                    >
+
+                    <div class="flex flex-row gap-2">
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Meno
+                            <input
+                                v-model="firstName"
+                                class="input input-bordered"
+                            >
+                        </div>
+
+                        <div class="flex flex-col gap-2 text-gray-500 flex-1">
+                            Priezvisko
+                            <input
+                                v-model="lastName"
+                                class="input input-bordered"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Email
+                        <input v-model="email" class="input input-bordered" >
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-gray-500">
+                        Tel. číslo
+                        <input v-model="phone" class="input input-bordered" >
+                    </div>
+
+                    <div class="flex flex-row gap-3">
+                        <button
+                            class="btn btn-primary inline-block"
+                            @click="onCreate"
+                        >
+                            Vytvoriť
+                        </button>
+                        <button
+                            class="btn btn-soft inline-block"
+                            @click="closeModal"
+                        >
+                            Zrušiť
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </ul>
         </div>
     </div>
 </template>
 
-<script setup>
-import {ref} from 'vue';
+<script setup lang="ts">
+import {toast} from '@steveyuowo/vue-hot-toast';
+import {defineEmits} from 'vue';
 
-// Initialize email and telephone fields with a default empty field
-const emails = ref([{value: ''}]);
-const tels = ref([{value: ''}]);
+const emit = defineEmits<{
+    (e: 'create-business-case-success'): void;
+}>();
 
-// Function to add a new email field
-const addEmail = () => {
-    emails.value.push({value: ''});
+// Helpers
+
+// date: 2025-03-06
+// return: dd.mm.yyyy
+const formatDate = (date: string) => {
+    return date.split('-').reverse().join('.');
 };
 
-// Function to remove an email field
-const removeEmail = index => {
-    if (emails.value.length > 1) {
-        emails.value.splice(index, 1);
+const getTransportTypeLabel = (transport: string) => {
+    switch (transport) {
+        case 'plane':
+            return 'Letecká';
+        case 'bus':
+            return 'Autobusová';
+        case 'car':
+            return 'Vlastná';
+        case 'train':
+            return 'Vlaková';
+        default:
+            return '';
     }
 };
 
-// Function to add a new telephone field
-const addTel = () => {
-    tels.value.push({value: ''});
-};
-
-// Function to remove a telephone field
-const removeTel = index => {
-    if (tels.value.length > 1) {
-        tels.value.splice(index, 1);
+const onClickAirport = (airport: string) => {
+    const isIncluded = selectedAirport.value.includes(airport);
+    if (isIncluded) {
+        selectedAirport.value = selectedAirport.value.filter(
+            v => v !== airport,
+        );
+    } else {
+        selectedAirport.value.push(airport);
     }
 };
 
-// Function to close the drawer
-const closeDrawer = () => {
-    const drawerCheckbox = document.getElementById('my-drawer-4');
-    if (drawerCheckbox) {
-        drawerCheckbox.checked = false;
+const onClickMealType = (meal: string) => {
+    const isIncluded = selectedMealTypes.value.includes(meal);
+    if (isIncluded) {
+        selectedMealTypes.value = selectedMealTypes.value.filter(
+            v => v !== meal,
+        );
+    } else {
+        selectedMealTypes.value.push(meal);
     }
 };
+
+const onClickRoomType = (room: string) => {
+    const isIncluded = selectedRoomType.value.includes(room);
+    if (isIncluded) {
+        selectedRoomType.value = selectedRoomType.value.filter(v => v !== room);
+    } else {
+        selectedRoomType.value.push(room);
+    }
+};
+
+const closeModal = () => {
+    document.getElementById('my-drawer')?.click();
+};
+
+// API calls
+const onCreate = async () => {
+    const payload = {
+        full_name: `${firstName.value} ${lastName.value}`,
+        email: email.value,
+        phone: phone.value,
+        transport: selectedTransport.value,
+        destination: destinationOrHotel.value,
+        airport: selectedAirport.value.join(', '),
+        bus_top: busStop.value,
+        room: selectedRoomType.value.join(', '),
+        meal: selectedMealTypes.value.join(', '),
+        max_price: maxiumTotalPrice.value,
+        dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+        travelers: `${adults.value}+${children.value}${childrenAge.value ? ` (${childrenAge.value})` : ''}`,
+        message: note.value,
+        min_stars: selectedStar.value,
+        first_name: firstName.value,
+        last_name: lastName.value,
+    };
+    const response = await $fetch(`/api/business-cases/`, {
+        method: 'POST',
+        body: {
+            ...payload,
+        },
+    });
+
+    if (response !== 'success') {
+        toast.error(response);
+    } else {
+        emit('create-business-case-success');
+        closeModal();
+        toast.success('Successfully create a bussiness case');
+    }
+};
+
+// Options
+const transportOptions = ['plane', 'bus', 'car', 'train'];
+const airportOptions = [
+    'Bratislava',
+    'Košice',
+    'Poprad',
+    'Piešťany',
+    'Sliač',
+    'Žilina',
+    'Viedeň',
+    'Ostrava',
+    'Brno',
+    'Budapešť',
+    'Katovice',
+    'Krakov',
+    'Debrecín',
+    'Mníchov',
+    'Pardubice',
+    'Praha',
+    'Varšava',
+    'Řešov',
+];
+const dietOptions = [
+    'Nezáleží',
+    'Bez stravy',
+    'Raňajky',
+    'Obed',
+    'Večera',
+    'Polpenzia',
+    'Polpenzia s nápojmi',
+    'Plná penzia',
+    'Plná penzia s nápojmi',
+    'Light all inclusive',
+    'All inclusive',
+    'All inclusive premium',
+    'Ultra all inclusive',
+];
+const roomTypeOptions = [
+    'Nezáleží',
+    'Štandardná izba',
+    'Izba s výhľadom na more',
+    'Rodinná izba',
+    'Apartmán',
+    'Vila',
+    'Suita',
+];
+const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+
+// Business case informations ref
+const destinationOrHotel = ref<string>('');
+const selectedTransport = ref<string>(transportOptions[0]);
+const selectedAirport = ref<string[]>([]);
+const selectedMealTypes = ref<string[]>([]);
+const selectedStar = ref<number>(0);
+const selectedRoomType = ref<string[]>([]);
+const maxiumTotalPrice = ref<string>('');
+const startDate = ref<string>('');
+const endDate = ref<string>('');
+const nightFrom = ref<string>('');
+const nightTo = ref<string>('');
+const adults = ref<string>('1');
+const children = ref<string>('1');
+const childrenAge = ref<string>('');
+const note = ref<string>('');
+const firstName = ref<string>('');
+const lastName = ref<string>('');
+const email = ref<string>('');
+const phone = ref<string>('');
+const busStop = ref<string>('');
 </script>

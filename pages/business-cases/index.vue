@@ -1,7 +1,6 @@
 <template>
     <div class="container mx-auto flex flex-col gap-8">
         <Breadcrumbs title="Business cases" />
-        <BusinessCasesStats />
         <!-- Business Cases Table -->
         <div class="overflow-x-auto rounded-lg bg-base-100">
             <!-- Filters -->
@@ -31,29 +30,34 @@
                 <select
                     v-model="selectedStatus"
                     class="select select-bordered select-sm w-full max-w-xs"
-                    @change="onSearch"
                 >
                     <option value="">Všetky statusy</option>
                     <option
-                        v-for="(label, status) in statusToLabels"
+                        v-for="status in allStatuses"
                         :key="status"
                         :value="status"
                     >
-                        {{ label }}
+                        {{ businessCaseStatusMapping[status].title }}
                     </option>
                 </select>
                 <select
-                    v-model="selectedStatus"
+                    v-model="selectedFilterAgencyId"
                     class="select select-bordered select-sm w-full max-w-xs"
-                    @change="onSearch"
                 >
                     <option value="">Všetci agenti</option>
-                    <option value="MUH">Martin Uhrin</option>
-                    <option value="BHR">Beáta Hricová</option>
+                    <option
+                        v-for="agency in allAgencies"
+                        :key="agency.id"
+                        :value="agency.id"
+                    >
+                        {{ agency.first_name }} {{ agency.last_name }}
+                    </option>
                 </select>
                 <!-- Add new button -->
                 <div>
-                    <NewBusinessCaseDrawer />
+                    <NewBusinessCaseDrawer
+                        @create-business-case-success="fetchBusinessCases"
+                    />
                 </div>
             </div>
             <table class="table">
@@ -72,62 +76,121 @@
                 <!-- Table Body -->
                 <tbody>
                     <!-- Iterate over orders -->
-                    <tr v-for="order in orders" :key="order.id">
-                        <NuxtLink :to="`/business-cases/${order.id}`">
-                            <td>
-                                <span class="text-primary font-semibold">{{
-                                    order.id
-                                }}</span>
+                    <tr
+                        v-for="businessCaseItem in businessCaseItems.filter(
+                            item => {
+                                if (selectedStatus) {
+                                    return item.status === selectedStatus;
+                                }
+                                return true;
+                            },
+                        )"
+                        :key="businessCaseItem.id"
+                    >
+                        <NuxtLink
+                            :to="`/business-cases/${businessCaseItem.id}`"
+                        >
+                            <td class="justify-center items-center">
+                                <span class="text-gray-500"
+                                    >#{{ businessCaseItem.id }}</span
+                                >
                             </td>
                         </NuxtLink>
                         <td>
                             <div class="flex items-center gap-3">
-                                <div class="avatar">
+                                <!-- <div class="avatar">
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
-                                            :src="
-                                                order.customer.avatar ||
-                                                'https://avatar.iran.liara.run/public/37'
-                                            "
+                                            :src="'https://avatar.iran.liara.run/public/37'"
                                             alt="Avatar"
                                         >
                                     </div>
-                                </div>
+                                </div> -->
                                 <div>
                                     <div class="font-semibold">
-                                        {{ order.customer.name }}
+                                        {{ businessCaseItem.name }}
+                                        {{ businessCaseItem.surname }}
                                     </div>
                                     <div class="text-sm opacity-50">
-                                        {{ order.customer.email }}
+                                        {{ businessCaseItem.email }}
                                     </div>
                                 </div>
                             </div>
                         </td>
                         <td>
                             <div
-                                :class="[
-                                    'badge',
-                                    getStatusColor(order.status).badge,
-                                ]"
+                                class="rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block"
+                                :class="{
+                                    'text-green-500 bg-green-100':
+                                        businessCaseItem.status ===
+                                            'in_progress' ||
+                                        businessCaseItem.status ===
+                                            'reservation',
+                                    'text-gray-500 bg-gray-100':
+                                        businessCaseItem.status === 'ended' ||
+                                        businessCaseItem.status === 'closed',
+                                    'text-orange-500 bg-orange-100':
+                                        businessCaseItem.status === 'paid',
+                                }"
                             >
-                                {{ getStatusText(order.status) }}
+                                {{
+                                    businessCaseStatusMapping[
+                                        businessCaseItem.status
+                                    ].title
+                                }}
                             </div>
                         </td>
                         <td>
-                            <div class="avatar gap-2 items-center">
-                                <div class="mask mask-circle h-9 w-9">
-                                    <img
-                                        src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                            <div
+                                v-if="businessCaseItem.agency !== null"
+                                class="flex items-center gap-2"
+                            >
+                                <div class="avatar">
+                                    <div
+                                        class="mask mask-squircle h-[38px] w-[38px]"
                                     >
+                                        <img
+                                            :src="'https://avatar.iran.liara.run/public/37'"
+                                            alt="Avatar"
+                                        >
+                                    </div>
                                 </div>
-                                <span class="text-sm font-medium">MUH</span>
+                                <div>
+                                    <!-- <div
+                                        v-if="
+                                            !!businessCaseItem.agency
+                                                ?.first_name &&
+                                            !!businessCaseItem.agency?.last_name
+                                        "
+                                        class="font-semibold text-gray-500 uppercase"
+                                    >
+                                        {{
+                                            businessCaseItem.agency
+                                                ?.first_name?.[0] ?? ''
+                                        }}
+                                        {{
+                                            businessCaseItem.agency
+                                                ?.last_name?.[0] ?? ''
+                                        }}
+                                        {{
+                                            businessCaseItem.agency
+                                                ?.last_name?.[1] ?? ''
+                                        }}
+                                    </div> -->
+                                    <div
+                                        class="font-semibold text-gray-500 uppercase"
+                                    >
+                                        {{
+                                            businessCaseItem.agency?.name ?? ''
+                                        }}
+                                    </div>
+                                </div>
                             </div>
                         </td>
                         <td>
-                            <span class="text-sm"
-                                >Lorem ipsum dolor sit amet, consectetur
-                                adipiscing elit.</span
-                            >
+                            <span class="text-sm">{{
+                                getLatestBusinessCaseNote(businessCaseItem)
+                            }}</span>
                         </td>
                         <th>
                             <button class="btn btn-ghost btn-sm px-2">
@@ -171,36 +234,46 @@ import {ref, onMounted, watch} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
 import {
-    type OrderListItem,
-    statusToLabels,
-    statusToColor,
-} from '~/types/client/orders';
+    businessCaseStatusMapping,
+    type BusinessCase,
+} from '~/types/client/business-cases';
 
-const orders = ref<OrderListItem[]>([]);
 const page = ref(1);
 const pageSize = ref(10);
 const total = ref(0);
 const totalPages = ref(0);
 const searchQuery = ref('');
 const selectedStatus = ref('');
+const maxItemsPerPage = 10;
+const businessCaseItems = ref<BusinessCase[]>([]);
+const allStatuses = ref<string[]>([
+    'in_progress',
+    'reservation',
+    'paid',
+    'ended',
+    'closed',
+]);
 
-const getStatusColor = (status: OrderListItem['status']) => {
-    return (
-        statusToColor[status] || {
-            bg: 'bg-warning',
-            text: 'text-warning',
-            badge: 'badge-warning',
-        }
-    );
+const allAgencies = ref<
+    {
+        id: string;
+        first_name: string | null;
+        last_name: string | null;
+        avatar: string | null;
+    }[]
+>([]);
+const selectedFilterAgencyId = ref<string>('');
+
+const getLatestBusinessCaseNote = (item: BusinessCase) => {
+    if (item.businessCaseEvents.length > 0) {
+        return item.businessCaseEvents[item.businessCaseEvents.length - 1].text;
+    }
+    return '';
 };
 
-const getStatusText = (status: OrderListItem['status']) => {
-    return statusToLabels[status] || status;
-};
-
-const fetchOrders = async () => {
+const fetchBusinessCases = async () => {
     try {
-        const response = await $fetch('/api/orders', {
+        const response = await $fetch('/api/business-cases', {
             params: {
                 page: page.value,
                 pageSize: pageSize.value,
@@ -209,9 +282,18 @@ const fetchOrders = async () => {
             },
         });
 
-        orders.value = response.orders;
+        businessCaseItems.value = response.data;
+        response.data.forEach(v => {
+            const isIncluded = allAgencies.value
+                .map(v => v.id)
+                .includes(v.agency?.id);
+
+            if (v.agency && !isIncluded) {
+                allAgencies.value.push(v.agency);
+            }
+        });
         total.value = response.total;
-        totalPages.value = response.totalPages;
+        totalPages.value = Math.ceil(response.total / maxItemsPerPage);
     } catch (error) {
         console.error('Error fetching orders:', error);
         // Handle error appropriately
@@ -219,12 +301,12 @@ const fetchOrders = async () => {
 };
 
 onMounted(() => {
-    fetchOrders();
+    fetchBusinessCases();
 });
 
 // Watcher for page and status changes only
 watch([page, selectedStatus], () => {
-    fetchOrders();
+    fetchBusinessCases();
 });
 
 // Pagination Methods
@@ -243,6 +325,6 @@ const nextPage = () => {
 // Search Method
 const onSearch = () => {
     page.value = 1; // Reset to first page on new search
-    fetchOrders();
+    fetchBusinessCases();
 };
 </script>
