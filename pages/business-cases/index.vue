@@ -230,11 +230,13 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch, computed} from 'vue';
+import {ref, onMounted, watch} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
-import type {BusinessCase} from '~/models/BusinessCases';
-import {businessCaseStatusMapping} from '~/types/client/business-cases';
+import {
+    businessCaseStatusMapping,
+    type BusinessCase,
+} from '~/types/client/business-cases';
 
 const page = ref(1);
 const pageSize = ref(10);
@@ -263,8 +265,8 @@ const allAgencies = ref<
 const selectedFilterAgencyId = ref<string>('');
 
 const getLatestBusinessCaseNote = (item: BusinessCase) => {
-    if (item.businessCaseNotes.length > 0) {
-        return item.businessCaseNotes[item.businessCaseNotes.length - 1].text;
+    if (item.businessCaseEvents.length > 0) {
+        return item.businessCaseEvents[item.businessCaseEvents.length - 1].text;
     }
     return '';
 };

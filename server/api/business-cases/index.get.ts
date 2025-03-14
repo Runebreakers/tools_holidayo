@@ -18,7 +18,7 @@ export default defineEventHandler(async event => {
 
     let supaQuery = supabase
         .from('BUSINESS_CASES')
-        .select('*, BUSINESS_CASE_NOTES (*)', {count: 'exact'})
+        .select('*, BUSINESS_CASES_EVENTS (*)', {count: 'exact'})
         .order(sortBy, {ascending: order === 'asc'});
     // Apply full-text search if 'search' is provided
     if (search.trim() !== '') {
@@ -48,7 +48,7 @@ export default defineEventHandler(async event => {
         const name = agency?.email?.split('@')?.[0] ?? '';
         result.push({
             ...item,
-            businessCaseNotes: item.BUSINESS_CASE_NOTES,
+            businessCaseEvents: item.BUSINESS_CASES_EVENTS,
             ...(agency && {
                 agency: {
                     id: item.sb_agent_id,
