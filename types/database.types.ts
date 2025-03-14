@@ -170,14 +170,12 @@ export type Database = {
             };
             BUSINESS_CASES: {
                 Row: {
-                    additional_note: string | null;
                     city: string | null;
                     country: string | null;
                     created_at: string;
                     email: string | null;
                     gender: string | null;
                     id: number;
-                    linked_business_case_id: number | null;
                     name: string | null;
                     order_id: number | null;
                     phone_number: string | null;
@@ -190,14 +188,12 @@ export type Database = {
                     zip: number | null;
                 };
                 Insert: {
-                    additional_note?: string | null;
                     city?: string | null;
                     country?: string | null;
                     created_at?: string;
                     email?: string | null;
                     gender?: string | null;
                     id?: number;
-                    linked_business_case_id?: number | null;
                     name?: string | null;
                     order_id?: number | null;
                     phone_number?: string | null;
@@ -210,14 +206,12 @@ export type Database = {
                     zip?: number | null;
                 };
                 Update: {
-                    additional_note?: string | null;
                     city?: string | null;
                     country?: string | null;
                     created_at?: string;
                     email?: string | null;
                     gender?: string | null;
                     id?: number;
-                    linked_business_case_id?: number | null;
                     name?: string | null;
                     order_id?: number | null;
                     phone_number?: string | null;
@@ -231,17 +225,54 @@ export type Database = {
                 };
                 Relationships: [
                     {
-                        foreignKeyName: 'BUSINESS_CASES_linked_business_case_id_fkey';
-                        columns: ['linked_business_case_id'];
-                        isOneToOne: false;
-                        referencedRelation: 'BUSINESS_CASES';
-                        referencedColumns: ['id'];
-                    },
-                    {
                         foreignKeyName: 'BUSINESS_CASES_order_id_fkey';
                         columns: ['order_id'];
                         isOneToOne: false;
                         referencedRelation: 'ORDERS';
+                        referencedColumns: ['id'];
+                    },
+                ];
+            };
+            BUSINESS_CASES_EVENTS: {
+                Row: {
+                    actor: Database['public']['Enums']['business_case_actor'];
+                    business_case_id: number;
+                    created_at: string;
+                    id: number;
+                    sb_agent_id: string;
+                    text: string | null;
+                    type:
+                        | Database['public']['Enums']['business_case_type']
+                        | null;
+                };
+                Insert: {
+                    actor?: Database['public']['Enums']['business_case_actor'];
+                    business_case_id: number;
+                    created_at?: string;
+                    id?: number;
+                    sb_agent_id: string;
+                    text?: string | null;
+                    type?:
+                        | Database['public']['Enums']['business_case_type']
+                        | null;
+                };
+                Update: {
+                    actor?: Database['public']['Enums']['business_case_actor'];
+                    business_case_id?: number;
+                    created_at?: string;
+                    id?: number;
+                    sb_agent_id?: string;
+                    text?: string | null;
+                    type?:
+                        | Database['public']['Enums']['business_case_type']
+                        | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: 'BUSINESS_CASES_EVENTS_business_case_id_fkey';
+                        columns: ['business_case_id'];
+                        isOneToOne: false;
+                        referencedRelation: 'BUSINESS_CASES';
                         referencedColumns: ['id'];
                     },
                 ];
@@ -351,6 +382,27 @@ export type Database = {
                         referencedColumns: ['sb_user_id'];
                     },
                 ];
+            };
+            FAQs: {
+                Row: {
+                    answer: string;
+                    created_at: string;
+                    id: string;
+                    question: string;
+                };
+                Insert: {
+                    answer: string;
+                    created_at?: string;
+                    id?: string;
+                    question: string;
+                };
+                Update: {
+                    answer?: string;
+                    created_at?: string;
+                    id?: string;
+                    question?: string;
+                };
+                Relationships: [];
             };
             HOTEL_REVIEWS_GOOGLE: {
                 Row: {
@@ -543,150 +595,6 @@ export type Database = {
                         referencedColumns: ['location_id'];
                     },
                 ];
-            };
-            HOTELS_AGGREGATED: {
-                Row: {
-                    all_dates: string[] | null;
-                    badges: string[] | null;
-                    catering: string[] | null;
-                    city: string | null;
-                    country: string | null;
-                    created_at: string | null;
-                    current_water_weather: string | null;
-                    description: string | null;
-                    discounted: boolean | null;
-                    distance_airport: number | null;
-                    distance_beach: number | null;
-                    distance_city_center: number | null;
-                    facilities: string[] | null;
-                    hotel_stars: number | null;
-                    html_meta_description: string | null;
-                    html_meta_keywords: string | null;
-                    html_meta_title: string | null;
-                    id: number;
-                    last_weather_update: number | null;
-                    latitude: number | null;
-                    location_description: string | null;
-                    location_id: number | null;
-                    longitude: number | null;
-                    max_adults: number | null;
-                    max_children: number | null;
-                    max_end_date: string | null;
-                    max_nights: number | null;
-                    min_nights: number | null;
-                    min_price: number | null;
-                    min_start_date: string | null;
-                    photos_urls: string[] | null;
-                    photos_urls_cached: string[] | null;
-                    rating: number | null;
-                    recommended: boolean | null;
-                    search_vector: unknown | null;
-                    status: string | null;
-                    storefront_order: number | null;
-                    thumbnails_urls_cached: string[] | null;
-                    title: string | null;
-                    transportation: string | null;
-                    url_slag: string | null;
-                    utilities: string[] | null;
-                    weather: string[] | null;
-                    weekly_forecast: string[] | null;
-                    weekly_weather_codes: string[] | null;
-                };
-                Insert: {
-                    all_dates?: string[] | null;
-                    badges?: string[] | null;
-                    catering?: string[] | null;
-                    city?: string | null;
-                    country?: string | null;
-                    created_at?: string | null;
-                    current_water_weather?: string | null;
-                    description?: string | null;
-                    discounted?: boolean | null;
-                    distance_airport?: number | null;
-                    distance_beach?: number | null;
-                    distance_city_center?: number | null;
-                    facilities?: string[] | null;
-                    hotel_stars?: number | null;
-                    html_meta_description?: string | null;
-                    html_meta_keywords?: string | null;
-                    html_meta_title?: string | null;
-                    id?: number;
-                    last_weather_update?: number | null;
-                    latitude?: number | null;
-                    location_description?: string | null;
-                    location_id?: number | null;
-                    longitude?: number | null;
-                    max_adults?: number | null;
-                    max_children?: number | null;
-                    max_end_date?: string | null;
-                    max_nights?: number | null;
-                    min_nights?: number | null;
-                    min_price?: number | null;
-                    min_start_date?: string | null;
-                    photos_urls?: string[] | null;
-                    photos_urls_cached?: string[] | null;
-                    rating?: number | null;
-                    recommended?: boolean | null;
-                    search_vector?: unknown | null;
-                    status?: string | null;
-                    storefront_order?: number | null;
-                    thumbnails_urls_cached?: string[] | null;
-                    title?: string | null;
-                    transportation?: string | null;
-                    url_slag?: string | null;
-                    utilities?: string[] | null;
-                    weather?: string[] | null;
-                    weekly_forecast?: string[] | null;
-                    weekly_weather_codes?: string[] | null;
-                };
-                Update: {
-                    all_dates?: string[] | null;
-                    badges?: string[] | null;
-                    catering?: string[] | null;
-                    city?: string | null;
-                    country?: string | null;
-                    created_at?: string | null;
-                    current_water_weather?: string | null;
-                    description?: string | null;
-                    discounted?: boolean | null;
-                    distance_airport?: number | null;
-                    distance_beach?: number | null;
-                    distance_city_center?: number | null;
-                    facilities?: string[] | null;
-                    hotel_stars?: number | null;
-                    html_meta_description?: string | null;
-                    html_meta_keywords?: string | null;
-                    html_meta_title?: string | null;
-                    id?: number;
-                    last_weather_update?: number | null;
-                    latitude?: number | null;
-                    location_description?: string | null;
-                    location_id?: number | null;
-                    longitude?: number | null;
-                    max_adults?: number | null;
-                    max_children?: number | null;
-                    max_end_date?: string | null;
-                    max_nights?: number | null;
-                    min_nights?: number | null;
-                    min_price?: number | null;
-                    min_start_date?: string | null;
-                    photos_urls?: string[] | null;
-                    photos_urls_cached?: string[] | null;
-                    rating?: number | null;
-                    recommended?: boolean | null;
-                    search_vector?: unknown | null;
-                    status?: string | null;
-                    storefront_order?: number | null;
-                    thumbnails_urls_cached?: string[] | null;
-                    title?: string | null;
-                    transportation?: string | null;
-                    url_slag?: string | null;
-                    utilities?: string[] | null;
-                    weather?: string[] | null;
-                    weekly_forecast?: string[] | null;
-                    weekly_weather_codes?: string[] | null;
-                };
-                Relationships: [];
             };
             LOCATIONS_TIPS: {
                 Row: {
@@ -1104,6 +1012,7 @@ export type Database = {
                     name: string | null;
                     order_id: number | null;
                     price: number | null;
+                    room_assignment: number | null;
                 };
                 Insert: {
                     count?: number | null;
@@ -1114,6 +1023,7 @@ export type Database = {
                     name?: string | null;
                     order_id?: number | null;
                     price?: number | null;
+                    room_assignment?: number | null;
                 };
                 Update: {
                     count?: number | null;
@@ -1124,10 +1034,50 @@ export type Database = {
                     name?: string | null;
                     order_id?: number | null;
                     price?: number | null;
+                    room_assignment?: number | null;
                 };
                 Relationships: [
                     {
                         foreignKeyName: 'ORDER_PAYMENTS_order_id_fkey';
+                        columns: ['order_id'];
+                        isOneToOne: false;
+                        referencedRelation: 'ORDERS';
+                        referencedColumns: ['id'];
+                    },
+                    {
+                        foreignKeyName: 'ORDER_PAYMENTS_room_assignment_fkey';
+                        columns: ['room_assignment'];
+                        isOneToOne: false;
+                        referencedRelation: 'ORDER_ROOMS';
+                        referencedColumns: ['id'];
+                    },
+                ];
+            };
+            ORDER_ROOMS: {
+                Row: {
+                    created_at: string;
+                    external_date_id: string | null;
+                    id: number;
+                    order_id: number;
+                    room_type: string | null;
+                };
+                Insert: {
+                    created_at?: string;
+                    external_date_id?: string | null;
+                    id?: number;
+                    order_id: number;
+                    room_type?: string | null;
+                };
+                Update: {
+                    created_at?: string;
+                    external_date_id?: string | null;
+                    id?: number;
+                    order_id?: number;
+                    room_type?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: 'ORDER_ROOMS_order_id_fkey';
                         columns: ['order_id'];
                         isOneToOne: false;
                         referencedRelation: 'ORDERS';
@@ -1394,6 +1344,30 @@ export type Database = {
                     },
                 ];
             };
+            SATUR_KEY_VALUE: {
+                Row: {
+                    created_at: string;
+                    id: number;
+                    key: string | null;
+                    long: string | null;
+                    short: string | null;
+                };
+                Insert: {
+                    created_at?: string;
+                    id?: number;
+                    key?: string | null;
+                    long?: string | null;
+                    short?: string | null;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: number;
+                    key?: string | null;
+                    long?: string | null;
+                    short?: string | null;
+                };
+                Relationships: [];
+            };
             spatial_ref_sys: {
                 Row: {
                     auth_name: string | null;
@@ -1428,7 +1402,7 @@ export type Database = {
                     id: string;
                     page_title: string | null;
                     photo: string;
-                    redirect_url: string;
+                    redirect_url: string | null;
                     thumbnail_photo: string;
                     title: string;
                 };
@@ -1441,7 +1415,7 @@ export type Database = {
                     id?: string;
                     page_title?: string | null;
                     photo: string;
-                    redirect_url: string;
+                    redirect_url?: string | null;
                     thumbnail_photo: string;
                     title: string;
                 };
@@ -1454,11 +1428,89 @@ export type Database = {
                     id?: string;
                     page_title?: string | null;
                     photo?: string;
-                    redirect_url?: string;
+                    redirect_url?: string | null;
                     thumbnail_photo?: string;
                     title?: string;
                 };
                 Relationships: [];
+            };
+            TAILORED_VACATIONS_SUBMISSION: {
+                Row: {
+                    airport: string | null;
+                    bus_stop: string | null;
+                    business_case_id: number | null;
+                    created_at: string;
+                    dates: string | null;
+                    destination: string | null;
+                    email: string | null;
+                    full_name: string | null;
+                    id: number;
+                    max_price: string | null;
+                    meal: string | null;
+                    message: string | null;
+                    min_stars: number | null;
+                    phone: string | null;
+                    room: string | null;
+                    sb_user_id: string | null;
+                    transport: string | null;
+                    travelers: string | null;
+                };
+                Insert: {
+                    airport?: string | null;
+                    bus_stop?: string | null;
+                    business_case_id?: number | null;
+                    created_at?: string;
+                    dates?: string | null;
+                    destination?: string | null;
+                    email?: string | null;
+                    full_name?: string | null;
+                    id?: number;
+                    max_price?: string | null;
+                    meal?: string | null;
+                    message?: string | null;
+                    min_stars?: number | null;
+                    phone?: string | null;
+                    room?: string | null;
+                    sb_user_id?: string | null;
+                    transport?: string | null;
+                    travelers?: string | null;
+                };
+                Update: {
+                    airport?: string | null;
+                    bus_stop?: string | null;
+                    business_case_id?: number | null;
+                    created_at?: string;
+                    dates?: string | null;
+                    destination?: string | null;
+                    email?: string | null;
+                    full_name?: string | null;
+                    id?: number;
+                    max_price?: string | null;
+                    meal?: string | null;
+                    message?: string | null;
+                    min_stars?: number | null;
+                    phone?: string | null;
+                    room?: string | null;
+                    sb_user_id?: string | null;
+                    transport?: string | null;
+                    travelers?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: 'TAILORED_VACATIONS_SUBMISSION_business_case_id_fkey';
+                        columns: ['business_case_id'];
+                        isOneToOne: false;
+                        referencedRelation: 'BUSINESS_CASES';
+                        referencedColumns: ['id'];
+                    },
+                    {
+                        foreignKeyName: 'TAILORED_VACATIONS_SUBMISSION_sb_user_id_fkey';
+                        columns: ['sb_user_id'];
+                        isOneToOne: false;
+                        referencedRelation: 'ACCOUNTS';
+                        referencedColumns: ['sb_user_id'];
+                    },
+                ];
             };
             TB_TOKENS: {
                 Row: {
@@ -1490,6 +1542,7 @@ export type Database = {
                     last_name: string;
                     nationality: string;
                     order_id: number | null;
+                    room_assignment: number | null;
                     sb_user_id: string | null;
                 };
                 Insert: {
@@ -1500,6 +1553,7 @@ export type Database = {
                     last_name: string;
                     nationality: string;
                     order_id?: number | null;
+                    room_assignment?: number | null;
                     sb_user_id?: string | null;
                 };
                 Update: {
@@ -1510,6 +1564,7 @@ export type Database = {
                     last_name?: string;
                     nationality?: string;
                     order_id?: number | null;
+                    room_assignment?: number | null;
                     sb_user_id?: string | null;
                 };
                 Relationships: [
@@ -1518,6 +1573,13 @@ export type Database = {
                         columns: ['order_id'];
                         isOneToOne: false;
                         referencedRelation: 'ORDERS';
+                        referencedColumns: ['id'];
+                    },
+                    {
+                        foreignKeyName: 'TRAVELERS_room_assignment_fkey';
+                        columns: ['room_assignment'];
+                        isOneToOne: false;
+                        referencedRelation: 'ORDER_ROOMS';
                         referencedColumns: ['id'];
                     },
                 ];
@@ -1696,78 +1758,6 @@ export type Database = {
                 Relationships: [];
             };
             VACATION_DATES_HYDROTOUR: {
-                Row: {
-                    addons: Json | null;
-                    adults: number | null;
-                    catering: string | null;
-                    children: number | null;
-                    created_at: string;
-                    date_pool_id: string;
-                    discounted_price: number | null;
-                    end_date: string | null;
-                    external_date_id: string;
-                    external_id: string;
-                    facilities: string[] | null;
-                    id: number;
-                    image_url: string | null;
-                    modified_at: string | null;
-                    nights: number | null;
-                    price: number | null;
-                    room_type: string | null;
-                    start_date: string | null;
-                    transportation: string | null;
-                    travel_office: string;
-                    vacation_id: number | null;
-                };
-                Insert: {
-                    addons?: Json | null;
-                    adults?: number | null;
-                    catering?: string | null;
-                    children?: number | null;
-                    created_at: string;
-                    date_pool_id: string;
-                    discounted_price?: number | null;
-                    end_date?: string | null;
-                    external_date_id: string;
-                    external_id: string;
-                    facilities?: string[] | null;
-                    id?: number;
-                    image_url?: string | null;
-                    modified_at?: string | null;
-                    nights?: number | null;
-                    price?: number | null;
-                    room_type?: string | null;
-                    start_date?: string | null;
-                    transportation?: string | null;
-                    travel_office?: string;
-                    vacation_id?: number | null;
-                };
-                Update: {
-                    addons?: Json | null;
-                    adults?: number | null;
-                    catering?: string | null;
-                    children?: number | null;
-                    created_at?: string;
-                    date_pool_id?: string;
-                    discounted_price?: number | null;
-                    end_date?: string | null;
-                    external_date_id?: string;
-                    external_id?: string;
-                    facilities?: string[] | null;
-                    id?: number;
-                    image_url?: string | null;
-                    modified_at?: string | null;
-                    nights?: number | null;
-                    price?: number | null;
-                    room_type?: string | null;
-                    start_date?: string | null;
-                    transportation?: string | null;
-                    travel_office?: string;
-                    vacation_id?: number | null;
-                };
-                Relationships: [];
-            };
-            VACATION_DATES_JUVENTOUR: {
                 Row: {
                     addons: Json | null;
                     adults: number | null;
@@ -2264,7 +2254,7 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            VACATION_DATES_POOLS_FLIGHTS_JUVENTOUR: {
+            VACATION_DATES_POOLS_FLIGHTS_KARTAGOSK: {
                 Row: {
                     airport_from_at_destination: string | null;
                     airport_from_at_home: string | null;
@@ -2333,7 +2323,76 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            VACATION_DATES_POOLS_FLIGHTS_KARTAGOSK: {
+            VACATION_DATES_POOLS_FLIGHTS_SATUR: {
+                Row: {
+                    airport_from_at_destination: string | null;
+                    airport_from_at_home: string | null;
+                    airport_to_at_destination: string | null;
+                    airport_to_at_home: string | null;
+                    arrival_time_at_destination: string | null;
+                    arrival_time_at_home: string | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    departure_time_at_destination: string | null;
+                    departure_time_at_home: string | null;
+                    flight_length_from_destination: number | null;
+                    flight_length_to_destination: number | null;
+                    flight_line_to_destination: string | null;
+                    flight_line_to_home: string | null;
+                    flight_number_to_destination: string | null;
+                    flight_number_to_home: string | null;
+                    id: number;
+                    inbound_flight_code: string | null;
+                    outbound_flight_code: string | null;
+                    travel_office: string;
+                };
+                Insert: {
+                    airport_from_at_destination?: string | null;
+                    airport_from_at_home?: string | null;
+                    airport_to_at_destination?: string | null;
+                    airport_to_at_home?: string | null;
+                    arrival_time_at_destination?: string | null;
+                    arrival_time_at_home?: string | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    departure_time_at_destination?: string | null;
+                    departure_time_at_home?: string | null;
+                    flight_length_from_destination?: number | null;
+                    flight_length_to_destination?: number | null;
+                    flight_line_to_destination?: string | null;
+                    flight_line_to_home?: string | null;
+                    flight_number_to_destination?: string | null;
+                    flight_number_to_home?: string | null;
+                    id?: number;
+                    inbound_flight_code?: string | null;
+                    outbound_flight_code?: string | null;
+                    travel_office: string;
+                };
+                Update: {
+                    airport_from_at_destination?: string | null;
+                    airport_from_at_home?: string | null;
+                    airport_to_at_destination?: string | null;
+                    airport_to_at_home?: string | null;
+                    arrival_time_at_destination?: string | null;
+                    arrival_time_at_home?: string | null;
+                    created_at?: string;
+                    date_pool_id?: string;
+                    departure_time_at_destination?: string | null;
+                    departure_time_at_home?: string | null;
+                    flight_length_from_destination?: number | null;
+                    flight_length_to_destination?: number | null;
+                    flight_line_to_destination?: string | null;
+                    flight_line_to_home?: string | null;
+                    flight_number_to_destination?: string | null;
+                    flight_number_to_home?: string | null;
+                    id?: number;
+                    inbound_flight_code?: string | null;
+                    outbound_flight_code?: string | null;
+                    travel_office?: string;
+                };
+                Relationships: [];
+            };
+            VACATION_DATES_POOLS_FLIGHTS_TURANCAR: {
                 Row: {
                     airport_from_at_destination: string | null;
                     airport_from_at_home: string | null;
@@ -2471,7 +2530,7 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            VACATION_DATES_POOLS_JUVENTOUR: {
+            VACATION_DATES_POOLS_KARTAGOSK: {
                 Row: {
                     created_at: string;
                     date_pool_id: string;
@@ -2540,7 +2599,7 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            VACATION_DATES_POOLS_KARTAGOSK: {
+            VACATION_DATES_POOLS_SATUR: {
                 Row: {
                     created_at: string;
                     date_pool_id: string;
@@ -2605,6 +2664,219 @@ export type Database = {
                     type?:
                         | Database['public']['Enums']['vacation_date_pool_type']
                         | null;
+                    vacation_id?: number | null;
+                };
+                Relationships: [];
+            };
+            VACATION_DATES_POOLS_TURANCAR: {
+                Row: {
+                    created_at: string;
+                    date_pool_id: string;
+                    distinct_catering: string[] | null;
+                    distinct_room_type: string[] | null;
+                    end_date: string | null;
+                    id: number;
+                    last_minute: boolean;
+                    max_adults: number | null;
+                    max_children: number | null;
+                    modified_at: string | null;
+                    nights: number | null;
+                    possible_adults_children_pairs: string[] | null;
+                    price_from: number | null;
+                    start_date: string | null;
+                    transportation: string | null;
+                    travel_office: string;
+                    type:
+                        | Database['public']['Enums']['vacation_date_pool_type']
+                        | null;
+                    vacation_id: number | null;
+                };
+                Insert: {
+                    created_at: string;
+                    date_pool_id: string;
+                    distinct_catering?: string[] | null;
+                    distinct_room_type?: string[] | null;
+                    end_date?: string | null;
+                    id?: number;
+                    last_minute?: boolean;
+                    max_adults?: number | null;
+                    max_children?: number | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    possible_adults_children_pairs?: string[] | null;
+                    price_from?: number | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
+                    type?:
+                        | Database['public']['Enums']['vacation_date_pool_type']
+                        | null;
+                    vacation_id?: number | null;
+                };
+                Update: {
+                    created_at?: string;
+                    date_pool_id?: string;
+                    distinct_catering?: string[] | null;
+                    distinct_room_type?: string[] | null;
+                    end_date?: string | null;
+                    id?: number;
+                    last_minute?: boolean;
+                    max_adults?: number | null;
+                    max_children?: number | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    possible_adults_children_pairs?: string[] | null;
+                    price_from?: number | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
+                    type?:
+                        | Database['public']['Enums']['vacation_date_pool_type']
+                        | null;
+                    vacation_id?: number | null;
+                };
+                Relationships: [];
+            };
+            VACATION_DATES_SATUR: {
+                Row: {
+                    addons: Json | null;
+                    adults: number | null;
+                    catering: string | null;
+                    children: number | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    discounted_price: number | null;
+                    end_date: string | null;
+                    external_date_id: string;
+                    external_id: string;
+                    facilities: string[] | null;
+                    id: number;
+                    image_url: string | null;
+                    modified_at: string | null;
+                    nights: number | null;
+                    price: number | null;
+                    room_type: string | null;
+                    start_date: string | null;
+                    transportation: string | null;
+                    travel_office: string;
+                    vacation_id: number | null;
+                };
+                Insert: {
+                    addons?: Json | null;
+                    adults?: number | null;
+                    catering?: string | null;
+                    children?: number | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    discounted_price?: number | null;
+                    end_date?: string | null;
+                    external_date_id: string;
+                    external_id: string;
+                    facilities?: string[] | null;
+                    id?: number;
+                    image_url?: string | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    price?: number | null;
+                    room_type?: string | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
+                    vacation_id?: number | null;
+                };
+                Update: {
+                    addons?: Json | null;
+                    adults?: number | null;
+                    catering?: string | null;
+                    children?: number | null;
+                    created_at?: string;
+                    date_pool_id?: string;
+                    discounted_price?: number | null;
+                    end_date?: string | null;
+                    external_date_id?: string;
+                    external_id?: string;
+                    facilities?: string[] | null;
+                    id?: number;
+                    image_url?: string | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    price?: number | null;
+                    room_type?: string | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
+                    vacation_id?: number | null;
+                };
+                Relationships: [];
+            };
+            VACATION_DATES_TURANCAR: {
+                Row: {
+                    addons: Json | null;
+                    adults: number | null;
+                    catering: string | null;
+                    children: number | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    discounted_price: number | null;
+                    end_date: string | null;
+                    external_date_id: string;
+                    external_id: string;
+                    facilities: string[] | null;
+                    id: number;
+                    image_url: string | null;
+                    modified_at: string | null;
+                    nights: number | null;
+                    price: number | null;
+                    room_type: string | null;
+                    start_date: string | null;
+                    transportation: string | null;
+                    travel_office: string;
+                    vacation_id: number | null;
+                };
+                Insert: {
+                    addons?: Json | null;
+                    adults?: number | null;
+                    catering?: string | null;
+                    children?: number | null;
+                    created_at: string;
+                    date_pool_id: string;
+                    discounted_price?: number | null;
+                    end_date?: string | null;
+                    external_date_id: string;
+                    external_id: string;
+                    facilities?: string[] | null;
+                    id?: number;
+                    image_url?: string | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    price?: number | null;
+                    room_type?: string | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
+                    vacation_id?: number | null;
+                };
+                Update: {
+                    addons?: Json | null;
+                    adults?: number | null;
+                    catering?: string | null;
+                    children?: number | null;
+                    created_at?: string;
+                    date_pool_id?: string;
+                    discounted_price?: number | null;
+                    end_date?: string | null;
+                    external_date_id?: string;
+                    external_id?: string;
+                    facilities?: string[] | null;
+                    id?: number;
+                    image_url?: string | null;
+                    modified_at?: string | null;
+                    nights?: number | null;
+                    price?: number | null;
+                    room_type?: string | null;
+                    start_date?: string | null;
+                    transportation?: string | null;
+                    travel_office?: string;
                     vacation_id?: number | null;
                 };
                 Relationships: [];
@@ -2826,6 +3098,7 @@ export type Database = {
                     location_description: string | null;
                     location_id: number | null;
                     longitude: number | null;
+                    min_price: number | null;
                     photos_urls: string[] | null;
                     rating: number | null;
                     thumbnail_photos_urls: string[] | null;
@@ -2860,6 +3133,7 @@ export type Database = {
                     location_description?: string | null;
                     location_id?: number | null;
                     longitude?: number | null;
+                    min_price?: number | null;
                     photos_urls?: string[] | null;
                     rating?: number | null;
                     thumbnail_photos_urls?: string[] | null;
@@ -2894,6 +3168,7 @@ export type Database = {
                     location_description?: string | null;
                     location_id?: number | null;
                     longitude?: number | null;
+                    min_price?: number | null;
                     photos_urls?: string[] | null;
                     rating?: number | null;
                     thumbnail_photos_urls?: string[] | null;
@@ -3649,59 +3924,6 @@ export type Database = {
                     geom2: unknown;
                 };
                 Returns: boolean;
-            };
-            filter_hotels_by_dates: {
-                Args: {
-                    user_start_date: string;
-                    user_end_date: string;
-                };
-                Returns: {
-                    all_dates: string[] | null;
-                    badges: string[] | null;
-                    catering: string[] | null;
-                    city: string | null;
-                    country: string | null;
-                    created_at: string | null;
-                    current_water_weather: string | null;
-                    description: string | null;
-                    discounted: boolean | null;
-                    distance_airport: number | null;
-                    distance_beach: number | null;
-                    distance_city_center: number | null;
-                    facilities: string[] | null;
-                    hotel_stars: number | null;
-                    html_meta_description: string | null;
-                    html_meta_keywords: string | null;
-                    html_meta_title: string | null;
-                    id: number;
-                    last_weather_update: number | null;
-                    latitude: number | null;
-                    location_description: string | null;
-                    location_id: number | null;
-                    longitude: number | null;
-                    max_adults: number | null;
-                    max_children: number | null;
-                    max_end_date: string | null;
-                    max_nights: number | null;
-                    min_nights: number | null;
-                    min_price: number | null;
-                    min_start_date: string | null;
-                    photos_urls: string[] | null;
-                    photos_urls_cached: string[] | null;
-                    rating: number | null;
-                    recommended: boolean | null;
-                    search_vector: unknown | null;
-                    status: string | null;
-                    storefront_order: number | null;
-                    thumbnails_urls_cached: string[] | null;
-                    title: string | null;
-                    transportation: string | null;
-                    url_slag: string | null;
-                    utilities: string[] | null;
-                    weather: string[] | null;
-                    weekly_forecast: string[] | null;
-                    weekly_weather_codes: string[] | null;
-                }[];
             };
             geography:
                 | {
@@ -6646,12 +6868,14 @@ export type Database = {
                 | 'required-discount'
                 | 'optional-discount';
             agent_order_status: 'idle' | 'in_progress' | 'done';
+            business_case_actor: 'customer' | 'agent';
             business_case_status:
                 | 'in_progress'
                 | 'reservation'
                 | 'paid'
                 | 'ended'
                 | 'closed';
+            business_case_type: 'email' | 'phone' | 'in_person';
             chat_closed_by: 'user' | 'agent';
             chat_status: 'online' | 'offline';
             date_pool_status: 'pending' | 'active' | 'outdated';
@@ -6670,7 +6894,8 @@ export type Database = {
                 | 'canceled'
                 | 'draft'
                 | 'cancelation_requested'
-                | 'waiting_for_approval';
+                | 'waiting_for_approval'
+                | 'approved';
             payment_log_source: 'card' | 'transfer' | 'unknown';
             payment_log_status: 'success' | 'failed';
             payment_status:

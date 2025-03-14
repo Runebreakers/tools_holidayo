@@ -6,14 +6,16 @@
                     <div class="space-y-8 text-center">
                         <div class="flex gap-4 justify-between items-center">
                             <div class="flex items-center gap-1">
-                                <span class="font-medium text-lg">#BC0293</span>
-                                <Icon
+                                <span class="font-medium text-lg"
+                                    >#{{ bcId }}</span
+                                >
+                                <!-- <Icon
                                     icon="heroicons:link-16-solid"
                                     class="text-primary h-4 w-4"
                                 />
                                 <NuxtLink class="badge badge-primary" to="#"
                                     >#BC0298</NuxtLink
-                                >
+                                > -->
                             </div>
                             <div
                                 class="bg-base-200 px-2 py-1 rounded-lg text-xs text-gray-500"
@@ -23,15 +25,21 @@
                         </div>
                         <div class="flex justify-center">
                             <h2 class="card-title font-semibold">
-                                Jožko Mrkvička
+                                {{ title }}
                             </h2>
                         </div>
                         <select
+                            @change="onStatusChange"
+                            v-model="selectedStatus"
                             class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]"
                         >
-                            <option selected>Ukončené</option>
-                            <option>Han Solo</option>
-                            <option>Greedo</option>
+                            <option
+                                v-for="status in allStatuses"
+                                :key="status"
+                                :value="status"
+                            >
+                                {{ getBusinessCaseStatusLabel(status) }}
+                            </option>
                         </select>
                     </div>
                     <div class="bg-base-content/10 mx-1 h-px" />
@@ -42,15 +50,15 @@
                                 <span class="font-semibold"
                                     >Meno a Priezvisko:</span
                                 >
-                                <span>Jožko Mrkvička</span>
+                                <span>{{ fullName }}</span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <span class="font-semibold">Email:</span>
-                                <span>hischke@gmail.com</span>
+                                <span>{{ email }}</span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <span class="font-semibold">Tel:</span>
-                                <span>+421 905 123 456</span>
+                                <span>{{ phone }}</span>
                             </div>
                         </div>
                     </div>
@@ -67,7 +75,7 @@
                                 class="modal-box w-11/12 max-4xl text-center px-14 py-10"
                             >
                                 <h3 class="text-2xl font-bold">
-                                    Jožko Mrkvička
+                                    {{ fullName }}
                                 </h3>
 
                                 <!-- First name and Last name -->
@@ -79,6 +87,7 @@
                                             <span class="label-text">Meno</span>
                                         </div>
                                         <input
+                                            v-model="firstNameEdit"
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
@@ -91,15 +100,40 @@
                                             >
                                         </div>
                                         <input
+                                            v-model="lastNameEdit"
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
                                         />
                                     </label>
                                 </div>
+                                <label class="form-control w-full max-w-xs">
+                                    <div class="label">
+                                        <span class="label-text">Email</span>
+                                    </div>
+                                    <input
+                                        v-model="emailEdit"
+                                        type="text"
+                                        placeholder=""
+                                        class="input input-md input-bordered w-full max-w-xs"
+                                    />
+                                </label>
 
-                                <!-- Email Fields -->
-                                <div
+                                <label class="form-control w-full max-w-xs">
+                                    <div class="label">
+                                        <span class="label-text"
+                                            >Tel. číslo</span
+                                        >
+                                    </div>
+                                    <input
+                                        v-model="phoneEdit"
+                                        type="text"
+                                        placeholder=""
+                                        class="input input-md input-bordered w-full max-w-xs"
+                                    />
+                                </label>
+
+                                <!-- <div
                                     v-for="(email, index) in emails"
                                     :key="`email-${index}`"
                                     class="flex gap-4 justify-between items-end"
@@ -141,7 +175,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Telephone Fields -->
                                 <div
                                     v-for="(tel, index) in tels"
                                     :key="`tel-${index}`"
@@ -182,10 +215,10 @@
                                             />
                                         </button>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Agent selector -->
-                                <div class="form-control w-full">
+                                <!-- <div class="form-control w-full">
                                     <label class="label">
                                         <span class="label-text"
                                             >Realizuje aggent</span
@@ -199,10 +232,10 @@
                                         <option>Peter Strnisko</option>
                                         <option>TBD</option>
                                     </select>
-                                </div>
+                                </div> -->
 
                                 <!-- Connected BC -->
-                                <div class="form-control w-full mt-4">
+                                <!-- <div class="form-control w-full mt-4">
                                     <button
                                         class="connection flex gap-2 items-center"
                                         @click="showSelector = true"
@@ -214,7 +247,6 @@
                                         Prepojiť s iným biznis prípadom
                                     </button>
 
-                                    <!-- Show selector and remove button when connection is made -->
                                     <div
                                         v-if="showSelector"
                                         class="mt-4 space-y-4"
@@ -241,7 +273,7 @@
                                             </button>
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- Poznámka k prepojeniu (Note for connection) -->
                                 <label
@@ -256,12 +288,20 @@
 
                                 <!-- actions -->
                                 <div class="modal-action">
-                                    <button class="btn btn-primary">
+                                    <button
+                                        @click="editBusinessCaseDetail"
+                                        class="btn btn-primary"
+                                    >
                                         Uložiť
                                     </button>
                                     <form method="dialog">
                                         <!-- if there is a button, it will close the modal -->
-                                        <button class="btn">Close</button>
+                                        <button
+                                            id="close-btn-edit-business-case"
+                                            class="btn"
+                                        >
+                                            Close
+                                        </button>
                                     </form>
                                 </div>
                             </div>
@@ -286,7 +326,7 @@
                     <div class="mt-4 items-center flex justify-between">
                         <button
                             class="btn btn-primary btn-sm gap-1 px-2"
-                            @click="saveNote"
+                            @click="onEditNote"
                         >
                             Uložiť
                         </button>
@@ -309,7 +349,10 @@
                         />
                     </div>
                     <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-primary btn-sm gap-1 px-2">
+                        <button
+                            @click="onAddNote"
+                            class="btn btn-primary btn-sm gap-1 px-2"
+                        >
                             Uložiť
                         </button>
                         <button
@@ -323,31 +366,50 @@
 
                 <!-- Default note display -->
                 <div v-else class="swap-note">
-                    <div class="mt-4 flex items-center justify-between w-full">
-                        <p class="text-gray-500">Martin Uhrin</p>
-                        <p class="text-sm text-gray-500 text-end">
-                            17.02.2024 11:40
-                        </p>
-                        <button
-                            class="btn btn-ghost btn-sm gap-1 px-2"
-                            @click="editNote"
+                    <div class="max-h-[300px] overflow-y-scroll">
+                        <div
+                            class="flex flex-col"
+                            v-for="note in notes"
+                            :key="note.id"
                         >
-                            <Icon
-                                icon="tabler:edit"
-                                class="text-primary h-4 w-4"
-                            />
-                        </button>
+                            <div
+                                class="mt-4 flex items-center justify-between w-full"
+                            >
+                                <p class="text-gray-500 capitalize">
+                                    {{ note.agencyName }}
+                                </p>
+                                <p class="text-sm text-gray-500 text-end">
+                                    {{
+                                        dayjs(note.created_at).format(
+                                            'DD.MM.YYYY, HH:mm',
+                                        )
+                                    }}
+                                </p>
+                                <button
+                                    class="btn btn-ghost btn-sm gap-1 px-2"
+                                    @click="editNote(note.id, note.text ?? '')"
+                                >
+                                    <Icon
+                                        icon="tabler:edit"
+                                        class="text-primary h-4 w-4"
+                                    />
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <p>{{ note.text }}</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mt-4">
-                        <p>{{ noteText }}</p>
-                    </div>
-                    <div class="mt-4 items-center flex justify-between">
-                        <button class="btn btn-ghost btn-sm gap-1 px-2">
+
+                    <div
+                        class="mt-4 items-center flex justify-center text-[#7367F0]"
+                    >
+                        <!-- <button class="btn btn-ghost btn-sm gap-1 px-2">
                             <Icon
                                 icon="tabler:arrow-back-up"
                                 class="h-4 w-4"
                             />Zobraziť predošlú
-                        </button>
+                        </button> -->
                         <button
                             class="btn btn-ghost btn-sm gap-1 px-2"
                             @click="createNewNote"
@@ -362,19 +424,127 @@
     </div>
 </template>
 
-<script setup>
-import {ref} from 'vue';
+<script setup lang="ts">
+import {ref, defineProps, defineEmits} from 'vue';
+import type {BusinessCaseNote} from '~/types/client/business-cases';
+import dayjs from 'dayjs';
 
+const {status, bcId, email, phone, fullName} = defineProps<{
+    bcId: string;
+    title: string;
+    fullName: string;
+    email: string;
+    phone: string;
+    status: string;
+    notes: BusinessCaseNote[];
+}>();
+
+const selectedStatus = ref(status ?? 'in_progress');
+const allStatuses = ref<string[]>([
+    'in_progress',
+    'reservation',
+    'paid',
+    'ended',
+    'closed',
+]);
+
+const getBusinessCaseStatusLabel = (status: string) => {
+    switch (status) {
+        case 'in_progress':
+            return 'Rozpracované';
+        case 'reservation':
+            return 'Rezervácia';
+        case 'paid':
+            return 'Zaplatené';
+        case 'ended':
+            return 'Ukončené';
+        case 'closed':
+            return 'Uzavreté';
+        default:
+            return '';
+    }
+};
+
+const changeBusinessCaseStatus = async (status: string) => {
+    await $fetch(`/api/business-cases`, {
+        method: 'PUT',
+        body: {
+            id: bcId,
+            status,
+        },
+    });
+};
+
+const onCloseEditBusinessCaseModal = () => {
+    document.getElementById('close-btn-edit-business-case')?.click();
+};
+
+const editBusinessCaseDetail = async () => {
+    const payload = {
+        name: firstNameEdit.value,
+        surname: lastNameEdit.value,
+        email: emailEdit.value,
+        phone_number: phoneEdit.value,
+    };
+    const response = await $fetch(`/api/business-cases`, {
+        method: 'PUT',
+        body: {
+            id: bcId,
+            ...payload,
+        },
+    });
+
+    if (response === 'success') {
+        onCloseEditBusinessCaseModal();
+        emits('add-new-business-case-note-success');
+    }
+};
+
+const emits = defineEmits<{
+    (e: 'add-new-business-case-note-success'): void;
+}>();
+
+const addNewBusinessCaseNote = async (text: string) => {
+    return await $fetch(`/api/business-case-notes`, {
+        method: 'POST',
+        body: {
+            text,
+            bcId,
+        },
+    });
+};
+const updateNewBusinessCaseNote = async () => {
+    if (selectedNoteId.value && noteText.value) {
+        return await $fetch(`/api/business-case-notes`, {
+            method: 'PUT',
+            body: {
+                text: noteText.value,
+                id: selectedNoteId.value,
+            },
+        });
+    }
+    return 'Error while update the note';
+};
+
+const onStatusChange = (event: Event) => {
+    const target = event.target as HTMLSelectElement;
+    changeBusinessCaseStatus(target.value as string);
+};
 // States to manage the note modes and note texts
+const selectedNoteId = ref<number>();
 const editNoteMode = ref(false);
 const newNoteMode = ref(false);
-const noteText = ref(
-    "Some quick example text to build on the card title and make up the bulk of the card's content.",
-);
+const noteText = ref('');
 const newNoteText = ref('');
+const emailEdit = ref(email ?? '');
+const phoneEdit = ref(phone ?? '');
+const firstNameEdit = ref(fullName?.split(' ')?.[0] ?? '');
+const lastNameEdit = ref(fullName?.split(' ')?.[1] ?? '');
 
 // Function to handle editing an existing note
-const editNote = () => {
+const editNote = (noteId: number, currentText: string) => {
+    selectedNoteId.value = noteId;
+    noteText.value = currentText;
     editNoteMode.value = true;
     newNoteMode.value = false;
 };
@@ -388,6 +558,26 @@ const cancelEdit = () => {
 const createNewNote = () => {
     newNoteText.value = '';
     newNoteMode.value = true;
+    editNoteMode.value = false;
+};
+
+const onAddNote = async () => {
+    const res = await addNewBusinessCaseNote(newNoteText.value);
+    newNoteText.value = '';
+    newNoteMode.value = false;
+    editNoteMode.value = false;
+    if (res === 'success') {
+        emits('add-new-business-case-note-success');
+    }
+};
+
+const onEditNote = async () => {
+    const res = await updateNewBusinessCaseNote();
+    noteText.value = '';
+    if (res === 'success') {
+        emits('add-new-business-case-note-success');
+    }
+    newNoteMode.value = false;
     editNoteMode.value = false;
 };
 
