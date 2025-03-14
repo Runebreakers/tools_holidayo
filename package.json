@@ -24,11 +24,13 @@
         "dayjs": "1.11.13",
         "eslint-config-prettier": "9.1.0",
         "eslint-plugin-prettier": "5.2.1",
+        "flatpickr": "^4.6.13",
         "nouislider": "^15.8.1",
         "nuxt": "^3.12.3",
         "nuxt-svgo": "4.0.1",
         "supabase": "1.4.1",
         "vue": "latest",
+        "vue-flatpickr-component": "^11.0.5",
         "vue3-emoji-picker": "^1.1.8"
     },
     "devDependencies": {

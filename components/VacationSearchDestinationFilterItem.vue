@@ -104,7 +104,6 @@
             <div
                 v-for="(city, index) in cities"
                 v-if="isExpand"
-                :key="city"
                 class="flex flex-col gap-2"
             >
                 <label
