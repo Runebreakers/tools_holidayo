@@ -762,9 +762,287 @@
 
                     <!-- <BusinessCasesEmailLog /> -->
                     <dialog id="edit-bc-info-modal" class="modal">
-                        <div
-                            class="modal-box w-11/12 max-4xl text-center px-14 py-10"
-                        ></div>
+                        <div class="modal-box w-11/12 max-4xl px-14 py-10">
+                            <div class="space-y-3 text-sm font-normal">
+                                <!-- Activity type selection -->
+                                <div class="form-control w-full gap-4">
+                                    <div
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Destinácia alebo hotel
+                                        <input
+                                            v-model="destinationOrHotel"
+                                            class="input input-bordered"
+                                        />
+                                    </div>
+                                    <div
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Doprava
+                                        <div class="flex flex-row gap-4">
+                                            <div
+                                                v-for="transport in transportOptions"
+                                                :key="transport"
+                                                class="flex flex-row gap-2"
+                                            >
+                                                <input
+                                                    :checked="
+                                                        selectedTransport ===
+                                                        transport
+                                                    "
+                                                    v-model="selectedTransport"
+                                                    type="radio"
+                                                    :value="transport"
+                                                    :name="transport"
+                                                    class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
+                                                />
+                                                <div class="text-gray-500">
+                                                    {{
+                                                        getTransportTypeLabel(
+                                                            transport,
+                                                        )
+                                                    }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        v-if="selectedTransport === 'plane'"
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Letisko
+                                        <details class="dropdown">
+                                            <summary
+                                                class="input input-bordered flex items-center text-sm w-full"
+                                            >
+                                                {{ selectedAirport.join(',') }}
+                                            </summary>
+                                            <ul
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                            >
+                                                <li
+                                                    :class="[
+                                                        'mb-1 rounded-[6px]',
+                                                        selectedAirport.includes(
+                                                            airport,
+                                                        )
+                                                            ? 'bg-[#7367F0] text-white'
+                                                            : '',
+                                                    ]"
+                                                    @click="
+                                                        onClickAirport(airport)
+                                                    "
+                                                    v-for="airport in airportOptions"
+                                                    :key="airport"
+                                                >
+                                                    <a>{{ airport }}</a>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </div>
+                                    <div
+                                        v-if="selectedTransport === 'bus'"
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Napíšte preferované mesto odjazdu
+                                        <input
+                                            v-model="busStop"
+                                            class="input input-bordered"
+                                        />
+                                    </div>
+
+                                    <div class="flex flex-row gap-2">
+                                        <div
+                                            class="flex flex-row gap-2 flex-0.5"
+                                        >
+                                            <div
+                                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                                            >
+                                                Dospelí
+                                                <select
+                                                    v-model="adults"
+                                                    class="select select-bordered w-full"
+                                                >
+                                                    <option
+                                                        v-for="option in adultChildrenOptions"
+                                                        :key="option"
+                                                        :value="option"
+                                                    >
+                                                        {{ option }}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <div
+                                                class="flex flex-col gap-2 text-gray-500 w-[80px]"
+                                            >
+                                                Deti
+                                                <select
+                                                    v-model="children"
+                                                    class="select select-bordered w-full"
+                                                >
+                                                    <option
+                                                        v-for="option in adultChildrenOptions"
+                                                        :key="option"
+                                                        :value="option"
+                                                    >
+                                                        {{ option }}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="flex flex-col gap-2 text-gray-500 flex-1"
+                                        >
+                                            Veky detí
+                                            <input
+                                                v-model="childrenAge"
+                                                class="input input-bordered"
+                                                placeholder="Oddeľujte čiarkou (,)"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-row gap-2">
+                                        <div
+                                            class="flex flex-col gap-2 text-gray-500 flex-1"
+                                        >
+                                            Termíny a dĺžka (počet nocí)
+                                            <div class="flex flex-row gap-2">
+                                                <input
+                                                    v-model="startDate"
+                                                    type="date"
+                                                    class="input input-bordered flex-1"
+                                                />
+                                                <input
+                                                    v-model="endDate"
+                                                    type="date"
+                                                    class="input input-bordered flex-1"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-row gap-2">
+                                        <div
+                                            class="flex flex-col gap-2 text-gray-500 flex-1"
+                                        >
+                                            Počet nocí od:
+                                            <input
+                                                v-model="nightFrom"
+                                                class="input input-bordered"
+                                            />
+                                        </div>
+
+                                        <div
+                                            class="flex flex-col gap-2 text-gray-500 flex-1"
+                                        >
+                                            Počet nocí do:
+                                            <input
+                                                v-model="nightTo"
+                                                class="input input-bordered"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Maximálna celková cena
+                                        <input
+                                            class="input input-bordered"
+                                            v-model="maxiumTotalPrice"
+                                        />
+                                    </div>
+                                    <div
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Preferovaný typ izby
+                                        <details class="dropdown">
+                                            <summary
+                                                class="input input-bordered flex items-center text-sm w-full"
+                                            >
+                                                {{ selectedRoomType.join(',') }}
+                                            </summary>
+                                            <ul
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                            >
+                                                <li
+                                                    :class="[
+                                                        'mb-1 rounded-[6px]',
+                                                        selectedRoomType.includes(
+                                                            roomType,
+                                                        )
+                                                            ? 'bg-[#7367F0] text-white'
+                                                            : '',
+                                                    ]"
+                                                    @click="
+                                                        onClickRoomType(
+                                                            roomType,
+                                                        )
+                                                    "
+                                                    v-for="roomType in roomTypeOptions"
+                                                    :key="roomType"
+                                                >
+                                                    <a>{{ roomType }}</a>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </div>
+
+                                    <div
+                                        class="flex flex-col gap-2 text-gray-500"
+                                    >
+                                        Strava
+                                        <details class="dropdown">
+                                            <summary
+                                                class="input input-bordered flex items-center text-sm w-full"
+                                            >
+                                                {{
+                                                    selectedMealTypes.join(',')
+                                                }}
+                                            </summary>
+                                            <ul
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                            >
+                                                <li
+                                                    :class="[
+                                                        'mb-1 rounded-[6px]',
+                                                        selectedMealTypes.includes(
+                                                            meal,
+                                                        )
+                                                            ? 'bg-[#7367F0] text-white'
+                                                            : '',
+                                                    ]"
+                                                    @click="
+                                                        onClickMealType(meal)
+                                                    "
+                                                    v-for="meal in dietOptions"
+                                                    :key="meal"
+                                                >
+                                                    <a>{{ meal }}</a>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </div>
+                                </div>
+                                <div class="modal-action pt-4">
+                                    <button
+                                        @click="onUpdate"
+                                        class="btn btn-primary"
+                                    >
+                                        Uložiť
+                                    </button>
+                                    <form method="dialog">
+                                        <button
+                                            @click="closeEditModal"
+                                            class="btn"
+                                        >
+                                            Close
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </dialog>
                 </div>
             </div>
@@ -772,6 +1050,7 @@
     </div>
 </template>
 <script lang="ts" setup>
+import {toast} from '@steveyuowo/vue-hot-toast';
 import {onMounted} from 'vue';
 import {transportTypeMapping} from '~/types/client/business-cases';
 const slug = useRoute().params.slug;
@@ -779,6 +1058,96 @@ const businessCaseDetail = ref();
 const tailoredVacationSubmisionDetails = ref();
 const businessCaseNotes = ref();
 const selectedTab = ref<'detail' | 'attatchment'>('detail');
+const transportOptions = ['plane', 'bus', 'car', 'train'];
+const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+const getTransportTypeLabel = (transport: string) => {
+    switch (transport) {
+        case 'plane':
+            return 'Letecká';
+        case 'bus':
+            return 'Autobusová';
+        case 'car':
+            return 'Vlastná';
+        case 'train':
+            return 'Vlaková';
+        default:
+            return '';
+    }
+};
+const dietOptions = [
+    'Nezáleží',
+    'Bez stravy',
+    'Raňajky',
+    'Obed',
+    'Večera',
+    'Polpenzia',
+    'Polpenzia s nápojmi',
+    'Plná penzia',
+    'Plná penzia s nápojmi',
+    'Light all inclusive',
+    'All inclusive',
+    'All inclusive premium',
+    'Ultra all inclusive',
+];
+const roomTypeOptions = [
+    'Nezáleží',
+    'Štandardná izba',
+    'Izba s výhľadom na more',
+    'Rodinná izba',
+    'Apartmán',
+    'Vila',
+    'Suita',
+];
+const airportOptions = [
+    'Bratislava',
+    'Košice',
+    'Poprad',
+    'Piešťany',
+    'Sliač',
+    'Žilina',
+    'Viedeň',
+    'Ostrava',
+    'Brno',
+    'Budapešť',
+    'Katovice',
+    'Krakov',
+    'Debrecín',
+    'Mníchov',
+    'Pardubice',
+    'Praha',
+    'Varšava',
+    'Řešov',
+];
+const onClickAirport = (airport: string) => {
+    const isIncluded = selectedAirport.value.includes(airport);
+    if (isIncluded) {
+        selectedAirport.value = selectedAirport.value.filter(
+            v => v !== airport,
+        );
+    } else {
+        selectedAirport.value.push(airport);
+    }
+};
+
+const onClickMealType = (meal: string) => {
+    const isIncluded = selectedMealTypes.value.includes(meal);
+    if (isIncluded) {
+        selectedMealTypes.value = selectedMealTypes.value.filter(
+            v => v !== meal,
+        );
+    } else {
+        selectedMealTypes.value.push(meal);
+    }
+};
+
+const onClickRoomType = (room: string) => {
+    const isIncluded = selectedRoomType.value.includes(room);
+    if (isIncluded) {
+        selectedRoomType.value = selectedRoomType.value.filter(v => v !== room);
+    } else {
+        selectedRoomType.value.push(room);
+    }
+};
 
 const openEditModal = () => {
     const modal = document.getElementById('edit-bc-info-modal');
@@ -802,6 +1171,115 @@ const fetchBusinessCaseDetail = async () => {
     }
     if (response.businessCaseNotes.length > 0) {
         businessCaseNotes.value = response.businessCaseNotes;
+    }
+    destinationOrHotel.value = businessCaseDetail.value.city ?? '';
+
+    if (tailoredVacationSubmisionDetails.value) {
+        const vacationSubmission = tailoredVacationSubmisionDetails.value;
+
+        selectedTransport.value = vacationSubmission.transport ?? '';
+        selectedAirport.value = vacationSubmission.airport?.split(',') ?? [];
+        selectedMealTypes.value = vacationSubmission.meal?.split(',') ?? [];
+        selectedRoomType.value = vacationSubmission.room?.split(',') ?? [];
+        maxiumTotalPrice.value = vacationSubmission.max_price ?? '';
+        busStop.value = vacationSubmission.bus_stop ?? '';
+        startDate.value =
+            parseDateRange(vacationSubmission.dates ?? '')[0]
+                ?.replaceAll('.', '-')
+                ?.split('-')
+                ?.reverse()
+                ?.join('-') ?? '';
+
+        endDate.value =
+            parseDateRange(vacationSubmission.dates ?? '')[1]
+                ?.replaceAll('.', '-')
+                ?.split('-')
+                ?.reverse()
+                ?.join('-') ?? '';
+        nightFrom.value = parseDateRange(vacationSubmission.dates ?? '')[2];
+        nightTo.value = parseDateRange(vacationSubmission.dates ?? '')[3];
+        adults.value =
+            parseString(vacationSubmission.travelers ?? '')[0] ?? '1';
+        children.value =
+            parseString(vacationSubmission.travelers ?? '')[1] ?? '1';
+        childrenAge.value =
+            parseString(vacationSubmission.travelers ?? '')[2] ?? '';
+    }
+};
+
+const destinationOrHotel = ref<string>('');
+const selectedTransport = ref<string>(transportOptions[0]);
+const selectedAirport = ref<string[]>([]);
+const selectedMealTypes = ref<string[]>([]);
+const selectedRoomType = ref<string[]>([]);
+const maxiumTotalPrice = ref<string>('');
+const startDate = ref<string>('');
+const endDate = ref<string>('');
+const nightFrom = ref<string>('');
+const nightTo = ref<string>('');
+const adults = ref<string>('1');
+const children = ref<string>('1');
+const childrenAge = ref<string>('');
+const busStop = ref<string>('');
+
+const parseDateRange = (
+    dateRange: string,
+): [string, string, string, string] => {
+    if (dateRange.includes(',')) {
+        const [dates, nights] = dateRange.split(', ');
+        const [startDate, endDate] = dates.split(' - ');
+        const [nightFrom, nightTo] = nights.split(' ')[0].split('-');
+        return [startDate, endDate, nightFrom, nightTo];
+    }
+    const [startDate, endDate] = dateRange.split(' - ');
+    return [startDate, endDate, '0', '0'];
+};
+
+const parseString = (input: string): string[] => {
+    if (input.includes('(') && input.includes(')')) {
+        const regex = /(\d+)\+(\d+)\s\((.*)\)/;
+        const match = input.match(regex);
+        if (match) {
+            return [match[1], match[2], match[3]];
+        }
+    }
+    return input.split('+');
+};
+
+const formatDate = (date: string) => {
+    return date.split('-').reverse().join('.');
+};
+
+const onUpdate = async () => {
+    try {
+        if (tailoredVacationSubmisionDetails.value) {
+            const vacationSubmissionId =
+                tailoredVacationSubmisionDetails.value.id ?? 0;
+            console.log(vacationSubmissionId);
+            const tailoredVacationsSubmissionPayload = {
+                transport: selectedTransport.value,
+                destination: destinationOrHotel.value,
+                airport: selectedAirport.value.join(', '),
+                bus_stop: busStop.value,
+                room: selectedRoomType.value.join(', '),
+                meal: selectedMealTypes.value.join(', '),
+                max_price: maxiumTotalPrice.value,
+                dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+                travelers: `${adults.value}+${children.value}${childrenAge.value ? ` (${childrenAge.value})` : ''}`,
+            };
+            await $fetch(`/api/tailored-vacations-submission`, {
+                method: 'PUT',
+                body: {
+                    id: vacationSubmissionId,
+                    ...tailoredVacationsSubmissionPayload,
+                },
+            });
+            toast.success('Business case updated successfully');
+            closeEditModal();
+            await fetchBusinessCaseDetail();
+        }
+    } catch {
+        toast.error('Error updating business case');
     }
 };
 

@@ -536,7 +536,7 @@ const onUpdate = async () => {
                 transport: selectedTransport.value,
                 destination: destinationOrHotel.value,
                 airport: selectedAirport.value.join(', '),
-                bus_top: busStop.value,
+                bus_stop: busStop.value,
                 room: selectedRoomType.value.join(', '),
                 meal: selectedMealTypes.value.join(', '),
                 max_price: maxiumTotalPrice.value,
@@ -567,7 +567,7 @@ const onCreate = async () => {
         transport: selectedTransport.value,
         destination: destinationOrHotel.value,
         airport: selectedAirport.value.join(', '),
-        bus_top: busStop.value,
+        bus_stop: busStop.value,
         room: selectedRoomType.value.join(', '),
         meal: selectedMealTypes.value.join(', '),
         max_price: maxiumTotalPrice.value,
@@ -687,15 +687,18 @@ watch(
                 maxiumTotalPrice.value = vacationSubmission.max_price ?? '';
                 note.value = vacationSubmission.message ?? '';
                 busStop.value = vacationSubmission.bus_stop ?? '';
-                // 01.05.2025 - 31.05.2025, 8-11 nocí
                 startDate.value =
-                    parseDateRange(
-                        vacationSubmission.dates ?? '',
-                    )[0]?.replaceAll('.', '-') ?? '';
+                    parseDateRange(vacationSubmission.dates ?? '')[0]
+                        ?.replaceAll('.', '-')
+                        ?.split('-')
+                        ?.reverse()
+                        ?.join('-') ?? '';
                 endDate.value =
-                    parseDateRange(
-                        vacationSubmission.dates ?? '',
-                    )[1]?.replaceAll('.', '-') ?? '';
+                    parseDateRange(vacationSubmission.dates ?? '')[1]
+                        ?.replaceAll('.', '-')
+                        ?.split('-')
+                        ?.reverse()
+                        ?.join('-') ?? '';
                 nightFrom.value = parseDateRange(
                     vacationSubmission.dates ?? '',
                 )[2];
@@ -716,10 +719,14 @@ watch(
 const parseDateRange = (
     dateRange: string,
 ): [string, string, string, string] => {
-    const [dates, nights] = dateRange.split(', ');
-    const [startDate, endDate] = dates.split(' - ');
-    const [nightFrom, nightTo] = nights.split(' ')[0].split('-');
-    return [startDate, endDate, nightFrom, nightTo];
+    if (dateRange.includes(',')) {
+        const [dates, nights] = dateRange.split(', ');
+        const [startDate, endDate] = dates.split(' - ');
+        const [nightFrom, nightTo] = nights.split(' ')[0].split('-');
+        return [startDate, endDate, nightFrom, nightTo];
+    }
+    const [startDate, endDate] = dateRange.split(' - ');
+    return [startDate, endDate, '0', '0'];
 };
 
 const parseString = (input: string): string[] => {

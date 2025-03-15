@@ -48,7 +48,7 @@ export default defineEventHandler(async event => {
                 transport: payload.transport,
                 destination: payload.destination,
                 airport: payload.airport,
-                bus_stop: payload.bus_top,
+                bus_stop: payload.bus_stop,
                 min_stars: payload.min_stars,
                 room: payload.room,
                 meal: payload.meal,
