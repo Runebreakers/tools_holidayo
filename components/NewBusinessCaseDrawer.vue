@@ -10,7 +10,7 @@
         <div class="drawer-side">
             <label
                 for="my-drawer"
-                @click="resetForm"
+                @click="emit('bc-modal-close')"
                 class="drawer-overlay"
             ></label>
             <ul
@@ -668,7 +668,6 @@ const email = ref<string>('');
 const phone = ref<string>('');
 const busStop = ref<string>('');
 const resetForm = () => {
-    emit('bc-modal-close');
     destinationOrHotel.value = '';
     selectedTransport.value = transportOptions[0];
     selectedAirport.value = [];
