@@ -79,6 +79,27 @@ export interface BusinessCaseEvent {
     agencyName: string;
 }
 
+export interface TailoredVacationsSubmission {
+    airport: string | null;
+    bus_stop: string | null;
+    business_case_id: number | null;
+    created_at: string;
+    dates: string | null;
+    destination: string | null;
+    email: string | null;
+    full_name: string | null;
+    id: number;
+    max_price: string | null;
+    meal: string | null;
+    message: string | null;
+    min_stars: number | null;
+    phone: string | null;
+    room: string | null;
+    sb_user_id: string | null;
+    transport: string | null;
+    travelers: string | null;
+}
+
 export interface BusinessCase {
     additional_note: string | null;
     city: string | null;
@@ -100,6 +121,7 @@ export interface BusinessCase {
     zip: number | null;
     businessCaseNotes: BusinessCaseNote[];
     businessCaseEvents: BusinessCaseEvent[];
+    tailoredVacationsSubmission: TailoredVacationsSubmission[];
     agency?: {
         id: string;
         first_name: string | null;

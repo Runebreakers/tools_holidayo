@@ -56,6 +56,8 @@
                 <!-- Add new button -->
                 <div>
                     <NewBusinessCaseDrawer
+                        :business-case="currentBusinessCase"
+                        @bc-modal-close="currentBusinessCase = null"
                         @create-business-case-success="fetchBusinessCases"
                     />
                 </div>
@@ -78,7 +80,6 @@
                     <!-- Iterate over orders -->
                     <tr
                         class="cursor-pointer"
-                        @click="onClickBC(businessCaseItem.id)"
                         v-for="businessCaseItem in businessCaseItems.filter(
                             item => {
                                 if (selectedStatus) {
@@ -191,7 +192,10 @@
                             }}</span>
                         </td>
                         <th>
-                            <button class="btn btn-ghost btn-sm px-2">
+                            <button
+                                @click="onEditBC(businessCaseItem)"
+                                class="btn btn-ghost btn-sm px-2"
+                            >
                                 <Icon
                                     icon="tabler:dots-vertical"
                                     class="w-5 h-5"
@@ -261,12 +265,18 @@ const allAgencies = ref<
     }[]
 >([]);
 const selectedFilterAgencyId = ref<string>('');
+const currentBusinessCase = ref<BusinessCase | null>(null);
 
 const getLatestBusinessCaseNote = (item: BusinessCase) => {
     if (item.businessCaseEvents.length > 0) {
         return item.businessCaseEvents[item.businessCaseEvents.length - 1].text;
     }
     return '';
+};
+
+const onEditBC = (businessCase: BusinessCase) => {
+    currentBusinessCase.value = businessCase;
+    document.getElementById('my-drawer')?.click();
 };
 
 const fetchBusinessCases = async () => {

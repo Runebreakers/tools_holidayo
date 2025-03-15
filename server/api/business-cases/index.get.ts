@@ -18,7 +18,14 @@ export default defineEventHandler(async event => {
 
     let supaQuery = supabase
         .from('BUSINESS_CASES')
-        .select('*, BUSINESS_CASES_EVENTS (*)', {count: 'exact'})
+        .select(
+            `
+            *,
+            BUSINESS_CASES_EVENTS (*),
+            TAILORED_VACATIONS_SUBMISSION (*)
+          `,
+            {count: 'exact'},
+        )
         .order(sortBy, {ascending: order === 'asc'});
     // Apply full-text search if 'search' is provided
     if (search.trim() !== '') {

@@ -421,7 +421,9 @@
 
                     <div class="flex flex-row gap-3">
                         <button
-                            @click="onCreate"
+                            @click="
+                                props.businessCase ? onUpdate() : onCreate()
+                            "
                             class="btn btn-primary inline-block"
                         >
                             Vytvoriť
@@ -441,10 +443,13 @@
 
 <script setup lang="ts">
 import {toast} from '@steveyuowo/vue-hot-toast';
-import {defineEmits} from 'vue';
+import {defineEmits, defineProps, watch} from 'vue';
+import type {BusinessCase} from '~/types/client/business-cases';
+
+const props = defineProps<{businessCase?: BusinessCase}>();
 
 const emit = defineEmits<{
-    (e: 'create-business-case-success'): void;
+    (e: 'create-business-case-success' | 'bc-modal-close'): void;
 }>();
 
 // Helpers
@@ -503,9 +508,57 @@ const onClickRoomType = (room: string) => {
 
 const closeModal = () => {
     document.getElementById('my-drawer')?.click();
+    emit('bc-modal-close');
 };
 
 // API calls
+const onUpdate = async () => {
+    const payload = {
+        name: firstName.value,
+        surname: lastName.value,
+        email: email.value,
+        phone_number: phone.value,
+    };
+    try {
+        await $fetch(`/api/business-cases`, {
+            method: 'PUT',
+            body: {
+                id: props.businessCase?.id ?? 0,
+                ...payload,
+            },
+        });
+
+        if (props.businessCase?.tailoredVacationsSubmission?.length) {
+            const vacationSubmissionId =
+                props.businessCase?.tailoredVacationsSubmission[0]?.id ?? 0;
+            const tailoredVacationsSubmissionPayload = {
+                full_name: `${firstName.value} ${lastName.value}`,
+                transport: selectedTransport.value,
+                destination: destinationOrHotel.value,
+                airport: selectedAirport.value.join(', '),
+                bus_top: busStop.value,
+                room: selectedRoomType.value.join(', '),
+                meal: selectedMealTypes.value.join(', '),
+                max_price: maxiumTotalPrice.value,
+                dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+                travelers: `${adults.value}+${children.value}${childrenAge.value ? ` (${childrenAge.value})` : ''}`,
+                message: note.value,
+                min_stars: selectedStar.value,
+                business_case_id: props.businessCase?.id,
+            };
+            await $fetch(`/api/tailored-vacations-submission`, {
+                method: 'PUT',
+                body: {
+                    id: vacationSubmissionId,
+                    ...tailoredVacationsSubmissionPayload,
+                },
+            });
+        }
+    } catch {
+        toast.error('Error updating business case');
+    }
+};
+
 const onCreate = async () => {
     const payload = {
         full_name: `${firstName.value} ${lastName.value}`,
@@ -610,4 +663,73 @@ const lastName = ref<string>('');
 const email = ref<string>('');
 const phone = ref<string>('');
 const busStop = ref<string>('');
+
+watch(
+    () => props.businessCase,
+    newBusinessCase => {
+        if (newBusinessCase) {
+            destinationOrHotel.value = newBusinessCase.city ?? '';
+            email.value = newBusinessCase.email ?? '';
+            phone.value = newBusinessCase.phone_number ?? '';
+            firstName.value = newBusinessCase.name ?? '';
+            lastName.value = newBusinessCase.surname ?? '';
+            if (newBusinessCase.tailoredVacationsSubmission.length > 0) {
+                const vacationSubmission =
+                    newBusinessCase.tailoredVacationsSubmission[0];
+                selectedTransport.value = vacationSubmission.transport ?? '';
+                selectedAirport.value =
+                    vacationSubmission.airport?.split(',') ?? [];
+                selectedMealTypes.value =
+                    vacationSubmission.meal?.split(',') ?? [];
+                selectedRoomType.value =
+                    vacationSubmission.room?.split(',') ?? [];
+                selectedStar.value = vacationSubmission.min_stars ?? 0;
+                maxiumTotalPrice.value = vacationSubmission.max_price ?? '';
+                note.value = vacationSubmission.message ?? '';
+                busStop.value = vacationSubmission.bus_stop ?? '';
+                // 01.05.2025 - 31.05.2025, 8-11 nocí
+                startDate.value =
+                    parseDateRange(
+                        vacationSubmission.dates ?? '',
+                    )[0]?.replaceAll('.', '-') ?? '';
+                endDate.value =
+                    parseDateRange(
+                        vacationSubmission.dates ?? '',
+                    )[1]?.replaceAll('.', '-') ?? '';
+                nightFrom.value = parseDateRange(
+                    vacationSubmission.dates ?? '',
+                )[2];
+                nightTo.value = parseDateRange(
+                    vacationSubmission.dates ?? '',
+                )[3];
+                adults.value =
+                    parseString(vacationSubmission.travelers ?? '')[0] ?? '1';
+                children.value =
+                    parseString(vacationSubmission.travelers ?? '')[1] ?? '1';
+                childrenAge.value =
+                    parseString(vacationSubmission.travelers ?? '')[2] ?? '';
+            }
+        }
+    },
+    {deep: true, immediate: true},
+);
+const parseDateRange = (
+    dateRange: string,
+): [string, string, string, string] => {
+    const [dates, nights] = dateRange.split(', ');
+    const [startDate, endDate] = dates.split(' - ');
+    const [nightFrom, nightTo] = nights.split(' ')[0].split('-');
+    return [startDate, endDate, nightFrom, nightTo];
+};
+
+const parseString = (input: string): string[] => {
+    if (input.includes('(') && input.includes(')')) {
+        const regex = /(\d+)\+(\d+)\s\((.*)\)/;
+        const match = input.match(regex);
+        if (match) {
+            return [match[1], match[2], match[3]];
+        }
+    }
+    return input.split('+');
+};
 </script>
