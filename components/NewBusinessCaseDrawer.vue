@@ -8,7 +8,11 @@
             </label>
         </div>
         <div class="drawer-side">
-            <label for="my-drawer" class="drawer-overlay"></label>
+            <label
+                for="my-drawer"
+                @click="resetForm"
+                class="drawer-overlay"
+            ></label>
             <ul
                 class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
             >
@@ -664,6 +668,7 @@ const email = ref<string>('');
 const phone = ref<string>('');
 const busStop = ref<string>('');
 const resetForm = () => {
+    emit('bc-modal-close');
     destinationOrHotel.value = '';
     selectedTransport.value = transportOptions[0];
     selectedAirport.value = [];
