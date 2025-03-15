@@ -56,6 +56,7 @@ export default defineEventHandler(async event => {
         result.push({
             ...item,
             businessCaseEvents: item.BUSINESS_CASES_EVENTS,
+            tailoredVacationsSubmission: item.TAILORED_VACATIONS_SUBMISSION,
             ...(agency && {
                 agency: {
                     id: item.sb_agent_id,
