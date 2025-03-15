@@ -1,6 +1,6 @@
 <template>
     <div
-        class="relative space-y-6 shadow-sm justify-items-center overflow-hidden rounded-2xl border bg-white p-4 transition-shadow hover:shadow-lg sm:p-6"
+        class="relative space-y-6 shadow-sm justify-items-center overflow-hidden rounded-2xl border bg-white p-4 sm:p-6"
     >
         <div class="relative sm:pr-20 w-full">
             <button

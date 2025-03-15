@@ -21,12 +21,12 @@
 
         <!-- Carousel Navigation Arrows -->
         <div
-            class="absolute top-1/2 left-3 right-3 flex justify-between transform -translate-y-1/2"
+            class="absolute top-1/2 left-0 right-0 flex justify-between transform -translate-y-1/2"
         >
             <!-- Left Arrow -->
-            <button class="btn btn-circle" @click="moveToPrev">❮</button>
+            <button class="btn btn-circle btn-sm" @click="moveToPrev">❮</button>
             <!-- Right Arrow -->
-            <button class="btn btn-circle" @click="moveToNext">❯</button>
+            <button class="btn btn-circle btn-sm" @click="moveToNext">❯</button>
         </div>
     </div>
 </template>
@@ -36,13 +36,13 @@ import {ref} from 'vue';
 
 // Define the images in the carousel
 const images = [
-    'https://img.daisyui.com/images/stock/photo-1559703248-dcaaec9fab78.webp',
-    'https://img.daisyui.com/images/stock/photo-1565098772267-60af42b81ef2.webp',
-    'https://img.daisyui.com/images/stock/photo-1572635148818-ef6fd45eb394.webp',
-    'https://img.daisyui.com/images/stock/photo-1494253109108-2e30c049369b.webp',
-    'https://img.daisyui.com/images/stock/photo-1550258987-190a2d41a8ba.webp',
-    'https://img.daisyui.com/images/stock/photo-1559181567-c3190ca9959b.webp',
-    'https://img.daisyui.com/images/stock/photo-1601004890684-d8cbf643f5f2.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-1a5c139d-9acb-46ab-94e4-64ecb260d2e3-118.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-ab49fe6b-02fa-4814-b64e-d9c6435168eb-119.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-77e5afc4-1b33-4bf9-b68e-f04daa4cb652-353.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-73072bf5-1f13-42ae-b674-4d0e2e6fc6b0-1603.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-178155bf-90e6-4c11-8271-684bab3628cb-1605.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-19058a2a-2b36-412b-98e7-57e735ab00e4-2457.webp',
+    'https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/thumbnail-ced79d76-7255-48cb-9bbb-3b473f759450-2450.webp',
 ];
 
 // Reactive variable to track the current index of the carousel
