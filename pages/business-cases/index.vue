@@ -79,7 +79,6 @@
                 <tbody>
                     <!-- Iterate over orders -->
                     <tr
-                        class="cursor-pointer"
                         v-for="businessCaseItem in businessCaseItems.filter(
                             item => {
                                 if (selectedStatus) {
@@ -91,13 +90,20 @@
                         :key="businessCaseItem.id"
                     >
                         <td class="justify-center items-center">
-                            <span class="text-gray-500"
-                                >#{{ businessCaseItem.id }}</span
+                            <NuxtLink
+                                :to="`/business-cases/${businessCaseItem.id}`"
+                            >
+                                <span class="text-gray-500"
+                                    >#{{ businessCaseItem.id }}</span
+                                ></NuxtLink
                             >
                         </td>
                         <td>
-                            <div class="flex items-center gap-3">
-                                <!-- <div class="avatar">
+                            <NuxtLink
+                                :to="`/business-cases/${businessCaseItem.id}`"
+                            >
+                                <div class="flex items-center gap-3">
+                                    <!-- <div class="avatar">
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
                                             :src="'https://avatar.iran.liara.run/public/37'"
@@ -105,57 +111,67 @@
                                         />
                                     </div>
                                 </div> -->
-                                <div>
-                                    <div class="font-semibold">
-                                        {{ businessCaseItem.name }}
-                                        {{ businessCaseItem.surname }}
-                                    </div>
-                                    <div class="text-sm opacity-50">
-                                        {{ businessCaseItem.email }}
-                                    </div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div
-                                class="rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block"
-                                :class="{
-                                    'text-green-500 bg-green-100':
-                                        businessCaseItem.status ===
-                                            'in_progress' ||
-                                        businessCaseItem.status ===
-                                            'reservation',
-                                    'text-gray-500 bg-gray-100':
-                                        businessCaseItem.status === 'ended' ||
-                                        businessCaseItem.status === 'closed',
-                                    'text-orange-500 bg-orange-100':
-                                        businessCaseItem.status === 'paid',
-                                }"
-                            >
-                                {{
-                                    businessCaseStatusMapping[
-                                        businessCaseItem.status
-                                    ].title
-                                }}
-                            </div>
-                        </td>
-                        <td>
-                            <div
-                                v-if="businessCaseItem.agency !== null"
-                                class="flex items-center gap-2"
-                            >
-                                <div class="avatar">
-                                    <div
-                                        class="mask mask-squircle h-[38px] w-[38px]"
-                                    >
-                                        <img
-                                            :src="'https://avatar.iran.liara.run/public/37'"
-                                            alt="Avatar"
-                                        />
+                                    <div>
+                                        <div class="font-semibold">
+                                            {{ businessCaseItem.name }}
+                                            {{ businessCaseItem.surname }}
+                                        </div>
+                                        <div class="text-sm opacity-50">
+                                            {{ businessCaseItem.email }}
+                                        </div>
                                     </div>
                                 </div>
-                                <div>
-                                    <!-- <div
+                            </NuxtLink>
+                        </td>
+                        <td>
+                            <NuxtLink
+                                :to="`/business-cases/${businessCaseItem.id}`"
+                            >
+                                <div
+                                    class="rounded-[6px] py-[4px] px-[6px] justify-center items-center text-sm inline-block"
+                                    :class="{
+                                        'text-green-500 bg-green-100':
+                                            businessCaseItem.status ===
+                                                'in_progress' ||
+                                            businessCaseItem.status ===
+                                                'reservation',
+                                        'text-gray-500 bg-gray-100':
+                                            businessCaseItem.status ===
+                                                'ended' ||
+                                            businessCaseItem.status ===
+                                                'closed',
+                                        'text-orange-500 bg-orange-100':
+                                            businessCaseItem.status === 'paid',
+                                    }"
+                                >
+                                    {{
+                                        businessCaseStatusMapping[
+                                            businessCaseItem.status
+                                        ].title
+                                    }}
+                                </div>
+                            </NuxtLink>
+                        </td>
+                        <td>
+                            <NuxtLink
+                                :to="`/business-cases/${businessCaseItem.id}`"
+                            >
+                                <div
+                                    v-if="businessCaseItem.agency !== null"
+                                    class="flex items-center gap-2"
+                                >
+                                    <div class="avatar">
+                                        <div
+                                            class="mask mask-squircle h-[38px] w-[38px]"
+                                        >
+                                            <img
+                                                :src="'https://avatar.iran.liara.run/public/37'"
+                                                alt="Avatar"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <!-- <div
                                         v-if="
                                             !!businessCaseItem.agency
                                                 ?.first_name &&
@@ -176,20 +192,26 @@
                                                 ?.last_name?.[1] ?? ''
                                         }}
                                     </div> -->
-                                    <div
-                                        class="font-semibold text-gray-500 uppercase"
-                                    >
-                                        {{
-                                            businessCaseItem.agency?.name ?? ''
-                                        }}
+                                        <div
+                                            class="font-semibold text-gray-500 uppercase"
+                                        >
+                                            {{
+                                                businessCaseItem.agency?.name ??
+                                                ''
+                                            }}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </NuxtLink>
                         </td>
                         <td>
-                            <span class="text-sm">{{
-                                getLatestBusinessCaseNote(businessCaseItem)
-                            }}</span>
+                            <NuxtLink
+                                :to="`/business-cases/${businessCaseItem.id}`"
+                            >
+                                <span class="text-sm">{{
+                                    getLatestBusinessCaseNote(businessCaseItem)
+                                }}</span>
+                            </NuxtLink>
                         </td>
                         <th>
                             <button
@@ -322,10 +344,6 @@ const prevPage = () => {
     if (page.value > 1) {
         page.value--;
     }
-};
-
-const onClickBC = (id: number) => {
-    window.location.replace(`/business-cases/${id}`);
 };
 
 const nextPage = () => {
