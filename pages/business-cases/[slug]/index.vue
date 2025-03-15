@@ -65,7 +65,9 @@
                                     >
                                         <span>Destinácia a Transport</span>
                                         <button
-                                            @click="openEditModal"
+                                            @click="
+                                                openEditModal('destination')
+                                            "
                                             class="btn btn-ghost btn-sm px-2"
                                         >
                                             <Icon
@@ -198,7 +200,7 @@
                                     >
                                         <span>Cestujúci</span>
                                         <button
-                                            @click="openEditModal"
+                                            @click="openEditModal('travelers')"
                                             class="btn btn-ghost btn-sm px-2"
                                         >
                                             <Icon
@@ -408,7 +410,7 @@
                                     >
                                         <span>Rozpočet a termíny</span>
                                         <button
-                                            @click="openEditModal"
+                                            @click="openEditModal('date')"
                                             class="btn btn-ghost btn-sm px-2"
                                         >
                                             <Icon
@@ -622,7 +624,7 @@
                                     >
                                         <span>Ubytovanie</span>
                                         <button
-                                            @click="openEditModal"
+                                            @click="openEditModal('room')"
                                             class="btn btn-ghost btn-sm px-2"
                                         >
                                             <Icon
@@ -767,6 +769,9 @@
                                 <!-- Activity type selection -->
                                 <div class="form-control w-full gap-4">
                                     <div
+                                        v-if="
+                                            selectUpdatedCard === 'destination'
+                                        "
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Destinácia alebo hotel
@@ -776,6 +781,9 @@
                                         />
                                     </div>
                                     <div
+                                        v-if="
+                                            selectUpdatedCard === 'destination'
+                                        "
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Doprava
@@ -807,7 +815,10 @@
                                         </div>
                                     </div>
                                     <div
-                                        v-if="selectedTransport === 'plane'"
+                                        v-if="
+                                            selectedTransport === 'plane' &&
+                                            selectUpdatedCard === 'destination'
+                                        "
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Letisko
@@ -841,7 +852,10 @@
                                         </details>
                                     </div>
                                     <div
-                                        v-if="selectedTransport === 'bus'"
+                                        v-if="
+                                            selectedTransport === 'bus' &&
+                                            selectUpdatedCard === 'destination'
+                                        "
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Napíšte preferované mesto odjazdu
@@ -851,7 +865,10 @@
                                         />
                                     </div>
 
-                                    <div class="flex flex-row gap-2">
+                                    <div
+                                        v-if="selectUpdatedCard === 'travelers'"
+                                        class="flex flex-row gap-2"
+                                    >
                                         <div
                                             class="flex flex-row gap-2 flex-0.5"
                                         >
@@ -903,7 +920,10 @@
                                             />
                                         </div>
                                     </div>
-                                    <div class="flex flex-row gap-2">
+                                    <div
+                                        class="flex flex-row gap-2"
+                                        v-if="selectUpdatedCard === 'date'"
+                                    >
                                         <div
                                             class="flex flex-col gap-2 text-gray-500 flex-1"
                                         >
@@ -923,7 +943,10 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex flex-row gap-2">
+                                    <div
+                                        v-if="selectUpdatedCard === 'date'"
+                                        class="flex flex-row gap-2"
+                                    >
                                         <div
                                             class="flex flex-col gap-2 text-gray-500 flex-1"
                                         >
@@ -945,6 +968,7 @@
                                         </div>
                                     </div>
                                     <div
+                                        v-if="selectUpdatedCard === 'date'"
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Maximálna celková cena
@@ -954,6 +978,7 @@
                                         />
                                     </div>
                                     <div
+                                        v-if="selectUpdatedCard === 'room'"
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Preferovaný typ izby
@@ -990,6 +1015,7 @@
                                     </div>
 
                                     <div
+                                        v-if="selectUpdatedCard === 'room'"
                                         class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Strava
@@ -1149,7 +1175,8 @@ const onClickRoomType = (room: string) => {
     }
 };
 
-const openEditModal = () => {
+const openEditModal = (type: 'destination' | 'travelers' | 'date' | 'room') => {
+    selectUpdatedCard.value = type;
     const modal = document.getElementById('edit-bc-info-modal');
     modal?.showModal();
 };
@@ -1221,6 +1248,10 @@ const adults = ref<string>('1');
 const children = ref<string>('1');
 const childrenAge = ref<string>('');
 const busStop = ref<string>('');
+
+const selectUpdatedCard = ref<'destination' | 'travelers' | 'date' | 'room'>(
+    'destination',
+);
 
 const parseDateRange = (
     dateRange: string,
