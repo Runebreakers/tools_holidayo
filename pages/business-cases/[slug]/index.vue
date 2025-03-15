@@ -61,9 +61,18 @@
                             <div class="card bg-base-100 card-bordered">
                                 <div class="card-body gap-0">
                                     <div
-                                        class="text-md font-semibold text-gray-600 gap-0"
+                                        class="text-md font-semibold text-gray-600 gap-0 flex justify-between"
                                     >
-                                        Destinácia a Transport
+                                        <span>Destinácia a Transport</span>
+                                        <button
+                                            @click="openEditModal"
+                                            class="btn btn-ghost btn-sm px-2"
+                                        >
+                                            <Icon
+                                                icon="tabler:dots-vertical"
+                                                class="w-5 h-5"
+                                            />
+                                        </button>
                                     </div>
                                     <div class="mt-4 flex items-center gap-3">
                                         <div
@@ -185,9 +194,18 @@
                             <div class="card bg-base-100 card-bordered">
                                 <div class="card-body gap-0">
                                     <div
-                                        class="text-md font-semibold text-gray-600 gap-0"
+                                        class="text-md font-semibold text-gray-600 gap-0 flex justify-between"
                                     >
-                                        Cestujúci
+                                        <span>Cestujúci</span>
+                                        <button
+                                            @click="openEditModal"
+                                            class="btn btn-ghost btn-sm px-2"
+                                        >
+                                            <Icon
+                                                icon="tabler:dots-vertical"
+                                                class="w-5 h-5"
+                                            />
+                                        </button>
                                     </div>
                                     <div class="mt-4 flex items-center gap-3">
                                         <div
@@ -386,9 +404,18 @@
                             <div class="card bg-base-100 card-bordered">
                                 <div class="card-body gap-0">
                                     <div
-                                        class="text-md font-semibold text-gray-600 gap-0"
+                                        class="text-md font-semibold text-gray-600 gap-0 flex justify-between"
                                     >
-                                        Rozpočet a termíny
+                                        <span>Rozpočet a termíny</span>
+                                        <button
+                                            @click="openEditModal"
+                                            class="btn btn-ghost btn-sm px-2"
+                                        >
+                                            <Icon
+                                                icon="tabler:dots-vertical"
+                                                class="w-5 h-5"
+                                            />
+                                        </button>
                                     </div>
                                     <div class="mt-4 flex items-center gap-3">
                                         <div
@@ -591,9 +618,18 @@
                             <div class="card bg-base-100 card-bordered">
                                 <div class="card-body gap-0">
                                     <div
-                                        class="text-md font-semibold text-gray-600 gap-0"
+                                        class="text-md font-semibold text-gray-600 gap-0 flex justify-between"
                                     >
-                                        Ubytovanie
+                                        <span>Ubytovanie</span>
+                                        <button
+                                            @click="openEditModal"
+                                            class="btn btn-ghost btn-sm px-2"
+                                        >
+                                            <Icon
+                                                icon="tabler:dots-vertical"
+                                                class="w-5 h-5"
+                                            />
+                                        </button>
                                     </div>
                                     <div class="mt-4 flex items-center gap-3">
                                         <div
@@ -725,6 +761,11 @@
                     </template>
 
                     <!-- <BusinessCasesEmailLog /> -->
+                    <dialog id="edit-bc-info-modal" class="modal">
+                        <div
+                            class="modal-box w-11/12 max-4xl text-center px-14 py-10"
+                        ></div>
+                    </dialog>
                 </div>
             </div>
         </template>
@@ -738,6 +779,16 @@ const businessCaseDetail = ref();
 const tailoredVacationSubmisionDetails = ref();
 const businessCaseNotes = ref();
 const selectedTab = ref<'detail' | 'attatchment'>('detail');
+
+const openEditModal = () => {
+    const modal = document.getElementById('edit-bc-info-modal');
+    modal?.showModal();
+};
+
+const closeEditModal = () => {
+    const modal = document.getElementById('edit-bc-info-modal');
+    modal?.close();
+};
 
 // API calls
 const fetchBusinessCaseDetail = async () => {
