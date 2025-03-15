@@ -77,6 +77,8 @@
                 <tbody>
                     <!-- Iterate over orders -->
                     <tr
+                        class="cursor-pointer"
+                        @click="onClickBC(businessCaseItem.id)"
                         v-for="businessCaseItem in businessCaseItems.filter(
                             item => {
                                 if (selectedStatus) {
@@ -87,15 +89,11 @@
                         )"
                         :key="businessCaseItem.id"
                     >
-                        <NuxtLink
-                            :to="`/business-cases/${businessCaseItem.id}`"
-                        >
-                            <td class="justify-center items-center">
-                                <span class="text-gray-500"
-                                    >#{{ businessCaseItem.id }}</span
-                                >
-                            </td>
-                        </NuxtLink>
+                        <td class="justify-center items-center">
+                            <span class="text-gray-500"
+                                >#{{ businessCaseItem.id }}</span
+                            >
+                        </td>
                         <td>
                             <div class="flex items-center gap-3">
                                 <!-- <div class="avatar">
@@ -314,6 +312,10 @@ const prevPage = () => {
     if (page.value > 1) {
         page.value--;
     }
+};
+
+const onClickBC = (id: number) => {
+    window.location.replace(`/business-cases/${id}`);
 };
 
 const nextPage = () => {
