@@ -712,10 +712,34 @@ watch(
                 childrenAge.value =
                     parseString(vacationSubmission.travelers ?? '')[2] ?? '';
             }
+        } else {
+            resetForm();
         }
     },
     {deep: true, immediate: true},
 );
+const resetForm = () => {
+    destinationOrHotel.value = '';
+    selectedTransport.value = transportOptions[0];
+    selectedAirport.value = [];
+    selectedMealTypes.value = [];
+    selectedStar.value = 0;
+    selectedRoomType.value = [];
+    maxiumTotalPrice.value = '';
+    startDate.value = '';
+    endDate.value = '';
+    nightFrom.value = '';
+    nightTo.value = '';
+    adults.value = '1';
+    children.value = '1';
+    childrenAge.value = '';
+    note.value = '';
+    firstName.value = '';
+    lastName.value = '';
+    email.value = '';
+    phone.value = '';
+    busStop.value = '';
+};
 const parseDateRange = (
     dateRange: string,
 ): [string, string, string, string] => {
