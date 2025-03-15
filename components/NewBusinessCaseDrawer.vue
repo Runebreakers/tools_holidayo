@@ -1,5 +1,5 @@
 <template>
-    <div class="drawer z-30">
+    <div class="drawer drawer-end z-30">
         <input id="my-drawer" type="checkbox" class="drawer-toggle" />
         <div class="drawer-content">
             <!-- Page content here -->
