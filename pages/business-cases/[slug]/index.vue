@@ -21,8 +21,8 @@
                     <ul class="menu menu-horizontal bg-base-200 gap-3">
                         <li>
                             <button
-                                @click="selectedTab = 'detail'"
                                 :class="{active: selectedTab === 'detail'}"
+                                @click="selectedTab = 'detail'"
                             >
                                 Prehľad
                             </button>
@@ -39,8 +39,8 @@
                     </li> -->
                         <li>
                             <button
-                                @click="selectedTab = 'attatchment'"
                                 :class="{active: selectedTab === 'attatchment'}"
+                                @click="selectedTab = 'attatchment'"
                             >
                                 Prílohy
                             </button>
@@ -49,7 +49,7 @@
 
                     <template v-if="selectedTab === 'detail'">
                         <BusinessCasesActivitiesList
-                            :bcId="businessCaseDetail.id"
+                            :bc-id="businessCaseDetail.id"
                         />
 
                         <div
@@ -65,14 +65,14 @@
                                     >
                                         <span>Destinácia a Transport</span>
                                         <button
+                                            class="btn btn-ghost btn-sm px-2"
                                             @click="
                                                 openEditModal('destination')
                                             "
-                                            class="btn btn-ghost btn-sm px-2"
                                         >
                                             <Icon
-                                                icon="tabler:dots-vertical"
-                                                class="w-5 h-5"
+                                                icon="tabler:edit"
+                                                class="w-5 h-5 text-primary"
                                             />
                                         </button>
                                     </div>
@@ -177,16 +177,16 @@
                                                 <p
                                                     class="text-sm text-gray-500"
                                                 >
-                                                    Doprava
-                                                </p>
-                                                <span
-                                                    class="text-sm text-gray-400"
-                                                    >{{
+                                                {{
                                                         transportTypeMapping[
                                                             tailoredVacationSubmisionDetails
                                                                 .transport
                                                         ].text
-                                                    }}</span
+                                                    }}
+                                                </p>
+                                                <span
+                                                    class="text-sm text-gray-400"
+                                                    >{{ selectedAirport.join(',') }}</span
                                                 >
                                             </div>
                                         </div>
@@ -200,12 +200,12 @@
                                     >
                                         <span>Cestujúci</span>
                                         <button
-                                            @click="openEditModal('travelers')"
                                             class="btn btn-ghost btn-sm px-2"
+                                            @click="openEditModal('travelers')"
                                         >
                                             <Icon
-                                                icon="tabler:dots-vertical"
-                                                class="w-5 h-5"
+                                                icon="tabler:edit"
+                                                class="w-5 h-5 text-primary"
                                             />
                                         </button>
                                     </div>
@@ -410,12 +410,12 @@
                                     >
                                         <span>Rozpočet a termíny</span>
                                         <button
-                                            @click="openEditModal('date')"
                                             class="btn btn-ghost btn-sm px-2"
+                                            @click="openEditModal('date')"
                                         >
                                             <Icon
-                                                icon="tabler:dots-vertical"
-                                                class="w-5 h-5"
+                                                icon="tabler:edit"
+                                                class="w-5 h-5 text-primary"
                                             />
                                         </button>
                                     </div>
@@ -658,12 +658,12 @@
                                             </button>
                                         </span>
                                         <button
-                                            @click="openEditModal('room')"
                                             class="btn btn-ghost btn-sm px-2"
+                                            @click="openEditModal('room')"
                                         >
                                             <Icon
-                                                icon="tabler:dots-vertical"
-                                                class="w-5 h-5"
+                                                icon="tabler:edit"
+                                                class="w-5 h-5 text-primary"
                                             />
                                         </button>
                                     </div>
@@ -792,7 +792,7 @@
 
                     <template v-if="selectedTab === 'attatchment'">
                         <BusinessCasesAttachments
-                            :bcId="businessCaseDetail.id"
+                            :bc-id="businessCaseDetail.id"
                         />
                     </template>
 
@@ -812,7 +812,7 @@
                                         <input
                                             v-model="destinationOrHotel"
                                             class="input input-bordered"
-                                        />
+                                        >
                                     </div>
                                     <div
                                         v-if="
@@ -828,16 +828,16 @@
                                                 class="flex flex-row gap-2"
                                             >
                                                 <input
+                                                    v-model="selectedTransport"
                                                     :checked="
                                                         selectedTransport ===
                                                         transport
                                                     "
-                                                    v-model="selectedTransport"
                                                     type="radio"
                                                     :value="transport"
                                                     :name="transport"
                                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
-                                                />
+                                                >
                                                 <div class="text-gray-500">
                                                     {{
                                                         getTransportTypeLabel(
@@ -866,6 +866,8 @@
                                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                                             >
                                                 <li
+                                                    v-for="airport in airportOptions"
+                                                    :key="airport"
                                                     :class="[
                                                         'mb-1 rounded-[6px]',
                                                         selectedAirport.includes(
@@ -877,8 +879,6 @@
                                                     @click="
                                                         onClickAirport(airport)
                                                     "
-                                                    v-for="airport in airportOptions"
-                                                    :key="airport"
                                                 >
                                                     <a>{{ airport }}</a>
                                                 </li>
@@ -896,7 +896,7 @@
                                         <input
                                             v-model="busStop"
                                             class="input input-bordered"
-                                        />
+                                        >
                                     </div>
 
                                     <div
@@ -951,12 +951,12 @@
                                                 v-model="childrenAge"
                                                 class="input input-bordered"
                                                 placeholder="Oddeľujte čiarkou (,)"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div
-                                        class="flex flex-row gap-2"
                                         v-if="selectUpdatedCard === 'date'"
+                                        class="flex flex-row gap-2"
                                     >
                                         <div
                                             class="flex flex-col gap-2 text-gray-500 flex-1"
@@ -967,12 +967,12 @@
                                                     v-model="startDate"
                                                     type="date"
                                                     class="input input-bordered flex-1"
-                                                />
+                                                >
                                                 <input
                                                     v-model="endDate"
                                                     type="date"
                                                     class="input input-bordered flex-1"
-                                                />
+                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -988,7 +988,7 @@
                                             <input
                                                 v-model="nightFrom"
                                                 class="input input-bordered"
-                                            />
+                                            >
                                         </div>
 
                                         <div
@@ -998,7 +998,7 @@
                                             <input
                                                 v-model="nightTo"
                                                 class="input input-bordered"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div
@@ -1007,24 +1007,24 @@
                                     >
                                         Maximálna celková cena
                                         <input
-                                            class="input input-bordered"
                                             v-model="maxiumTotalPrice"
-                                        />
+                                            class="input input-bordered"
+                                        >
                                     </div>
 
                                     <div
-                                        class="flex flex-col gap-2 text-gray-500"
                                         v-if="selectUpdatedCard === 'room'"
+                                        class="flex flex-col gap-2 text-gray-500"
                                     >
                                         Minimálna úroveň hotela
                                         <div class="flex flex-row gap-1">
                                             <button
-                                                @click="selectedStar = item"
                                                 v-for="item in Array.from(
                                                     {length: 5},
                                                     (_, i) => i + 1,
                                                 )"
                                                 :key="item"
+                                                @click="selectedStar = item"
                                             >
                                                 <svg
                                                     v-if="item <= selectedStar"
@@ -1095,6 +1095,8 @@
                                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                                             >
                                                 <li
+                                                    v-for="roomType in roomTypeOptions"
+                                                    :key="roomType"
                                                     :class="[
                                                         'mb-1 rounded-[6px]',
                                                         selectedRoomType.includes(
@@ -1108,8 +1110,6 @@
                                                             roomType,
                                                         )
                                                     "
-                                                    v-for="roomType in roomTypeOptions"
-                                                    :key="roomType"
                                                 >
                                                     <a>{{ roomType }}</a>
                                                 </li>
@@ -1134,6 +1134,8 @@
                                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                                             >
                                                 <li
+                                                    v-for="meal in dietOptions"
+                                                    :key="meal"
                                                     :class="[
                                                         'mb-1 rounded-[6px]',
                                                         selectedMealTypes.includes(
@@ -1145,8 +1147,6 @@
                                                     @click="
                                                         onClickMealType(meal)
                                                     "
-                                                    v-for="meal in dietOptions"
-                                                    :key="meal"
                                                 >
                                                     <a>{{ meal }}</a>
                                                 </li>
@@ -1156,17 +1156,17 @@
                                 </div>
                                 <div class="modal-action pt-4">
                                     <button
-                                        @click="onUpdate"
                                         class="btn btn-primary"
+                                        @click="onUpdate"
                                     >
                                         Uložiť
                                     </button>
                                     <form method="dialog">
                                         <button
-                                            @click="closeEditModal"
                                             class="btn"
+                                            @click="closeEditModal"
                                         >
-                                            Close
+                                        Zrušiť
                                         </button>
                                     </form>
                                 </div>

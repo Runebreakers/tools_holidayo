@@ -1,6 +1,6 @@
 <template>
     <div class="drawer drawer-end z-30">
-        <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+        <input id="my-drawer" type="checkbox" class="drawer-toggle" >
         <div class="drawer-content">
             <!-- Page content here -->
             <label for="my-drawer" class="btn btn-primary drawer-button">
@@ -10,9 +10,9 @@
         <div class="drawer-side">
             <label
                 for="my-drawer"
-                @click="emit('bc-modal-close')"
                 class="drawer-overlay"
-            ></label>
+                @click="emit('bc-modal-close')"
+            />
             <ul
                 class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
             >
@@ -87,7 +87,7 @@
                         <input
                             v-model="destinationOrHotel"
                             class="input input-bordered"
-                        />
+                        >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -99,13 +99,13 @@
                                 class="flex flex-row gap-2"
                             >
                                 <input
-                                    :checked="selectedTransport === transport"
                                     v-model="selectedTransport"
+                                    :checked="selectedTransport === transport"
                                     type="radio"
                                     :value="transport"
                                     :name="transport"
                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
-                                />
+                                >
                                 <div class="text-gray-500">
                                     {{ getTransportTypeLabel(transport) }}
                                 </div>
@@ -128,6 +128,8 @@
                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
+                                    v-for="airport in airportOptions"
+                                    :key="airport"
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedAirport.includes(airport)
@@ -135,8 +137,6 @@
                                             : '',
                                     ]"
                                     @click="onClickAirport(airport)"
-                                    v-for="airport in airportOptions"
-                                    :key="airport"
                                 >
                                     <a>{{ airport }}</a>
                                 </li>
@@ -149,19 +149,19 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Napíšte preferované mesto odjazdu
-                        <input v-model="busStop" class="input input-bordered" />
+                        <input v-model="busStop" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Minimálna úroveň hotela
                         <div class="flex flex-row gap-1">
                             <button
-                                @click="selectedStar = item"
                                 v-for="item in Array.from(
                                     {length: 5},
                                     (_, i) => i + 1,
                                 )"
                                 :key="item"
+                                @click="selectedStar = item"
                             >
                                 <svg
                                     v-if="item <= selectedStar"
@@ -224,6 +224,8 @@
                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
+                                    v-for="meal in dietOptions"
+                                    :key="meal"
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedMealTypes.includes(meal)
@@ -231,8 +233,6 @@
                                             : '',
                                     ]"
                                     @click="onClickMealType(meal)"
-                                    v-for="meal in dietOptions"
-                                    :key="meal"
                                 >
                                     <a>{{ meal }}</a>
                                 </li>
@@ -252,6 +252,8 @@
                                 class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
                             >
                                 <li
+                                    v-for="roomType in roomTypeOptions"
+                                    :key="roomType"
                                     :class="[
                                         'mb-1 rounded-[6px]',
                                         selectedRoomType.includes(roomType)
@@ -259,8 +261,6 @@
                                             : '',
                                     ]"
                                     @click="onClickRoomType(roomType)"
-                                    v-for="roomType in roomTypeOptions"
-                                    :key="roomType"
                                 >
                                     <a>{{ roomType }}</a>
                                 </li>
@@ -271,9 +271,9 @@
                     <div class="flex flex-col gap-2 text-gray-500">
                         Maximálna celková cena
                         <input
-                            class="input input-bordered"
                             v-model="maxiumTotalPrice"
-                        />
+                            class="input input-bordered"
+                        >
                     </div>
 
                     <div class="flex flex-row gap-2">
@@ -284,12 +284,12 @@
                                     v-model="startDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                />
+                                >
                                 <input
                                     v-model="endDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                />
+                                >
                             </div>
                         </div>
 
@@ -322,7 +322,7 @@
                             <input
                                 v-model="nightFrom"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -330,7 +330,7 @@
                             <input
                                 v-model="nightTo"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
                     </div>
 
@@ -379,7 +379,7 @@
                                 v-model="childrenAge"
                                 class="input input-bordered"
                                 placeholder="Oddeľujte čiarkou (,)"
-                            />
+                            >
                         </div>
                     </div>
 
@@ -401,7 +401,7 @@
                             <input
                                 v-model="firstName"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -409,32 +409,32 @@
                             <input
                                 v-model="lastName"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Email
-                        <input v-model="email" class="input input-bordered" />
+                        <input v-model="email" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Tel. číslo
-                        <input v-model="phone" class="input input-bordered" />
+                        <input v-model="phone" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-row gap-3">
                         <button
+                            class="btn btn-primary inline-block"
                             @click="
                                 props.businessCase ? onUpdate() : onCreate()
                             "
-                            class="btn btn-primary inline-block"
                         >
                             Vytvoriť
                         </button>
                         <button
-                            @click="closeModal"
                             class="btn btn-soft inline-block"
+                            @click="closeModal"
                         >
                             Zrušiť
                         </button>

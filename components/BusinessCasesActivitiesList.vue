@@ -5,8 +5,8 @@
                 Posledné aktivity
                 <div class="flex items-center gap-2">
                     <ModalNewActivity
-                        :bcId="bcId"
-                        @createBusinessCaseEventSuccess="onRefetch"
+                        :bc-id="bcId"
+                        @create-business-case-event-success="onRefetch"
                     />
                     <button class="btn btn-sm bg-[#e9e7fd] text-[#7367F0]">
                         <Icon
@@ -92,12 +92,12 @@
                             </td>
                             <th>
                                 <button
-                                    @click="onEdit(event)"
                                     class="btn btn-ghost btn-sm px-2"
+                                    @click="onEdit(event)"
                                 >
                                     <Icon
-                                        icon="tabler:dots-vertical"
-                                        class="w-5 h-5"
+                                        icon="tabler:edit"
+                                        class="w-5 h-5 text-primary"
                                     />
                                 </button>
                             </th>
@@ -111,9 +111,9 @@
                     >
                     <div class="join">
                         <button
-                            @click="prevPage"
                             :disabled="page === 1"
                             class="join-item btn btn-sm"
+                            @click="prevPage"
                         >
                             «
                         </button>
@@ -121,9 +121,9 @@
                             {{ page }} of {{ totalPages }}
                         </button>
                         <button
-                            @click="nextPage"
                             :disabled="page === totalPages"
                             class="join-item btn btn-sm"
+                            @click="nextPage"
                         >
                             »
                         </button>
@@ -178,7 +178,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    />
+                                    >
                                     <span class="label-text"
                                         >Prichádzajúca</span
                                     >
@@ -188,7 +188,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    />
+                                    >
                                     <span class="label-text">Odchádzajúca</span>
                                 </label>
                             </div>
@@ -205,14 +205,14 @@
                             <!-- Actions -->
                             <div class="modal-action pt-4">
                                 <button
-                                    @click="onSaveBusinessCaseEvent()"
                                     class="btn btn-primary"
+                                    @click="onSaveBusinessCaseEvent()"
                                 >
                                     Uložiť
                                 </button>
                                 <form method="dialog">
                                     <button id="close-btn" class="btn">
-                                        Close
+                                        Zrušiť
                                     </button>
                                 </form>
                             </div>

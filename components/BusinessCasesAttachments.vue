@@ -17,11 +17,11 @@
                         </span>
                     </span>
                     <input
-                        @change="handleSelectPhoto"
                         type="file"
                         name="file_upload"
                         class="hidden"
-                    />
+                        @change="handleSelectPhoto"
+                    >
                 </label>
             </div>
         </div>

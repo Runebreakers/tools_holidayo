@@ -16,7 +16,7 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        />
+                        >
                         <Icon
                             icon="tabler:search"
                             class="text-gray-500 w-4 h-4"
@@ -79,7 +79,7 @@
                 <tbody>
                     <!-- Iterate over orders -->
                     <tr
-                        v-for="businessCaseItem in businessCaseItems.filter(
+                        v-for="businessCaseItem in sortedBusinessCases.filter(
                             item => {
                                 if (selectedStatus) {
                                     return item.status === selectedStatus;
@@ -88,6 +88,8 @@
                             },
                         )"
                         :key="businessCaseItem.id"
+                        class="hover:bg-gray-50 cursor-pointer"
+                        @click="navigateToBusinessCase(businessCaseItem.id)"
                     >
                         <td class="justify-center items-center">
                             <NuxtLink
@@ -167,7 +169,7 @@
                                             <img
                                                 :src="'https://avatar.iran.liara.run/public/37'"
                                                 alt="Avatar"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div>
@@ -215,12 +217,12 @@
                         </td>
                         <th>
                             <button
-                                @click="onEditBC(businessCaseItem)"
                                 class="btn btn-ghost btn-sm px-2"
+                                @click.stop="onEditBC(businessCaseItem)"
                             >
                                 <Icon
-                                    icon="tabler:dots-vertical"
-                                    class="w-5 h-5"
+                                icon="tabler:edit"
+                                class="w-5 h-5 text-primary"
                                 />
                             </button>
                         </th>
@@ -254,21 +256,34 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch} from 'vue';
+import {ref, onMounted, watch, computed } from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
 import {
     businessCaseStatusMapping,
     type BusinessCase,
 } from '~/types/client/business-cases';
+import { useRouter } from 'vue-router';
+
+const sortedBusinessCases = computed(() => {
+  return businessCaseItems.value
+    .filter(item => !selectedStatus.value || item.status === selectedStatus.value)
+    .sort((a, b) => b.id - a.id); // Sort by ID descending
+});
+
+const router = useRouter();
+
+const navigateToBusinessCase = (id: number | string) => {
+  router.push(`/business-cases/${id}`);
+};
 
 const page = ref(1);
-const pageSize = ref(10);
+const pageSize = ref(20);
 const total = ref(0);
 const totalPages = ref(0);
 const searchQuery = ref('');
 const selectedStatus = ref('');
-const maxItemsPerPage = 10;
+const maxItemsPerPage = 20;
 const businessCaseItems = ref<BusinessCase[]>([]);
 const allStatuses = ref<string[]>([
     'in_progress',
