@@ -644,7 +644,7 @@ const roomTypeOptions = [
     'Vila',
     'Suita',
 ];
-const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+const adultChildrenOptions = Array.from({length: 10}, (_, i) => i);
 
 // Business case informations ref
 const destinationOrHotel = ref<string>('');

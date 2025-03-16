@@ -1188,7 +1188,7 @@ const tailoredVacationSubmisionDetails = ref();
 const businessCaseNotes = ref();
 const selectedTab = ref<'detail' | 'attatchment'>('detail');
 const transportOptions = ['plane', 'bus', 'car', 'train'];
-const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+const adultChildrenOptions = Array.from({length: 11}, (_, i) => i);
 const getTransportTypeLabel = (transport: string) => {
     switch (transport) {
         case 'plane':
