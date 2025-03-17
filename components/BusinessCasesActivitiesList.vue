@@ -178,7 +178,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    >
+                                    />
                                     <span class="label-text"
                                         >Prichádzajúca</span
                                     >
@@ -188,7 +188,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    >
+                                    />
                                     <span class="label-text">Odchádzajúca</span>
                                 </label>
                             </div>
@@ -247,7 +247,7 @@ const onEdit = (event: BusinessCaseEvent) => {
     selectedEvent.value = event;
     editType.value = event.type ?? '';
     editContent.value = event.text ?? '';
-    (document.getElementById('edit-modal'))?.showModal();
+    document.getElementById('edit-modal')?.showModal();
 };
 
 const onSaveBusinessCaseEvent = async () => {

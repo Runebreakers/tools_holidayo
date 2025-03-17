@@ -16,7 +16,7 @@
                             class="grow"
                             placeholder="Zadajte meno, ID alebo email"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <Icon
                             icon="tabler:search"
                             class="text-gray-500 w-4 h-4"
@@ -169,7 +169,7 @@
                                             <img
                                                 :src="'https://avatar.iran.liara.run/public/37'"
                                                 alt="Avatar"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div>
@@ -221,8 +221,8 @@
                                 @click.stop="onEditBC(businessCaseItem)"
                             >
                                 <Icon
-                                icon="tabler:edit"
-                                class="w-5 h-5 text-primary"
+                                    icon="tabler:edit"
+                                    class="w-5 h-5 text-primary"
                                 />
                             </button>
                         </th>
@@ -256,25 +256,28 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted, watch, computed } from 'vue';
+import {ref, onMounted, watch, computed} from 'vue';
 import Breadcrumbs from '~/components/Breadcrumbs.vue';
 import {Icon} from '@iconify/vue';
 import {
     businessCaseStatusMapping,
     type BusinessCase,
 } from '~/types/client/business-cases';
-import { useRouter } from 'vue-router';
+import {useRouter} from 'vue-router';
 
 const sortedBusinessCases = computed(() => {
-  return businessCaseItems.value
-    .filter(item => !selectedStatus.value || item.status === selectedStatus.value)
-    .sort((a, b) => b.id - a.id); // Sort by ID descending
+    return businessCaseItems.value
+        .filter(
+            item =>
+                !selectedStatus.value || item.status === selectedStatus.value,
+        )
+        .sort((a, b) => b.id - a.id); // Sort by ID descending
 });
 
 const router = useRouter();
 
 const navigateToBusinessCase = (id: number | string) => {
-  router.push(`/business-cases/${id}`);
+    router.push(`/business-cases/${id}`);
 };
 
 const page = ref(1);

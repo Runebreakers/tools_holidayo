@@ -91,7 +91,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        >
+                                        />
                                     </label>
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
@@ -104,7 +104,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        >
+                                        />
                                     </label>
                                 </div>
                                 <label class="form-control w-full max-w-xs">
@@ -116,7 +116,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    >
+                                    />
                                 </label>
 
                                 <label class="form-control w-full max-w-xs">
@@ -130,7 +130,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    >
+                                    />
                                 </label>
 
                                 <!-- <div
@@ -587,8 +587,8 @@ const cancelNewNote = () => {
 };
 
 // Initialize email and telephone fields with a default empty field
-const emails = ref([{value: ''}]);
-const tels = ref([{value: ''}]);
+// const emails = ref([{value: ''}]);
+// const tels = ref([{value: ''}]);
 
 // Function to add a new email field
 // const addEmail = () => {

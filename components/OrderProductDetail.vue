@@ -125,7 +125,7 @@
             v-model="showStatusChangeModal"
             type="checkbox"
             class="modal-toggle"
-        >
+        />
         <div class="modal">
             <div class="modal-box">
                 <h3 class="font-bold text-lg">Potvrdiť zmenu stavu</h3>
@@ -158,7 +158,7 @@
             v-model="showCancelOrderModal"
             type="checkbox"
             class="modal-toggle"
-        >
+        />
         <div class="modal">
             <div class="modal-box">
                 <h3 class="font-bold text-lg">Potvrdiť zrušenie objednávky</h3>
