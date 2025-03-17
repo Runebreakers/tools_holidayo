@@ -236,7 +236,6 @@ async function handleSearch(params: {
         //    - `$fetch('/api/vacations-search?'+query.toString())` also works.
         //    Below we use the `$fetch` approach for clarity.
 
-        // @ts-ignore
         const response = (await $fetch(
             '/api/vacations/search?' + query.toString(),
         )) as {vacations: Vacation[]};
@@ -281,7 +280,6 @@ async function handleSearchNextPage(page: string) {
         //    - `$fetch('/api/vacations-search?'+query.toString())` also works.
         //    Below we use the `$fetch` approach for clarity.
 
-        // @ts-ignore
         const response = (await $fetch(
             '/api/vacations/search?' + query.toString(),
         )) as {vacations: Vacation[]};

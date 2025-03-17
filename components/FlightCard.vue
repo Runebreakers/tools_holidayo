@@ -113,7 +113,7 @@
                         height="40"
                         loading="lazy"
                         decoding="async"
-                    >
+                    />
                 </div>
 
                 <!-- Route Info -->
@@ -180,7 +180,7 @@
                         height="40"
                         loading="lazy"
                         decoding="async"
-                    >
+                    />
                 </div>
 
                 <!-- Route Info -->
@@ -339,7 +339,7 @@
                         height="40"
                         loading="lazy"
                         decoding="async"
-                    >
+                    />
                 </div>
 
                 <!-- Route Info -->
@@ -406,7 +406,7 @@
                         height="40"
                         loading="lazy"
                         decoding="async"
-                    >
+                    />
                 </div>
 
                 <!-- Route Info -->

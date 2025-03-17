@@ -30,7 +30,7 @@
                                 v-model="minPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -47,7 +47,7 @@
                                 v-model="maxPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -65,7 +65,7 @@
                                 v-model="adults"
                                 type="number"
                                 class="input input-bordered w-full max-w-xs"
-                            >
+                            />
                         </div>
                     </div>
                     <!-- Children ages -->
@@ -76,7 +76,7 @@
                             type="text"
                             class="input input-bordered"
                             placeholder="Oddeľujte čiarkou (,)"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -92,7 +92,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'all'"
-                                >
+                                />
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -104,7 +104,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'first-moment'"
-                                >
+                                />
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -116,7 +116,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'last-minute'"
-                                >
+                                />
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -149,7 +149,7 @@
                         v-model="hotelSearch"
                         type="text"
                         class="input input-bordered"
-                    >
+                    />
                 </div>
 
                 <!-- Hotel types -->
@@ -183,7 +183,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="1"
                                 :checked="hotelStars === '1'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -191,7 +191,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="2"
                                 :checked="hotelStars === '2'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -199,7 +199,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="3"
                                 :checked="hotelStars === '3'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -207,7 +207,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="4"
                                 :checked="hotelStars === '4'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -215,7 +215,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="5"
                                 :checked="hotelStars === '5'"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -315,7 +315,7 @@
                             v-model="tourId"
                             type="text"
                             class="input input-bordered"
-                        >
+                        />
                     </div>
                 </div>
 
