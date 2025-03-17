@@ -9,7 +9,7 @@
                             <img
                                 :src="account.avatar || defaultAvatarUrl"
                                 alt="Avatar"
-                            />
+                            >
                         </div>
                     </div>
                     <div class="flex flex-col items-center gap-2">
