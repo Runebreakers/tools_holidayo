@@ -37,10 +37,10 @@
         </div>
         <div class="flex gap-4 items-center">
             <span>Ďalšie termíny (± 7 dní):</span>
-            <span class="text-primary font-medium cursor-pointer"
+            <span onclick="my_modal_moredates.showModal()" class="text-primary font-medium cursor-pointer"
                 >Hydrotour (12)</span
             >
-            <span class="text-primary font-medium cursor-pointer"
+            <span onclick="my_modal_moredates.showModal()" class="text-primary font-medium cursor-pointer"
                 >Čedok (3)</span
             >
         </div>

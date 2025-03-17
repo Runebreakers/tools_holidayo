@@ -35,6 +35,7 @@
                 <HotelLocationCard/>
                 <HotelDescriptionCard/>
                 <HotelReviews/>
+                <MoreDatesModalHotel/>
             </div>
 
             <!-- Sidebar -->
