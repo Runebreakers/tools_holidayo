@@ -9,8 +9,8 @@ export default defineEventHandler(async event => {
     const supabaseAdmin = await serverSupabaseServiceRole<Database>(event);
     const query = getQuery(event);
     const page = parseInt(query.page as string) || 1;
-    const limit = parseInt(query.limit as string) || 10;
-    const sortBy = (query.sort_by as string) || 'created_at';
+    const limit = parseInt(query.limit as string) || 20;
+    const sortBy = (query.sort_by as string) || 'id';
     const order = (query.order as string) === 'desc' ? 'desc' : 'asc';
     const search = (query.search as string) || '';
     const from = (page - 1) * limit;
