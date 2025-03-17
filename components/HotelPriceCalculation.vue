@@ -157,7 +157,7 @@
                             <td><Icon icon="tabler:x" class="h-5 w-5 cursor-pointer" /></td>
                             <td><span class="text-xs">Cestovné poistenie PLUS</span></td>
                             <td><span class="text-nowrap">60 €</span></td>
-                            <td><span class="py-2 px-3 rounded-full bg-primary/10 text-primary font-medium">2x</span></td>
+                            <td><input type="number" class="input input-sm input-bordered w-12 pr-0" value="1" ></td>
                             <td><span class="text-nowrap text-primary font-medium">120 €</span></td>
                         </tr>
                         <!-- row 2 -->
@@ -165,7 +165,7 @@
                             <td><Icon icon="tabler:x" class="h-5 w-5 cursor-pointer" /></td>
                             <td><span class="text-xs">Random služba</span></td>
                             <td><span class="text-nowrap">20 €</span></td>
-                            <td><span class="py-2 px-3 rounded-full bg-primary/10 text-primary font-medium">1x</span></td>
+                            <td><input type="number" class="input input-sm input-bordered w-12 pr-0" value="1" ></td>
                             <td><span class="text-nowrap text-primary font-medium">20 €</span></td>
                         </tr>
                         </tbody>
