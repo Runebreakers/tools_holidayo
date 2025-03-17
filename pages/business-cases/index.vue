@@ -331,6 +331,7 @@ const fetchBusinessCases = async () => {
                 pageSize: pageSize.value,
                 search: searchQuery.value,
                 status: selectedStatus.value,
+                order: 'desc',
             },
         });
 

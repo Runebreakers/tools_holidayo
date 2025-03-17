@@ -27,6 +27,7 @@ export default defineEventHandler(async event => {
             {count: 'exact'},
         )
         .order(sortBy, {ascending: order === 'asc'});
+
     // Apply full-text search if 'search' is provided
     if (search.trim() !== '') {
         // The 'fts' filter in Supabase uses to_tsquery internally. For multi-word queries, plainto_tsquery
