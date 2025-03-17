@@ -5,8 +5,8 @@
                 Posledné aktivity
                 <div class="flex items-center gap-2">
                     <ModalNewActivity
-                        :bcId="bcId"
-                        @createBusinessCaseEventSuccess="onRefetch"
+                        :bc-id="bcId"
+                        @create-business-case-event-success="onRefetch"
                     />
                     <button class="btn btn-sm bg-[#e9e7fd] text-[#7367F0]">
                         <Icon
@@ -91,10 +91,13 @@
                                 }}</span>
                             </td>
                             <th>
-                                <button class="btn btn-ghost btn-sm px-2">
+                                <button
+                                    class="btn btn-ghost btn-sm px-2"
+                                    @click="onEdit(event)"
+                                >
                                     <Icon
-                                        icon="tabler:dots-vertical"
-                                        class="w-5 h-5"
+                                        icon="tabler:edit"
+                                        class="w-5 h-5 text-primary"
                                     />
                                 </button>
                             </th>
@@ -108,9 +111,9 @@
                     >
                     <div class="join">
                         <button
-                            @click="prevPage"
                             :disabled="page === 1"
                             class="join-item btn btn-sm"
+                            @click="prevPage"
                         >
                             «
                         </button>
@@ -118,14 +121,104 @@
                             {{ page }} of {{ totalPages }}
                         </button>
                         <button
-                            @click="nextPage"
                             :disabled="page === totalPages"
                             class="join-item btn btn-sm"
+                            @click="nextPage"
                         >
                             »
                         </button>
                     </div>
                 </div>
+
+                <dialog id="edit-modal" class="modal">
+                    <div
+                        class="modal-box w-11/12 max-4xl text-center px-14 py-10"
+                    >
+                        <div class="space-y-3 text-sm font-normal">
+                            <h3 class="text-2xl font-bold">Nová aktivita</h3>
+
+                            <!-- Activity type selection -->
+                            <div class="form-control w-full">
+                                <label class="label">
+                                    <span class="label-text"
+                                        >Vyberte typ aktivity</span
+                                    >
+                                </label>
+                                <select
+                                    v-model="editType"
+                                    class="select select-bordered w-full"
+                                >
+                                    <option
+                                        value="email"
+                                        :selected="editType === 'email'"
+                                    >
+                                        Email
+                                    </option>
+                                    <option
+                                        value="phone"
+                                        :selected="editType === 'phone'"
+                                    >
+                                        Telefonát
+                                    </option>
+                                    <option
+                                        value="in_person"
+                                        :selected="editType === 'in_person'"
+                                    >
+                                        Osobne
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- In / Out selection -->
+                            <div
+                                class="flex gap-6 items-center text-sm font-normal"
+                            >
+                                <label class="label cursor-pointer flex gap-2">
+                                    <input
+                                        type="radio"
+                                        name="radio-2"
+                                        class="radio radio-primary"
+                                    >
+                                    <span class="label-text"
+                                        >Prichádzajúca</span
+                                    >
+                                </label>
+                                <label class="label cursor-pointer flex gap-2">
+                                    <input
+                                        type="radio"
+                                        name="radio-2"
+                                        class="radio radio-primary"
+                                    >
+                                    <span class="label-text">Odchádzajúca</span>
+                                </label>
+                            </div>
+
+                            <!-- Note field -->
+                            <div class="form-control">
+                                <textarea
+                                    v-model="editContent"
+                                    placeholder="Poznámka"
+                                    class="textarea textarea-bordered w-full"
+                                />
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="modal-action pt-4">
+                                <button
+                                    class="btn btn-primary"
+                                    @click="onSaveBusinessCaseEvent()"
+                                >
+                                    Uložiť
+                                </button>
+                                <form method="dialog">
+                                    <button id="close-btn" class="btn">
+                                        Zrušiť
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </div>
     </div>
@@ -137,6 +230,7 @@ import {
     businessCaseEventTypeMapping,
     type BusinessCaseEvent,
 } from '~/types/client/business-cases';
+import {toast} from '@steveyuowo/vue-hot-toast';
 const {bcId} = defineProps<{
     bcId: string;
 }>();
@@ -145,6 +239,36 @@ const pageSize = ref(10);
 const total = ref(0);
 const totalPages = ref(0);
 const events = ref<BusinessCaseEvent[]>([]);
+const selectedEvent = ref<BusinessCaseEvent>();
+const editType = ref('');
+const editContent = ref('');
+
+const onEdit = (event: BusinessCaseEvent) => {
+    selectedEvent.value = event;
+    editType.value = event.type ?? '';
+    editContent.value = event.text ?? '';
+    (document.getElementById('edit-modal') as any)?.showModal();
+};
+
+const onSaveBusinessCaseEvent = async () => {
+    if (selectedEvent.value) {
+        const response = await $fetch(`/api/business-cases-events/`, {
+            method: 'PUT',
+            body: {
+                id: selectedEvent.value.id,
+                type: editType.value,
+                text: editContent.value,
+            },
+        });
+        if (response !== 'success') {
+            toast.error(response);
+        } else {
+            toast.success('Event updated');
+        }
+        document.getElementById('edit-modal')?.close();
+        await fetchActivities();
+    }
+};
 
 const fetchActivities = async () => {
     const response = await $fetch(`/api/business-cases-events/`, {

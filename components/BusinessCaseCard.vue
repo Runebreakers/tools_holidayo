@@ -29,9 +29,9 @@
                             </h2>
                         </div>
                         <select
-                            @change="onStatusChange"
                             v-model="selectedStatus"
                             class="select select-bordered bg-primary/10 select-primary w-full max-w-[240px]"
+                            @change="onStatusChange"
                         >
                             <option
                                 v-for="status in allStatuses"
@@ -91,7 +91,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
@@ -104,7 +104,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                 </div>
                                 <label class="form-control w-full max-w-xs">
@@ -116,7 +116,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    />
+                                    >
                                 </label>
 
                                 <label class="form-control w-full max-w-xs">
@@ -130,7 +130,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    />
+                                    >
                                 </label>
 
                                 <!-- <div
@@ -289,8 +289,8 @@
                                 <!-- actions -->
                                 <div class="modal-action">
                                     <button
-                                        @click="editBusinessCaseDetail"
                                         class="btn btn-primary"
+                                        @click="editBusinessCaseDetail"
                                     >
                                         Uložiť
                                     </button>
@@ -300,7 +300,7 @@
                                             id="close-btn-edit-business-case"
                                             class="btn"
                                         >
-                                            Close
+                                            Zrušiť
                                         </button>
                                     </form>
                                 </div>
@@ -350,8 +350,8 @@
                     </div>
                     <div class="mt-4 items-center flex justify-between">
                         <button
-                            @click="onAddNote"
                             class="btn btn-primary btn-sm gap-1 px-2"
+                            @click="onAddNote"
                         >
                             Uložiť
                         </button>
@@ -368,9 +368,9 @@
                 <div v-else class="swap-note">
                     <div class="max-h-[300px] overflow-y-scroll">
                         <div
-                            class="flex flex-col"
                             v-for="note in notes"
                             :key="note.id"
+                            class="flex flex-col"
                         >
                             <div
                                 class="mt-4 flex items-center justify-between w-full"
