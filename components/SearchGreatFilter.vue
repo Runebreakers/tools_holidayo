@@ -28,7 +28,7 @@
                                 type="number"
                                 class="w-40"
                                 :value="minPrice"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -45,7 +45,7 @@
                                 type="number"
                                 class="w-40"
                                 :value="minPrice"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -63,7 +63,7 @@
                                 type="number"
                                 class="input input-bordered w-full max-w-xs"
                                 :value="2"
-                            >
+                            />
                         </div>
                     </div>
                     <!-- Number of children-->
@@ -73,7 +73,7 @@
                             type="number"
                             class="input input-bordered w-full max-w-xs"
                             :value="0"
-                        >
+                        />
                     </div>
                     <!-- Children ages -->
                     <div class="flex-col flex flex-1 gap-2">
@@ -83,7 +83,7 @@
                             class="input input-bordered"
                             :value="childrenAges"
                             placeholder="Oddeľujte čiarkou (,)"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -98,7 +98,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     checked
-                                >
+                                />
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -108,7 +108,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                >
+                                />
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -118,7 +118,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                >
+                                />
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -151,7 +151,7 @@
                         type="text"
                         class="input input-bordered"
                         :value="hotelId"
-                    >
+                    />
                 </div>
 
                 <!-- Hotel types -->
@@ -178,28 +178,28 @@
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
-                            >
+                            />
                             <input
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
-                            >
+                            />
                             <input
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 checked
-                            >
+                            />
                             <input
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
-                            >
+                            />
                             <input
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
-                            >
+                            />
                         </div>
                     </div>
                 </div>
@@ -314,7 +314,7 @@
                             type="text"
                             class="input input-bordered"
                             :value="appointmentId"
-                        >
+                        />
                     </div>
                 </div>
 

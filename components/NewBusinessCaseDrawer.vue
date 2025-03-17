@@ -1,6 +1,6 @@
 <template>
-    <div class="drawer z-30">
-        <input id="my-drawer" type="checkbox" class="drawer-toggle" >
+    <div class="drawer drawer-end z-30">
+        <input id="my-drawer" type="checkbox" class="drawer-toggle" />
         <div class="drawer-content">
             <!-- Page content here -->
             <label for="my-drawer" class="btn btn-primary drawer-button">
@@ -8,7 +8,11 @@
             </label>
         </div>
         <div class="drawer-side">
-            <label for="my-drawer" class="drawer-overlay" />
+            <label
+                for="my-drawer"
+                class="drawer-overlay"
+                @click="emit('bc-modal-close')"
+            />
             <ul
                 class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
             >
@@ -83,7 +87,7 @@
                         <input
                             v-model="destinationOrHotel"
                             class="input input-bordered"
-                        >
+                        />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -101,7 +105,7 @@
                                     :value="transport"
                                     :name="transport"
                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
-                                >
+                                />
                                 <div class="text-gray-500">
                                     {{ getTransportTypeLabel(transport) }}
                                 </div>
@@ -145,7 +149,7 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Napíšte preferované mesto odjazdu
-                        <input v-model="busStop" class="input input-bordered" >
+                        <input v-model="busStop" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -269,7 +273,7 @@
                         <input
                             v-model="maxiumTotalPrice"
                             class="input input-bordered"
-                        >
+                        />
                     </div>
 
                     <div class="flex flex-row gap-2">
@@ -280,12 +284,12 @@
                                     v-model="startDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                >
+                                />
                                 <input
                                     v-model="endDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                >
+                                />
                             </div>
                         </div>
 
@@ -318,7 +322,7 @@
                             <input
                                 v-model="nightFrom"
                                 class="input input-bordered"
-                            >
+                            />
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -326,7 +330,7 @@
                             <input
                                 v-model="nightTo"
                                 class="input input-bordered"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -375,7 +379,7 @@
                                 v-model="childrenAge"
                                 class="input input-bordered"
                                 placeholder="Oddeľujte čiarkou (,)"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -397,7 +401,7 @@
                             <input
                                 v-model="firstName"
                                 class="input input-bordered"
-                            >
+                            />
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -405,24 +409,26 @@
                             <input
                                 v-model="lastName"
                                 class="input input-bordered"
-                            >
+                            />
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Email
-                        <input v-model="email" class="input input-bordered" >
+                        <input v-model="email" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Tel. číslo
-                        <input v-model="phone" class="input input-bordered" >
+                        <input v-model="phone" class="input input-bordered" />
                     </div>
 
                     <div class="flex flex-row gap-3">
                         <button
                             class="btn btn-primary inline-block"
-                            @click="onCreate"
+                            @click="
+                                props.businessCase ? onUpdate() : onCreate()
+                            "
                         >
                             Vytvoriť
                         </button>
@@ -441,10 +447,13 @@
 
 <script setup lang="ts">
 import {toast} from '@steveyuowo/vue-hot-toast';
-import {defineEmits} from 'vue';
+import {defineEmits, defineProps, watch} from 'vue';
+import type {BusinessCase} from '~/types/client/business-cases';
+
+const props = defineProps<{businessCase?: BusinessCase}>();
 
 const emit = defineEmits<{
-    (e: 'create-business-case-success'): void;
+    (e: 'create-business-case-success' | 'bc-modal-close'): void;
 }>();
 
 // Helpers
@@ -503,9 +512,57 @@ const onClickRoomType = (room: string) => {
 
 const closeModal = () => {
     document.getElementById('my-drawer')?.click();
+    emit('bc-modal-close');
 };
 
 // API calls
+const onUpdate = async () => {
+    const payload = {
+        name: firstName.value,
+        surname: lastName.value,
+        email: email.value,
+        phone_number: phone.value,
+    };
+    try {
+        await $fetch(`/api/business-cases`, {
+            method: 'PUT',
+            body: {
+                id: props.businessCase?.id ?? 0,
+                ...payload,
+            },
+        });
+
+        if (props.businessCase?.tailoredVacationsSubmission?.length) {
+            const vacationSubmissionId =
+                props.businessCase?.tailoredVacationsSubmission[0]?.id ?? 0;
+            const tailoredVacationsSubmissionPayload = {
+                full_name: `${firstName.value} ${lastName.value}`,
+                transport: selectedTransport.value,
+                destination: destinationOrHotel.value,
+                airport: selectedAirport.value.join(', '),
+                bus_stop: busStop.value,
+                room: selectedRoomType.value.join(', '),
+                meal: selectedMealTypes.value.join(', '),
+                max_price: maxiumTotalPrice.value,
+                dates: `${formatDate(startDate.value)} - ${formatDate(endDate.value)}${nightFrom.value && nightTo.value ? `, ${nightFrom.value}-${nightTo.value} nocí` : ''}`,
+                travelers: `${adults.value}+${children.value}${childrenAge.value ? ` (${childrenAge.value})` : ''}`,
+                message: note.value,
+                min_stars: selectedStar.value,
+                business_case_id: props.businessCase?.id,
+            };
+            await $fetch(`/api/tailored-vacations-submission`, {
+                method: 'PUT',
+                body: {
+                    id: vacationSubmissionId,
+                    ...tailoredVacationsSubmissionPayload,
+                },
+            });
+        }
+    } catch {
+        toast.error('Error updating business case');
+    }
+};
+
 const onCreate = async () => {
     const payload = {
         full_name: `${firstName.value} ${lastName.value}`,
@@ -514,7 +571,7 @@ const onCreate = async () => {
         transport: selectedTransport.value,
         destination: destinationOrHotel.value,
         airport: selectedAirport.value.join(', '),
-        bus_top: busStop.value,
+        bus_stop: busStop.value,
         room: selectedRoomType.value.join(', '),
         meal: selectedMealTypes.value.join(', '),
         max_price: maxiumTotalPrice.value,
@@ -587,7 +644,7 @@ const roomTypeOptions = [
     'Vila',
     'Suita',
 ];
-const adultChildrenOptions = Array.from({length: 10}, (_, i) => i + 1);
+const adultChildrenOptions = Array.from({length: 10}, (_, i) => i);
 
 // Business case informations ref
 const destinationOrHotel = ref<string>('');
@@ -610,4 +667,104 @@ const lastName = ref<string>('');
 const email = ref<string>('');
 const phone = ref<string>('');
 const busStop = ref<string>('');
+const resetForm = () => {
+    destinationOrHotel.value = '';
+    selectedTransport.value = transportOptions[0];
+    selectedAirport.value = [];
+    selectedMealTypes.value = [];
+    selectedStar.value = 0;
+    selectedRoomType.value = [];
+    maxiumTotalPrice.value = '';
+    startDate.value = '';
+    endDate.value = '';
+    nightFrom.value = '';
+    nightTo.value = '';
+    adults.value = '1';
+    children.value = '1';
+    childrenAge.value = '';
+    note.value = '';
+    firstName.value = '';
+    lastName.value = '';
+    email.value = '';
+    phone.value = '';
+    busStop.value = '';
+};
+watch(
+    () => props.businessCase,
+    newBusinessCase => {
+        if (newBusinessCase) {
+            destinationOrHotel.value = newBusinessCase.city ?? '';
+            email.value = newBusinessCase.email ?? '';
+            phone.value = newBusinessCase.phone_number ?? '';
+            firstName.value = newBusinessCase.name ?? '';
+            lastName.value = newBusinessCase.surname ?? '';
+            if (newBusinessCase.tailoredVacationsSubmission.length > 0) {
+                const vacationSubmission =
+                    newBusinessCase.tailoredVacationsSubmission[0];
+                selectedTransport.value = vacationSubmission.transport ?? '';
+                selectedAirport.value =
+                    vacationSubmission.airport?.split(',') ?? [];
+                selectedMealTypes.value =
+                    vacationSubmission.meal?.split(',') ?? [];
+                selectedRoomType.value =
+                    vacationSubmission.room?.split(',') ?? [];
+                selectedStar.value = vacationSubmission.min_stars ?? 0;
+                maxiumTotalPrice.value = vacationSubmission.max_price ?? '';
+                note.value = vacationSubmission.message ?? '';
+                busStop.value = vacationSubmission.bus_stop ?? '';
+                startDate.value =
+                    parseDateRange(vacationSubmission.dates ?? '')[0]
+                        ?.replaceAll('.', '-')
+                        ?.split('-')
+                        ?.reverse()
+                        ?.join('-') ?? '';
+                endDate.value =
+                    parseDateRange(vacationSubmission.dates ?? '')[1]
+                        ?.replaceAll('.', '-')
+                        ?.split('-')
+                        ?.reverse()
+                        ?.join('-') ?? '';
+                nightFrom.value = parseDateRange(
+                    vacationSubmission.dates ?? '',
+                )[2];
+                nightTo.value = parseDateRange(
+                    vacationSubmission.dates ?? '',
+                )[3];
+                adults.value =
+                    parseString(vacationSubmission.travelers ?? '')[0] ?? '1';
+                children.value =
+                    parseString(vacationSubmission.travelers ?? '')[1] ?? '1';
+                childrenAge.value =
+                    parseString(vacationSubmission.travelers ?? '')[2] ?? '';
+            }
+        } else {
+            resetForm();
+        }
+    },
+    {deep: true, immediate: true},
+);
+
+const parseDateRange = (
+    dateRange: string,
+): [string, string, string, string] => {
+    if (dateRange.includes(',')) {
+        const [dates, nights] = dateRange.split(', ');
+        const [startDate, endDate] = dates.split(' - ');
+        const [nightFrom, nightTo] = nights.split(' ')[0].split('-');
+        return [startDate, endDate, nightFrom, nightTo];
+    }
+    const [startDate, endDate] = dateRange.split(' - ');
+    return [startDate, endDate, '0', '0'];
+};
+
+const parseString = (input: string): string[] => {
+    if (input.includes('(') && input.includes(')')) {
+        const regex = /(\d+)\+(\d+)\s\((.*)\)/;
+        const match = input.match(regex);
+        if (match) {
+            return [match[1], match[2], match[3]];
+        }
+    }
+    return input.split('+');
+};
 </script>

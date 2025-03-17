@@ -9,8 +9,8 @@ export default defineEventHandler(async event => {
     const supabaseAdmin = await serverSupabaseServiceRole<Database>(event);
     const query = getQuery(event);
     const page = parseInt(query.page as string) || 1;
-    const limit = parseInt(query.limit as string) || 10;
-    const sortBy = (query.sort_by as string) || 'created_at';
+    const limit = parseInt(query.limit as string) || 20;
+    const sortBy = (query.sort_by as string) || 'id';
     const order = (query.order as string) === 'desc' ? 'desc' : 'asc';
     const search = (query.search as string) || '';
     const from = (page - 1) * limit;
@@ -18,7 +18,14 @@ export default defineEventHandler(async event => {
 
     let supaQuery = supabase
         .from('BUSINESS_CASES')
-        .select('*, BUSINESS_CASES_EVENTS (*)', {count: 'exact'})
+        .select(
+            `
+            *,
+            BUSINESS_CASES_EVENTS (*),
+            TAILORED_VACATIONS_SUBMISSION (*)
+          `,
+            {count: 'exact'},
+        )
         .order(sortBy, {ascending: order === 'asc'});
     // Apply full-text search if 'search' is provided
     if (search.trim() !== '') {
@@ -49,6 +56,7 @@ export default defineEventHandler(async event => {
         result.push({
             ...item,
             businessCaseEvents: item.BUSINESS_CASES_EVENTS,
+            tailoredVacationsSubmission: item.TAILORED_VACATIONS_SUBMISSION,
             ...(agency && {
                 agency: {
                     id: item.sb_agent_id,

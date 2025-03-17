@@ -31,7 +31,7 @@ export default defineEventHandler(async event => {
         );
         throw createError({statusCode: 500, statusMessage: error.message});
     }
-    
+
     const {data: userData} = await supabase.auth.admin.getUserById(
         data.sb_agent_id,
     );
