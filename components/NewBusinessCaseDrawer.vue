@@ -13,11 +13,12 @@
                 class="drawer-overlay"
                 @click="emit('bc-modal-close')"
             />
-            <ul
-                class="menu bg-base-100 text-base-content min-h-full w-1/3 max-w-1/3 p-4"
-            >
+            <ul class="menu bg-base-100 text-base-content min-h-full w-sm">
                 <!-- Sidebar content here -->
-                <div class="flex flex-col overflow-y-scroll gap-4">
+                <div
+                    class="flex flex-col overflow-y-scroll hide-scrollbar gap-4 p-4 pr-1"
+                    style="-ms-overflow-style: none; scrollbar-width: none"
+                >
                     <div
                         class="flex flex-row justify-between text-xl text-gray-600"
                     >
