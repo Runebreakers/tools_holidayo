@@ -66,7 +66,7 @@
                         Some quick example text to build on the card title and
                         make up the bulk of the card's content.
                     </p>
-                    <Carousel />
+                    <!-- <Carousel /> -->
                     <button
                         class="btn btn-ghost btn-sm underline underline-offset-2 btn-primary"
                     >

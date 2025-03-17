@@ -150,7 +150,7 @@ export default defineEventHandler(async event => {
         })),
         bookingCode: order.booking_code!,
         sessionId: order.session_id,
-        agentStatus: order.agent_status || 'idle',
+        agentStatus: order.agent_order_status || 'idle',
     };
 
     if (insuranceProduct) {

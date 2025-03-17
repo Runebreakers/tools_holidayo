@@ -9,7 +9,7 @@
                 </button>
             </form>
             <div class="font-medium text-xl">Ďalšie termíny</div>
-            <SearchAvailableDates />
+            <!-- <SearchAvailableDates /> -->
         </div>
     </dialog>
 </template>
