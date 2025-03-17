@@ -45,7 +45,7 @@
                         class="rounded-3xl"
                         src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/4e5913c7-c82e-4e26-ac64-6c8c8b49e2ca-1357.webp"
                         alt=""
-                    >
+                    />
                     <!-- <Carousel /> -->
                 </div>
                 <HotelPriceCalculation />

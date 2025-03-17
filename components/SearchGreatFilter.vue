@@ -7,7 +7,9 @@
             <div class="flex-col gap-[20px] flex-1 flex">
                 <div class="flex flex-row gap-[18px] items-end">
                     <!-- Date types-->
-                    <DateRangeSelector @date-change="newVal => dateRange = newVal" />
+                    <DateRangeSelector
+                        @date-change="newVal => (dateRange = newVal)"
+                    />
                     <!-- Slider -->
                     <RangeSlider
                         v-model="nights"
@@ -28,7 +30,7 @@
                                 v-model="minPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -45,7 +47,7 @@
                                 v-model="maxPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -63,7 +65,7 @@
                                 v-model="adults"
                                 type="number"
                                 class="input input-bordered w-full max-w-xs"
-                            >
+                            />
                         </div>
                     </div>
                     <!-- Children ages -->
@@ -74,7 +76,7 @@
                             type="text"
                             class="input input-bordered"
                             placeholder="Oddeľujte čiarkou (,)"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -90,7 +92,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'all'"
-                                >
+                                />
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -102,7 +104,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'first-moment'"
-                                >
+                                />
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -114,7 +116,7 @@
                                     name="radio-10"
                                     class="radio checked:bg-primary"
                                     :checked="discountType === 'last-minute'"
-                                >
+                                />
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -147,7 +149,7 @@
                         v-model="hotelSearch"
                         type="text"
                         class="input input-bordered"
-                    >
+                    />
                 </div>
 
                 <!-- Hotel types -->
@@ -181,7 +183,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="1"
                                 :checked="hotelStars === '1'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -189,7 +191,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="2"
                                 :checked="hotelStars === '2'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -197,7 +199,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="3"
                                 :checked="hotelStars === '3'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -205,7 +207,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="4"
                                 :checked="hotelStars === '4'"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
@@ -213,7 +215,7 @@
                                 class="mask mask-star-2 bg-orange-400"
                                 value="5"
                                 :checked="hotelStars === '5'"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -313,7 +315,7 @@
                             v-model="tourId"
                             type="text"
                             class="input input-bordered"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -390,7 +392,10 @@
                 </button>
             </div>
 
-            <button className="btn btn-primary flex flex-row gap-2" @click="onSearchClick">
+            <button
+                className="btn btn-primary flex flex-row gap-2"
+                @click="onSearchClick"
+            >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="19"
@@ -511,70 +516,99 @@ nextYear.setFullYear(today.getFullYear() + 1);
 
 const dateRange = ref<string[]>([
     today.toISOString().split('T')[0],
-    nextYear.toISOString().split('T')[0]
+    nextYear.toISOString().split('T')[0],
 ]); //[isoDate, isoDate]
 const discountType = ref<'all' | 'last-minute' | 'first-moment'>('all');
 const hotelStars = ref('5');
 const facilities = ref<string[]>([
-    'wifi', 'parking', 'pool', 'restaurant', 'bar', 'gym', 'spa', 'pets'
+    'wifi',
+    'parking',
+    'pool',
+    'restaurant',
+    'bar',
+    'gym',
+    'spa',
+    'pets',
 ]);
 const selectedFacility = ref<string[]>([]);
 const selectedMeal = ref<string[]>([]);
 const cateringOptions = ref<string[]>([
-    'All Inclusive Ultra', 'All Inclusive', 'Plná penzia', 'Polpenzia', 'Raňajky', 'Bez stravy'
+    'All Inclusive Ultra',
+    'All Inclusive',
+    'Plná penzia',
+    'Polpenzia',
+    'Raňajky',
+    'Bez stravy',
 ]);
 
 const selectedTransport = ref<string[]>([]);
 const transportationOptions = ref<string[]>([
-    'plane-bratislava', 'plane-kosice', 'plane-poprad'
+    'plane-bratislava',
+    'plane-kosice',
+    'plane-poprad',
 ]);
 
 const selectedTourType = ref<string[]>([]);
 const tourTypeOptions = ref<string[]>([
-    'poznávacie', 'plážové', 'lyžiarske', 'wellness'
+    'poznávacie',
+    'plážové',
+    'lyžiarske',
+    'wellness',
 ]);
 
 const tourId = ref<string>('');
 
 const emit = defineEmits<{
-  (e: 'search', payload: {
-    minPrice: string,
-    maxPrice: string,
-    adults: string,
-    childrenAges: string[],
-    hotelSearch: string,
-    selectedDestinations: string[],
-    selectedOperators: string[],
-    nights: number[],
-    centerDistance?: number[],
-    beachDistance?: number[],
-    dateRange: string[],
-    discountType: 'all' | 'last-minute' | 'first-moment',
-    hotelStars: number[],
-    selectedFacility: string[],
-    selectedMeal: string[],
-    selectedTransport: string[],
-    selectedTourType: string[],
-    tourId: string,
-    page: '1'
-  }): void
-}>()
-
+    (
+        e: 'search',
+        payload: {
+            minPrice: string;
+            maxPrice: string;
+            adults: string;
+            childrenAges: string[];
+            hotelSearch: string;
+            selectedDestinations: string[];
+            selectedOperators: string[];
+            nights: number[];
+            centerDistance?: number[];
+            beachDistance?: number[];
+            dateRange: string[];
+            discountType: 'all' | 'last-minute' | 'first-moment';
+            hotelStars: number[];
+            selectedFacility: string[];
+            selectedMeal: string[];
+            selectedTransport: string[];
+            selectedTourType: string[];
+            tourId: string;
+            page: '1';
+        },
+    ): void;
+}>();
 
 /* Methods */
 const onSearchClick = () => {
-    const hotelStarsArrayBasedOnMaxHotelStars = Array.from({length: parseInt(hotelStars.value)}, (_, i) => i + 1);
+    const hotelStarsArrayBasedOnMaxHotelStars = Array.from(
+        {length: parseInt(hotelStars.value)},
+        (_, i) => i + 1,
+    );
     emit('search', {
         minPrice: minPrice.value,
         maxPrice: maxPrice.value,
         adults: adults.value,
-        childrenAges: childrenAges.value?.split(',').map(age => age.trim()) || [],
+        childrenAges:
+            childrenAges.value?.split(',').map(age => age.trim()) || [],
         hotelSearch: hotelSearch.value,
         selectedDestinations: selectedDestinations.value,
         selectedOperators: selectedOperators.value,
         nights: nights.value,
-        centerDistance: centerDistance.value[1] === 999999 ? undefined : centerDistance.value,
-        beachDistance: beachDistance.value[1] === 999999 ? undefined : centerDistance.value,
+        centerDistance:
+            centerDistance.value[1] === 999999
+                ? undefined
+                : centerDistance.value,
+        beachDistance:
+            beachDistance.value[1] === 999999
+                ? undefined
+                : centerDistance.value,
         dateRange: dateRange.value,
         discountType: discountType.value,
         hotelStars: hotelStarsArrayBasedOnMaxHotelStars,
@@ -583,7 +617,7 @@ const onSearchClick = () => {
         selectedTransport: selectedTransport.value,
         selectedTourType: selectedTourType.value,
         tourId: tourId.value,
-        page: '1'
+        page: '1',
     });
-}
+};
 </script>

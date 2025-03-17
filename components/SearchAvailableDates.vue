@@ -6,7 +6,7 @@
                 type="text"
                 placeholder="Hľadať termín"
                 class="input input-bordered w-full max-w-xs"
-            >
+            />
             <select
                 v-model="selectedMonth"
                 class="select select-bordered w-full"
@@ -69,7 +69,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br >
+                                >DÁTUM DO<br />
                                 ČAS ODLETU</span
                             >
                             <Icon icon="uil:sort" class="h-6 w-6" />
@@ -80,7 +80,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br >
+                                >DÁTUM DO<br />
                                 ČAS PRÍLETU</span
                             >
                         </div>
@@ -143,7 +143,9 @@
                                 icon="tabler:car"
                                 class="h-6 w-6 text-primary"
                             />
-                            <span class="capitalize">{{ entry.transport }}</span>
+                            <span class="capitalize">{{
+                                entry.transport
+                            }}</span>
                         </div>
                     </td>
                     <td>
@@ -169,7 +171,7 @@
                     <td>
                         <div class="tooltip" :data-tip="entry.meal">
                             <div class="max-w-[200px] truncate">
-                                {{ entry.meal}}
+                                {{ entry.meal }}
                             </div>
                         </div>
                     </td>
@@ -190,7 +192,10 @@
                     </td>
                     <td>
                         <NuxtLink :to="entry.link" external target="_blank">
-                            <Icon icon="tabler:link" class="h-5 w-5 text-primary" />
+                            <Icon
+                                icon="tabler:link"
+                                class="h-5 w-5 text-primary"
+                            />
                         </NuxtLink>
                     </td>
                 </tr>
@@ -209,7 +214,7 @@ const props = defineProps<{
     selectedChildren: string;
     selectedChildrenAges: string[];
     hotelSlug: string;
-}>()
+}>();
 
 defineEmits(['hotel-slug-selected']);
 
@@ -220,24 +225,42 @@ const sortKey = ref<keyof DataType>('dateIn');
 
 const sortOrder = ref(1);
 
-const data = computed(() => props.datePools.map((datePool) => ({
-    id: datePool.date_pool_id,
-    agency: datePool.travel_office,
-    dateIn: datePool.start_date,
-    timeIn: '--:--',
-    dateOut: datePool.end_date,
-    timeOut: '--:--',
-    days: (Number(datePool.nights) + 1) + ' dní',
-    nights: datePool.nights + ' nocí',
-    meal: datePool.distinct_catering.join(', '),
-    transport: datePool.transportation?.split('-')?.[1] || '',
-    transportType: datePool.transportation?.split('-')?.[0],
-    room: datePool.possible_adults_children_pairs?.filter(val => val === `${props.selectedAdults || 2}+${props.selectedChildren || 0}`).join(', '),
-    roomLong: datePool.distinct_room_type?.filter(val => val.startsWith(`${props.selectedAdults || 2}+${props.selectedChildren || 0}`)).join(' | ')?.replaceAll(`${props.selectedAdults || 2}+${props.selectedChildren || 0} `, ''),
-    personPrice: datePool.price_from,
-    price: datePool.price_from,
-    link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights}&max_nights=${datePool.nights}&min_price=${datePool.price_from}&max_price=${datePool.price_from}&adults=${props.selectedAdults}&children=${props.selectedChildren}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
-})));
+const data = computed(() =>
+    props.datePools.map(datePool => ({
+        id: datePool.date_pool_id,
+        agency: datePool.travel_office,
+        dateIn: datePool.start_date,
+        timeIn: '--:--',
+        dateOut: datePool.end_date,
+        timeOut: '--:--',
+        days: Number(datePool.nights) + 1 + ' dní',
+        nights: datePool.nights + ' nocí',
+        meal: datePool.distinct_catering.join(', '),
+        transport: datePool.transportation?.split('-')?.[1] || '',
+        transportType: datePool.transportation?.split('-')?.[0],
+        room: datePool.possible_adults_children_pairs
+            ?.filter(
+                val =>
+                    val ===
+                    `${props.selectedAdults || 2}+${props.selectedChildren || 0}`,
+            )
+            .join(', '),
+        roomLong: datePool.distinct_room_type
+            ?.filter(val =>
+                val.startsWith(
+                    `${props.selectedAdults || 2}+${props.selectedChildren || 0}`,
+                ),
+            )
+            .join(' | ')
+            ?.replaceAll(
+                `${props.selectedAdults || 2}+${props.selectedChildren || 0} `,
+                '',
+            ),
+        personPrice: datePool.price_from,
+        price: datePool.price_from,
+        link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights}&max_nights=${datePool.nights}&min_price=${datePool.price_from}&max_price=${datePool.price_from}&adults=${props.selectedAdults}&children=${props.selectedChildren}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
+    })),
+);
 
 const months = ref([
     'Január',

@@ -32,7 +32,7 @@ export type Vacation = {
         travel_office: string;
         distinct_room_type: string[];
     }[];
-}
+};
 
 export enum Badges {
     EXOTIKA = 'Exotika',

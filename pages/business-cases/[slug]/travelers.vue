@@ -47,7 +47,7 @@
                                         <div class="w-24 rounded-full">
                                             <img
                                                 src="/assets/images/Avatar-women.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -120,7 +120,7 @@
                                         <div class="w-24 rounded-full">
                                             <img
                                                 src="/assets/images/Avatar-men.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -196,7 +196,7 @@
                                         <div class="w-24 rounded-full">
                                             <img
                                                 src="/assets/images/Avatar-boy.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -262,7 +262,7 @@
                                         <div class="w-24 rounded-full">
                                             <img
                                                 src="/assets/images/Avatar-girl.jpg"
-                                            >
+                                            />
                                         </div>
                                     </div>
                                     <div

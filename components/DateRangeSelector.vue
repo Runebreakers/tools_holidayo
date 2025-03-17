@@ -29,10 +29,10 @@ const flatpickrConfig = {
 const emits = defineEmits(['date-change']);
 
 // Emit the date range when it changes
-watch(dateRange, (newVal) => {
+watch(dateRange, newVal => {
     const newValSplitAtDoString = newVal.split(' do ');
     // convert DD.MM.YYYY to YYYY-MM-DD
-    const converted = newValSplitAtDoString.map((date) => {
+    const converted = newValSplitAtDoString.map(date => {
         const [day, month, year] = date.split('.');
         return `${year}-${month}-${day}`;
     });
