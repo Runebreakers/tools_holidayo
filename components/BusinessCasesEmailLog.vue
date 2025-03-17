@@ -18,7 +18,7 @@
                         type="text"
                         class="grow"
                         placeholder="Hľadať email"
-                    />
+                    >
                 </label>
                 <div class="flex items-center gap-4">
                     <button class="btn btn-ghost btn-sm px-2">
@@ -101,7 +101,7 @@
                                     <div class="w-8 rounded-full">
                                         <img
                                             src="/assets/images/Avatar-men.jpg"
-                                        />
+                                        >
                                     </div>
                                     <span
                                         class="font-medium text-nowrap text-base text-neutral"
@@ -210,7 +210,7 @@
                                     <div class="w-8 rounded-full">
                                         <img
                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/martin.webp"
-                                        />
+                                        >
                                     </div>
                                     <span
                                         class="font-medium text-nowrap text-base text-neutral"
@@ -309,7 +309,7 @@
                                     <div class="w-8 rounded-full">
                                         <img
                                             src="/assets/images/Avatar-men.jpg"
-                                        />
+                                        >
                                     </div>
                                     <span
                                         class="font-medium text-nowrap text-base text-neutral"
@@ -417,7 +417,7 @@
                                     <div class="w-8 rounded-full">
                                         <img
                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/martin.webp"
-                                        />
+                                        >
                                     </div>
                                     <span
                                         class="font-medium text-nowrap text-base text-neutral"
@@ -516,7 +516,7 @@
                                     <div class="w-8 rounded-full">
                                         <img
                                             src="/assets/images/Avatar-men.jpg"
-                                        />
+                                        >
                                     </div>
                                     <span
                                         class="font-medium text-nowrap text-base text-neutral"

@@ -6,7 +6,7 @@
                 type="text"
                 placeholder="Hľadať termín"
                 class="input input-bordered w-full max-w-xs"
-            />
+            >
             <select
                 v-model="selectedMonth"
                 class="select select-bordered w-full"
@@ -69,7 +69,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br />
+                                >DÁTUM DO<br >
                                 ČAS ODLETU</span
                             >
                             <Icon icon="uil:sort" class="h-6 w-6" />
@@ -80,7 +80,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br />
+                                >DÁTUM DO<br >
                                 ČAS PRÍLETU</span
                             >
                         </div>
@@ -108,22 +108,42 @@
                             <Icon icon="uil:sort" class="h-6 w-6" />
                         </div>
                     </th>
+                    <th>
+                        <Icon icon="tabler:link" class="h-6 w-6" />
+                    </th>
                 </tr>
             </thead>
             <tbody>
                 <tr
-                    v-for="entry in paginatedData"
+                    v-for="entry in sortedData"
                     :key="entry.id"
                     class="cursor-pointer hover:bg-gray-50"
+                    @click="$emit('hotel-slug-selected', hotelSlug)"
                 >
-                    <td>{{ entry.agency }}</td>
+                    <td class="capitalize">{{ entry.agency }}</td>
                     <td>
                         <div class="flex gap-2 items-center">
                             <Icon
+                                v-if="entry.transportType === 'plane'"
                                 icon="tabler:plane-departure"
                                 class="h-6 w-6 text-primary"
                             />
-                            <span>{{ entry.transport }}</span>
+                            <Icon
+                                v-if="entry.transportType === 'bus'"
+                                icon="tabler:bus"
+                                class="h-6 w-6 text-primary"
+                            />
+                            <Icon
+                                v-if="entry.transportType === 'train'"
+                                icon="tabler:train"
+                                class="h-6 w-6 text-primary"
+                            />
+                            <Icon
+                                v-if="entry.transportType === 'other'"
+                                icon="tabler:car"
+                                class="h-6 w-6 text-primary"
+                            />
+                            <span class="capitalize">{{ entry.transport }}</span>
                         </div>
                     </td>
                     <td>
@@ -146,8 +166,20 @@
                             <span>{{ entry.nights }}</span>
                         </div>
                     </td>
-                    <td>{{ entry.meal }}</td>
-                    <td>{{ entry.room }}</td>
+                    <td>
+                        <div class="tooltip" :data-tip="entry.meal">
+                            <div class="max-w-[200px] truncate">
+                                {{ entry.meal}}
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="tooltip" :data-tip="entry.roomLong">
+                            <div class="max-w-[200px] truncate">
+                                {{ entry.roomLong || entry.room }}
+                            </div>
+                        </div>
+                    </td>
                     <td>
                         <div class="flex flex-col text-right">
                             <span class="text-xs text-gray-400"
@@ -155,6 +187,11 @@
                             >
                             <span class="font-medium">{{ entry.price }} €</span>
                         </div>
+                    </td>
+                    <td>
+                        <NuxtLink :to="entry.link" external target="_blank">
+                            <Icon icon="tabler:link" class="h-5 w-5 text-primary" />
+                        </NuxtLink>
                     </td>
                 </tr>
             </tbody>
@@ -164,63 +201,43 @@
 
 <script setup lang="ts">
 import {ref, computed} from 'vue';
+import type {Vacation} from '~/types/client/vacations';
+
+const props = defineProps<{
+    datePools: Vacation['date_pools'];
+    selectedAdults: string;
+    selectedChildren: string;
+    selectedChildrenAges: string[];
+    hotelSlug: string;
+}>()
+
+defineEmits(['hotel-slug-selected']);
 
 const search = ref('');
 const selectedMonth = ref('');
-const page = ref(1);
-const perPage = 5;
 type DataType = (typeof data.value)[number];
 const sortKey = ref<keyof DataType>('dateIn');
 
 const sortOrder = ref(1);
 
-const data = ref([
-    {
-        id: 1,
-        agency: 'Čedok',
-        dateIn: '18.04.2024',
-        timeIn: '16:40',
-        dateOut: '26.04.2024',
-        timeOut: '18:00',
-        days: '13 dní',
-        nights: '12 nocí',
-        meal: 'All inclusive',
-        transport: 'Praha',
-        room: 'Dvojlôžková izba',
-        personPrice: 635.2,
-        price: 1339.5,
-    },
-    {
-        id: 2,
-        agency: 'Blue Sky Travel',
-        dateIn: '18.04.2024',
-        timeIn: '14:20',
-        dateOut: '26.04.2024',
-        timeOut: '18:00',
-        days: '8 dní',
-        nights: '7 nocí',
-        meal: 'Ultra all inclusive',
-        transport: 'Bratislava',
-        room: 'Izba s bočným výhľadom na more',
-        personPrice: 2735.2,
-        price: 5339.5,
-    },
-    {
-        id: 3,
-        agency: 'Hydrotour',
-        dateIn: '18.04.2024',
-        timeIn: '08:00',
-        dateOut: '26.04.2024',
-        timeOut: '18:00',
-        days: '15 dní',
-        nights: '14 nocí',
-        meal: 'Raňajky',
-        transport: 'Bratislava',
-        room: '10 + 10 Izba štandard Pokoj s výhľadom na more',
-        personPrice: 1635.2,
-        price: 2339.5,
-    },
-]);
+const data = computed(() => props.datePools.map((datePool) => ({
+    id: datePool.date_pool_id,
+    agency: datePool.travel_office,
+    dateIn: datePool.start_date,
+    timeIn: '--:--',
+    dateOut: datePool.end_date,
+    timeOut: '--:--',
+    days: (Number(datePool.nights) + 1) + ' dní',
+    nights: datePool.nights + ' nocí',
+    meal: datePool.distinct_catering.join(', '),
+    transport: datePool.transportation?.split('-')?.[1] || '',
+    transportType: datePool.transportation?.split('-')?.[0],
+    room: datePool.possible_adults_children_pairs?.filter(val => val === `${props.selectedAdults || 2}+${props.selectedChildren || 0}`).join(', '),
+    roomLong: datePool.distinct_room_type?.filter(val => val.startsWith(`${props.selectedAdults || 2}+${props.selectedChildren || 0}`)).join(' | ')?.replaceAll(`${props.selectedAdults || 2}+${props.selectedChildren || 0} `, ''),
+    personPrice: datePool.price_from,
+    price: datePool.price_from,
+    link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights}&max_nights=${datePool.nights}&min_price=${datePool.price_from}&max_price=${datePool.price_from}&adults=${props.selectedAdults}&children=${props.selectedChildren}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
+})));
 
 const months = ref([
     'Január',
@@ -248,11 +265,6 @@ const sortedData = computed(() => {
         const key = sortKey.value;
         return (a[key] > b[key] ? 1 : -1) * sortOrder.value;
     });
-});
-
-const paginatedData = computed(() => {
-    const start = (page.value - 1) * perPage;
-    return sortedData.value.slice(start, start + perPage);
 });
 
 const sortBy = (key: keyof DataType) => {

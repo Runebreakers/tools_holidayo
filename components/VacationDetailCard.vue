@@ -32,10 +32,10 @@
             <div class="flex flex-col gap-6 w-2/3">
                 <HotelAvailableDateCard />
                 <FlightCard />
-                <HotelLocationCard />
-                <HotelDescriptionCard />
+                <!-- <HotelLocationCard /> -->
+                <HotelDescriptionCard description="Lorem ipsum" />
                 <HotelReviews />
-                <MoreDatesModalHotel />
+                <!-- <MoreDatesModalHotel /> -->
             </div>
 
             <!-- Sidebar -->
@@ -45,8 +45,8 @@
                         class="rounded-3xl"
                         src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/hotel-images/4e5913c7-c82e-4e26-ac64-6c8c8b49e2ca-1357.webp"
                         alt=""
-                    />
-                    <Carousel />
+                    >
+                    <!-- <Carousel /> -->
                 </div>
                 <HotelPriceCalculation />
             </div>

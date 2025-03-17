@@ -178,7 +178,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    />
+                                    >
                                     <span class="label-text"
                                         >Prichádzajúca</span
                                     >
@@ -188,7 +188,7 @@
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
-                                    />
+                                    >
                                     <span class="label-text">Odchádzajúca</span>
                                 </label>
                             </div>

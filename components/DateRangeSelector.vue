@@ -25,6 +25,19 @@ const flatpickrConfig = {
     dateFormat: 'd.m.Y',
     locale: Slovak,
 };
+
+const emits = defineEmits(['date-change']);
+
+// Emit the date range when it changes
+watch(dateRange, (newVal) => {
+    const newValSplitAtDoString = newVal.split(' do ');
+    // convert DD.MM.YYYY to YYYY-MM-DD
+    const converted = newValSplitAtDoString.map((date) => {
+        const [day, month, year] = date.split('.');
+        return `${year}-${month}-${day}`;
+    });
+    emits('date-change', converted);
+});
 </script>
 
 <style>

@@ -223,7 +223,7 @@
                                         type="number"
                                         class="input input-sm input-bordered w-12 pr-0"
                                         value="1"
-                                    />
+                                    >
                                 </td>
                                 <td>
                                     <span
@@ -249,7 +249,7 @@
                                         type="number"
                                         class="input input-sm input-bordered w-12 pr-0"
                                         value="1"
-                                    />
+                                    >
                                 </td>
                                 <td>
                                     <span
