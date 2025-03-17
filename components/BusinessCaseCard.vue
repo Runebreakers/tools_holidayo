@@ -591,34 +591,34 @@ const emails = ref([{value: ''}]);
 const tels = ref([{value: ''}]);
 
 // Function to add a new email field
-const addEmail = () => {
-    emails.value.push({value: ''});
-};
+// const addEmail = () => {
+//     emails.value.push({value: ''});
+// };
 
 // Function to remove an email field
-const removeEmail = index => {
-    if (emails.value.length > 1) {
-        emails.value.splice(index, 1);
-    }
-};
+// const removeEmail = index => {
+//     if (emails.value.length > 1) {
+//         emails.value.splice(index, 1);
+//     }
+// };
 
 // Function to add a new telephone field
-const addTel = () => {
-    tels.value.push({value: ''});
-};
+// const addTel = () => {
+//     tels.value.push({value: ''});
+// };
 
-// Function to remove a telephone field
-const removeTel = index => {
-    if (tels.value.length > 1) {
-        tels.value.splice(index, 1);
-    }
-};
+// // Function to remove a telephone field
+// const removeTel = index => {
+//     if (tels.value.length > 1) {
+//         tels.value.splice(index, 1);
+//     }
+// };
 
 // Ref to track when to show the selector field
 const showSelector = ref(false);
 
 // Function to remove the connection and hide the selector field
-const removeConnection = () => {
-    showSelector.value = false;
-};
+// const removeConnection = () => {
+//     showSelector.value = false;
+// };
 </script>

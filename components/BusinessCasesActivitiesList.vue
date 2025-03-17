@@ -247,7 +247,7 @@ const onEdit = (event: BusinessCaseEvent) => {
     selectedEvent.value = event;
     editType.value = event.type ?? '';
     editContent.value = event.text ?? '';
-    (document.getElementById('edit-modal') as any)?.showModal();
+    (document.getElementById('edit-modal'))?.showModal();
 };
 
 const onSaveBusinessCaseEvent = async () => {
