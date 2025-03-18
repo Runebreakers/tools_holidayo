@@ -119,14 +119,14 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Letisko
-                        <details class="dropdown">
+                        <details ref="airportDropdown" class="dropdown">
                             <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
                                 {{ selectedAirport.join(',') }}
                             </summary>
                             <ul
-                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-full p-2 shadow"
                             >
                                 <li
                                     v-for="airport in airportOptions"
@@ -137,7 +137,7 @@
                                             ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
-                                    @click="onClickAirport(airport)"
+                                    @click.stop="onClickAirport(airport)"
                                 >
                                     <a>{{ airport }}</a>
                                 </li>
@@ -215,14 +215,14 @@
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Strava
-                        <details class="dropdown">
+                        <details ref="mealDropdown" class="dropdown">
                             <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
                                 {{ selectedMealTypes.join(',') }}
                             </summary>
                             <ul
-                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-full p-2 shadow"
                             >
                                 <li
                                     v-for="meal in dietOptions"
@@ -233,7 +233,7 @@
                                             ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
-                                    @click="onClickMealType(meal)"
+                                    @click.stop="onClickMealType(meal)"
                                 >
                                     <a>{{ meal }}</a>
                                 </li>
@@ -243,14 +243,14 @@
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Preferovaný typ izby
-                        <details class="dropdown">
+                        <details ref="roomDropdown" class="dropdown">
                             <summary
                                 class="input input-bordered flex items-center text-sm w-full"
                             >
                                 {{ selectedRoomType.join(',') }}
                             </summary>
                             <ul
-                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-full p-2 shadow"
                             >
                                 <li
                                     v-for="roomType in roomTypeOptions"
@@ -261,7 +261,7 @@
                                             ? 'bg-[#7367F0] text-white'
                                             : '',
                                     ]"
-                                    @click="onClickRoomType(roomType)"
+                                    @click.stop="onClickRoomType(roomType)"
                                 >
                                     <a>{{ roomType }}</a>
                                 </li>
@@ -293,28 +293,6 @@
                                 />
                             </div>
                         </div>
-
-                        <!-- <div class="flex flex-row gap-2 flex-0.5">
-                            <div
-                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
-                            >
-                                From
-                                <input
-                                    v-model="nightFrom"
-                                    class="input input-bordered"
-                                />
-                            </div>
-
-                            <div
-                                class="flex flex-col gap-2 text-gray-500 w-[60px]"
-                            >
-                                To
-                                <input
-                                    v-model="nightTo"
-                                    class="input input-bordered"
-                                />
-                            </div>
-                        </div> -->
                     </div>
 
                     <div class="flex flex-row gap-2">
@@ -447,11 +425,53 @@
 </template>
 
 <script setup lang="ts">
+import {
+    ref,
+    onMounted,
+    onUnmounted,
+    defineEmits,
+    defineProps,
+    watch,
+} from 'vue';
 import {toast} from '@steveyuowo/vue-hot-toast';
-import {defineEmits, defineProps, watch} from 'vue';
 import type {BusinessCase} from '~/types/client/business-cases';
 
 const props = defineProps<{businessCase?: BusinessCase}>();
+const airportDropdown = ref<HTMLDetailsElement | null>(null);
+const mealDropdown = ref<HTMLDetailsElement | null>(null);
+const roomDropdown = ref<HTMLDetailsElement | null>(null);
+
+// Function to handle clicks outside dropdowns
+const handleClickOutside = (event: MouseEvent) => {
+    if (
+        airportDropdown.value &&
+        !airportDropdown.value.contains(event.target as Node)
+    ) {
+        airportDropdown.value.open = false;
+    }
+    if (
+        mealDropdown.value &&
+        !mealDropdown.value.contains(event.target as Node)
+    ) {
+        mealDropdown.value.open = false;
+    }
+    if (
+        roomDropdown.value &&
+        !roomDropdown.value.contains(event.target as Node)
+    ) {
+        roomDropdown.value.open = false;
+    }
+};
+
+// Add event listener on mount
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+// Remove event listener on unmount
+onUnmounted(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
 
 const emit = defineEmits<{
     (e: 'create-business-case-success' | 'bc-modal-close'): void;
