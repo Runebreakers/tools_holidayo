@@ -108,6 +108,7 @@
                             <Icon icon="uil:sort" class="h-6 w-6" />
                         </div>
                     </th>
+                    <th>DOSTUPNOSŤ</th>
                     <th>
                         <Icon icon="tabler:link" class="h-6 w-6" />
                     </th>
@@ -118,7 +119,15 @@
                     v-for="entry in sortedData"
                     :key="entry.id"
                     class="cursor-pointer hover:bg-gray-50"
-                    @click="$emit('hotel-slug-selected', hotelSlug)"
+                    @click="
+                        $emit('hotel-slug-selected', {
+                            hotelSlug,
+                            datePoolId: entry.id,
+                            adults: selectedAdults,
+                            children: selectedChildren,
+                            childrenAges: selectedChildrenAges,
+                        })
+                    "
                 >
                     <td class="capitalize">{{ entry.agency }}</td>
                     <td>
@@ -191,6 +200,30 @@
                         </div>
                     </td>
                     <td>
+                        <button
+                            class="btn btn-sm btn-primary"
+                            :disabled="loadingAvailability?.length > 0"
+                            @click.stop="
+                                $emit('check-availability', {
+                                    hotelSlug,
+                                    datePoolId: entry.id,
+                                    adults: selectedAdults,
+                                    children: selectedChildren,
+                                    childrenAges: selectedChildrenAges,
+                                })
+                            "
+                        >
+                            <span
+                                v-if="loadingAvailability === entry.id"
+                                class="loading loading-spinner"
+                            />
+
+                            {{
+                                loadingAvailability === entry.id ? '' : 'Overiť'
+                            }}
+                        </button>
+                    </td>
+                    <td>
                         <NuxtLink :to="entry.link" external target="_blank">
                             <Icon
                                 icon="tabler:link"
@@ -214,9 +247,10 @@ const props = defineProps<{
     selectedChildren: string;
     selectedChildrenAges: string[];
     hotelSlug: string;
+    loadingAvailability: string;
 }>();
 
-defineEmits(['hotel-slug-selected']);
+defineEmits(['hotel-slug-selected', 'check-availability']);
 
 const search = ref('');
 const selectedMonth = ref('');

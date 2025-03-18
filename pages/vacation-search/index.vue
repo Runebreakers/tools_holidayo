@@ -8,10 +8,16 @@
             @update:selected-destinations="updateSelectedDestinations"
         />
 
+        <span
+            v-if="loadingVacations"
+            class="loading loading-bars loading-xl mx-auto text-primary"
+        />
+
         <!-- Result table -->
         <div class="flex-col">
             <div class="flex flex-row gap-6">
                 <div
+                    v-if="vacations.length"
                     :class="{
                         'bg-gray-100 text-gray-500': activeTab !== 'results',
                         'bg-white text-primary': activeTab === 'results',
@@ -53,7 +59,7 @@
 
             <!-- Conditionally render components based on activeTab -->
             <SearchResultCard
-                v-if="activeTab === 'results'"
+                v-if="activeTab === 'results' && vacations.length"
                 :vacations="vacations"
                 :total="total"
                 :destinations="destinations"
@@ -64,7 +70,7 @@
                 @next-page="page => handleSearchNextPage(page)"
                 @update:selected-destinations="updateSelectedDestinations"
             />
-            <VacationDetailCard v-else />
+            <VacationDetailCard v-if="activeTab !== 'results'" />
         </div>
 
         <div
@@ -81,7 +87,9 @@
                 :selected-children="selectedChildren"
                 :selected-children-ages="selectedChildrenAges"
                 :hotel-slug="selectedHotel.urlSlug"
-                @hotel-slug-selected="slug => handleOpenTab(slug)"
+                :loading-availability="loadingAvailabilityForDatePoolId"
+                @hotel-slug-selected="handleHotelSlugSelected"
+                @check-availability="checkAvailability"
             />
         </div>
         <!-- Modal Hotel Details -->
@@ -90,30 +98,163 @@
             :hotel-data="selectedHotel"
             :travel-offices="travelOffices"
         />
+
+        <!-- Availability Modal (shows when availabilityResult is not empty) -->
+        <div
+            v-if="availabilityResult && availabilityResult.length"
+            class="modal modal-open"
+        >
+            <div class="modal-box relative max-w-[80vw]">
+                <h3 class="text-lg font-bold mb-4">
+                    Aktuálna dostupnosť izieb
+                </h3>
+
+                <div class="overflow-x-auto">
+                    <table class="table w-full">
+                        <thead>
+                            <tr>
+                                <th>Typ izby</th>
+                                <th>Strava</th>
+                                <th>Stav</th>
+                                <th>Poplatky</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="(res, idx) in availabilityResult"
+                                :key="res.externalDateId + idx"
+                            >
+                                <!-- Room Type -->
+                                <td>{{ res.roomType }}</td>
+
+                                <!-- Catering -->
+                                <td>{{ res.catering }}</td>
+
+                                <!-- Availability Status -->
+                                <td>
+                                    <span
+                                        v-if="res.availability?.available"
+                                        class="font-semibold text-green-600"
+                                    >
+                                        Dostupné
+                                    </span>
+                                    <span
+                                        v-else
+                                        class="font-semibold text-red-600"
+                                    >
+                                        Vypredané
+                                    </span>
+                                </td>
+
+                                <!-- Addons -->
+                                <td>
+                                    <div
+                                        v-if="
+                                            res.availability?.addons &&
+                                            res.availability.addons.length
+                                        "
+                                        class="flex gap-2 whitespace-nowrap"
+                                    >
+                                        <div
+                                            v-for="addon in res.availability
+                                                .addons"
+                                            :key="addon.id + idx"
+                                        >
+                                            <template
+                                                v-if="addon.id === 'per-adult'"
+                                            >
+                                                Za dospelého:
+                                                <strong>{{
+                                                    addon.discountedPrice
+                                                }}</strong>
+                                            </template>
+                                            <template
+                                                v-else-if="
+                                                    addon.id === 'per-child'
+                                                "
+                                            >
+                                                Za dieťa:
+                                                <strong>{{
+                                                    addon.discountedPrice
+                                                }}</strong>
+                                            </template>
+                                            <template
+                                                v-else-if="
+                                                    addon.id === 'per-infant'
+                                                "
+                                            >
+                                                Za novorodenca:
+                                                <strong>{{
+                                                    addon.discountedPrice
+                                                }}</strong>
+                                            </template>
+                                            <template v-else>
+                                                {{ addon.name }}:
+                                                <strong>{{
+                                                    addon.discountedPrice
+                                                }}</strong>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="modal-action mt-4">
+                    <button class="btn" @click="availabilityResult = []">
+                        Zavrieť
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script lang="ts" setup>
-import {ref} from 'vue';
+import {ref, computed} from 'vue';
 import type {Vacation} from '~/types/client/vacations';
 
+// ACTIVE TAB
 const activeTab = ref<'results' | string>('results');
+const loadingVacations = ref(false);
 
+// VACATIONS & HOTEL
 const vacations = ref<Vacation[]>([]);
-
 const selectedHotel = ref<Vacation['hotel'] | null>(null);
 
+// STORES THE AVAILABILITY RESPONSE
+const availabilityResult = ref<
+    {
+        availability: {
+            available: boolean;
+            addons: {
+                id: string;
+                name: string;
+                discountedPrice: string;
+                price: string;
+            }[];
+        };
+        catering: string | null;
+        roomType: string | null;
+        externalDateId: string;
+    }[]
+>([]); // or a more specific type if you have one
+
+const loadingAvailabilityForDatePoolId = ref<string>('');
+
+// DATE POOLS
 const datePools = computed(() => {
     // return datepolls of selected hotel
     const vacationData = vacations.value.find(
         v => v.hotel.id === selectedHotel.value?.id,
     );
-
     if (!vacationData) return [];
-
     return vacationData?.date_pools || [];
 });
 
+// TABS
 const openedTabs = ref<{slug: string; title: string; subTitle: string}[]>([]);
 const closeTab = (slug: string) => {
     openedTabs.value = openedTabs.value.filter(t => t.slug !== slug);
@@ -121,25 +262,62 @@ const closeTab = (slug: string) => {
         activeTab.value = 'results';
     }
 };
-
 const handleOpenTab = (slug: string) => {
     const vacationData = vacations.value.find(v => v.hotel.urlSlug === slug);
-
     if (!vacationData) return;
-
     const tab = {
         slug: vacationData.hotel.urlSlug,
         title: vacationData.hotel.name,
         subTitle: `${vacationData.date_pools[0].start_date} | ${vacationData.date_pools[0].nights} dní`,
     };
-
     if (!openedTabs.value.find(t => t.slug === tab.slug)) {
         openedTabs.value.push(tab);
     }
 };
 
+// PAGINATION
 const currentPage = ref(1);
 
+// HANDLE HOTEL SLUG
+const handleHotelSlugSelected = async (entry: {
+    hotelSlug: string;
+    datePoolId: string;
+    adults: string;
+    children: string;
+    childrenAges: string[];
+}) => {
+    handleOpenTab(entry.hotelSlug);
+    // get availability dates data if needed
+};
+
+// CHECK AVAILABILITY
+const checkAvailability = async (entry: {
+    hotelSlug: string;
+    datePoolId: string;
+    adults: string;
+    children: string;
+    childrenAges: string[];
+}) => {
+    handleOpenTab(entry.hotelSlug);
+    loadingAvailabilityForDatePoolId.value = entry.datePoolId;
+
+    const availabilityRes = await $fetch(
+        `/api/vacations/tours/availability/${entry.datePoolId}`,
+        {
+            query: {
+                adults: entry.adults,
+                children: entry.children,
+                children_ages: entry.childrenAges,
+            },
+        },
+    );
+
+    // Store the response in a ref so we can show it in a modal
+    availabilityResult.value = availabilityRes || [];
+    loadingAvailabilityForDatePoolId.value = '';
+};
+
+// SELECT HOTEL
 const selectHotel = (hotelId: string) => {
     console.log('selected hotel', hotelId);
     const hotelById = vacations.value.find(v => v.hotel.id === hotelId);
@@ -148,17 +326,16 @@ const selectHotel = (hotelId: string) => {
     }
 };
 
+// TRAVEL OFFICES
 const travelOffices = computed(() => {
     const vacationData = vacations.value.find(
         v => v.hotel.id === selectedHotel.value?.id,
     );
-
-    const travelOffices =
-        vacationData?.date_pools?.map(dp => dp.travel_office) || [];
-
-    return Array.from(new Set(travelOffices));
+    const offices = vacationData?.date_pools?.map(dp => dp.travel_office) || [];
+    return Array.from(new Set(offices));
 });
 
+// OTHER REFS
 const selectedAdults = ref('2');
 const selectedChildren = ref('0');
 const selectedChildrenAges = ref<string[]>([]);
@@ -170,7 +347,6 @@ const destinations = ref<
         subDestinations: string[];
     }[]
 >([]);
-
 const total = ref(0);
 
 const lastQuery = ref<string>('');
@@ -179,6 +355,7 @@ const updateSelectedDestinations = (val: string[]) => {
     selectedDestinations.value = val;
 };
 
+// MAIN SEARCH
 async function handleSearch(params: {
     minPrice: string;
     maxPrice: string;
@@ -199,9 +376,8 @@ async function handleSearch(params: {
     tourId: string;
     page: string;
 }) {
-    // 1. Construct the query. You can do it manually or with something like URLSearchParams
+    loadingVacations.value = true;
     const query = new URLSearchParams();
-
     query.set('adults', params.adults || '2');
     selectedAdults.value = params.adults || '2';
 
@@ -238,7 +414,7 @@ async function handleSearch(params: {
     if (params.nights) query.set('min_nights', params.nights[0].toString());
     if (params.nights) query.set('max_nights', params.nights[1].toString());
     if (params.discountType) query.set('view', params.discountType);
-    if (params.tourId) query.set('tourId', params.tourId); // TODO: not yet supported
+    if (params.tourId) query.set('tourId', params.tourId);
 
     currentPage.value = 1;
     query.set('page', '1');
@@ -246,19 +422,12 @@ async function handleSearch(params: {
     lastQuery.value = query.toString();
 
     try {
-        // 2. Call the Nuxt 3 endpoint.
-        //    If you are using the Nuxt composition API:
-        //    - `useFetch` automatically prepends your site URL, or
-        //    - `$fetch('/api/vacations-search?'+query.toString())` also works.
-        //    Below we use the `$fetch` approach for clarity.
-
         // @ts-ignore
         const response = (await $fetch(`/api/vacations/search?${query}`)) as {
             vacations: Vacation[];
         };
 
-        // 3. The response should match what your endpoint returns:
-        //    { vacations: [...], total: ... }
+        loadingVacations.value = false;
 
         if (response && response.vacations) {
             console.log('setting vacations', response.vacations);
@@ -284,31 +453,21 @@ async function handleSearch(params: {
         }
     } catch (error) {
         console.error('Error fetching vacations:', error);
+        loadingVacations.value = false;
         // handle error (toast, etc.)
     }
 }
 
 async function handleSearchNextPage(page: string) {
     const query = new URLSearchParams(lastQuery.value);
-
     query.set('page', page);
     currentPage.value = Number(page);
 
     try {
-        // 2. Call the Nuxt 3 endpoint.
-        //    If you are using the Nuxt composition API:
-        //    - `useFetch` automatically prepends your site URL, or
-        //    - `$fetch('/api/vacations-search?'+query.toString())` also works.
-        //    Below we use the `$fetch` approach for clarity.
-
         // @ts-ignore
         const response = (await $fetch(`/api/vacations/search?${query}`)) as {
             vacations: Vacation[];
         };
-
-        // 3. The response should match what your endpoint returns:
-        //    { vacations: [...], total: ... }
-
         if (response && response.vacations) {
             console.log('setting vacations', response.vacations);
             vacations.value = response.vacations;

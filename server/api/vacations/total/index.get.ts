@@ -331,8 +331,6 @@ export default defineEventHandler(async event => {
             const country = entry.country;
             if (numberOfHotelsPerCountry.has(country!)) {
                 const existingNumber = numberOfHotelsPerCountry.get(country!)!;
-                console.log('existingNumber', existingNumber);
-                console.log('country', country);
                 numberOfHotelsPerCountry.set(country!, existingNumber + 1);
             } else {
                 numberOfHotelsPerCountry.set(country!, 1);
