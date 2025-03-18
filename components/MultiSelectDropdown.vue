@@ -2,6 +2,7 @@
     <div ref="dropdown" class="relative">
         <!-- Dropdown Button -->
         <div
+            v-if="!alwaysOpen"
             class="flex items-center justify-between p-3 border border-gray-300 rounded-lg cursor-pointer"
             @click="toggleDropdown"
         >
@@ -12,8 +13,12 @@
 
         <!-- Dropdown Options -->
         <div
-            v-if="isOpen"
-            class="absolute z-10 w-full mt-2 bg-white border border-gray-300 rounded-lg shadow-lg"
+            v-if="isOpen || alwaysOpen"
+            class="z-10 w-full bg-white border border-gray-300 rounded-lg shadow-lg"
+            :class="{
+                'absolute mt-2': !alwaysOpen,
+                relative: alwaysOpen,
+            }"
         >
             <!-- Search Bar -->
             <input
@@ -41,7 +46,13 @@
             </div>
 
             <!-- List of Options -->
-            <div class="p-2 space-y-2 overflow-auto max-h-[500px]">
+            <div
+                class="p-2 space-y-2 overflow-auto"
+                :class="{
+                    'max-h-[500px]': !alwaysOpen,
+                    'min-h-full max-h-[1261px]': alwaysOpen,
+                }"
+            >
                 <div
                     v-for="destination in filteredOptions"
                     :key="destination.country"
@@ -120,7 +131,11 @@
                 >
                     Clear
                 </button>
-                <button class="btn btn-primary" @click="confirmSelection">
+                <button
+                    v-if="!alwaysOpen"
+                    class="btn btn-primary"
+                    @click="confirmSelection"
+                >
                     Confirm
                 </button>
             </div>
@@ -144,6 +159,7 @@ const props = defineProps({
     options: {type: Array, required: true},
     modelValue: {type: Array, default: () => []},
     placeholder: {type: String, default: 'Select options'},
+    alwaysOpen: {type: Boolean, default: false},
 });
 const emit = defineEmits(['update:modelValue']);
 
@@ -152,6 +168,14 @@ const isOpen = ref(false);
 const searchQuery = ref('');
 const selectedOptions = ref([...props.modelValue]);
 const expandedParents = ref([]);
+
+// watch for modelValue update and set selectedOptions
+watch(
+    () => props.modelValue,
+    val => {
+        selectedOptions.value = val;
+    },
+);
 
 // Watch for syncing
 watch(selectedOptions, () => emit('update:modelValue', selectedOptions.value), {

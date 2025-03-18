@@ -1,6 +1,7 @@
 import {defineEventHandler, getQuery, createError} from 'h3';
 import {serverSupabaseClient} from '#supabase/server';
 import {Badges} from '~/types/client/vacations';
+import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
     try {
@@ -133,7 +134,7 @@ export default defineEventHandler(async event => {
                 : undefined;
 
         // Setup your Supabase client
-        const supabase = await serverSupabaseClient(event);
+        const supabase = await serverSupabaseClient<Database>(event);
         // (If you used a cookie-based approach, you might do that differently in Nuxt, but here is the standard usage)
 
         let query = supabase
@@ -145,14 +146,6 @@ export default defineEventHandler(async event => {
                 },
             )
             .not('min_price', 'is', null);
-
-        // Filter location
-        if (
-            location &&
-            (!hotelSearch || (hotelSearch && hotelSearch.length < 3))
-        ) {
-            query = query.or(`country.in.(${location}),city.in.(${location})`);
-        }
 
         // hotelSearch
         if (hotelSearch && hotelSearch.length > 2) {
@@ -313,19 +306,82 @@ export default defineEventHandler(async event => {
             }
         });
 
-        const countries: Record<string, string[]> = {};
+        const countries: {
+            country: string;
+            subDestinations: string[];
+        }[] = [];
         Object.values(aggregatedData).forEach((obj: any) => {
             const {country, city} = obj;
-            if (!countries[country]) {
-                countries[country] = [];
+            const countryIndex = countries.findIndex(
+                countryObj => countryObj.country === country,
+            );
+            if (countryIndex === -1) {
+                countries.push({
+                    country,
+                    subDestinations: [city],
+                });
+            } else {
+                countries[countryIndex].subDestinations.push(city);
             }
-            countries[country].push(city);
+        });
+
+        // numberOfHotelsPerCountry
+        const numberOfHotelsPerCountry: Map<string, number> = new Map();
+        data.forEach(entry => {
+            const country = entry.country;
+            if (numberOfHotelsPerCountry.has(country!)) {
+                const existingNumber = numberOfHotelsPerCountry.get(country!)!;
+                console.log('existingNumber', existingNumber);
+                console.log('country', country);
+                numberOfHotelsPerCountry.set(country!, existingNumber + 1);
+            } else {
+                numberOfHotelsPerCountry.set(country!, 1);
+            }
+        });
+
+        const numberOfHotelsPerCountryObject: Record<string, number> = {};
+        numberOfHotelsPerCountry.forEach((value, key) => {
+            numberOfHotelsPerCountryObject[key] = value;
+        });
+
+        const numberOfHotelsPerCity: Map<string, number> = new Map();
+
+        data.forEach(entry => {
+            const city = entry.city;
+            if (numberOfHotelsPerCity.has(city!)) {
+                const existingNumber = numberOfHotelsPerCity.get(city!)!;
+                numberOfHotelsPerCity.set(city!, existingNumber + 1);
+            } else {
+                numberOfHotelsPerCity.set(city!, 1);
+            }
+        });
+
+        const numberOfHotelsPerCityObject: Record<string, number> = {};
+        numberOfHotelsPerCity.forEach((value, key) => {
+            numberOfHotelsPerCityObject[key] = value;
+        });
+
+        // location query param can be Cities or Countries joined by ,
+        // from countries find the countries if countries/cities are hit
+        const locationArray = location?.split(',');
+
+        // count the total number of hotels from numberOfHotelsPerCountryObject for countriesHit
+        let filteredCount = 0;
+        locationArray?.forEach(location => {
+            if (numberOfHotelsPerCountryObject[location] > 0) {
+                filteredCount += numberOfHotelsPerCountryObject[location];
+            }
+            if (numberOfHotelsPerCityObject[location] > 0) {
+                filteredCount += numberOfHotelsPerCityObject[location];
+            }
         });
 
         // Return the final object
         return {
             countries,
-            total: count,
+            numberOfHotelsPerCountryObject,
+            numberOfHotelsPerCityObject,
+            total: filteredCount === 0 ? count : filteredCount,
         };
     } catch (error) {
         console.error(error);

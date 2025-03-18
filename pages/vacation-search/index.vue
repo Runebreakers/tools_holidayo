@@ -2,7 +2,11 @@
     <div class="container mx-auto flex flex-col gap-8">
         <Breadcrumbs title="Vacation Search" />
         <!-- Filter tabs -->
-        <SearchGreatFilter @search="handleSearch" />
+        <SearchGreatFilter
+            :selected-destinations="selectedDestinations"
+            @search="handleSearch"
+            @update:selected-destinations="updateSelectedDestinations"
+        />
 
         <!-- Result table -->
         <div class="flex-col">
@@ -52,11 +56,13 @@
                 v-if="activeTab === 'results'"
                 :vacations="vacations"
                 :total="total"
-                :country-cities-map="countryCitiesMap"
+                :destinations="destinations"
                 :current-page="currentPage"
+                :selected-destinations="selectedDestinations"
                 @selected-hotel-id="selectHotel"
                 @prev-page="page => handleSearchNextPage(page)"
                 @next-page="page => handleSearchNextPage(page)"
+                @update:selected-destinations="updateSelectedDestinations"
             />
             <VacationDetailCard v-else />
         </div>
@@ -157,10 +163,21 @@ const selectedAdults = ref('2');
 const selectedChildren = ref('0');
 const selectedChildrenAges = ref<string[]>([]);
 
+const selectedDestinations = ref<string[]>([]);
+const destinations = ref<
+    {
+        country: string;
+        subDestinations: string[];
+    }[]
+>([]);
+
 const total = ref(0);
-const countryCitiesMap = ref<Record<string, string[]>>({});
 
 const lastQuery = ref<string>('');
+
+const updateSelectedDestinations = (val: string[]) => {
+    selectedDestinations.value = val;
+};
 
 async function handleSearch(params: {
     minPrice: string;
@@ -168,7 +185,6 @@ async function handleSearch(params: {
     adults: string;
     childrenAges: string[];
     hotelSearch: string;
-    selectedDestinations: string[];
     selectedOperators: string[];
     nights: number[];
     centerDistance?: number[];
@@ -196,8 +212,8 @@ async function handleSearch(params: {
             .length.toString();
     }
 
-    if (params.selectedDestinations)
-        query.set('location', params.selectedDestinations.join(','));
+    if (selectedDestinations.value.length)
+        query.set('location', selectedDestinations.value.join(','));
     if (params.selectedTransport)
         query.set('transportation', params.selectedTransport.join(','));
     if (params.dateRange) query.set('start_date', params.dateRange[0]);
@@ -251,17 +267,20 @@ async function handleSearch(params: {
         }
 
         // @ts-ignore
-        const totalResponse = (await $fetch(
-            '/api/vacations/total?' + query.toString(),
+        const totalResponse = await $fetch(
+            `/api/vacations/total?${query.toString()}`,
             {
                 method: 'GET',
             },
-        )) as {total: number; countries: Record<string, string[]>};
+        );
 
         if (totalResponse && totalResponse.total) {
             console.log('setting total', totalResponse.total);
             total.value = totalResponse.total;
-            countryCitiesMap.value = totalResponse.countries;
+        }
+
+        if (totalResponse?.countries) {
+            destinations.value = totalResponse.countries;
         }
     } catch (error) {
         console.error('Error fetching vacations:', error);

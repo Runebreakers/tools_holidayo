@@ -5,27 +5,16 @@
         >
             <!-- Left column with your filter or other UI -->
             <div class="col-span-1 flex-col gap-4 flex h-full">
-                <input
-                    type="text"
-                    class="input input-bordered"
-                    placeholder="Hľadať destináciu"
+                <MultiSelectDropdown
+                    v-if="destinations"
+                    :model-value="computedSelectedDestinations"
+                    :options="destinations"
+                    placeholder="Vyberte destinácie"
+                    always-open
+                    @update:model-value="
+                        val => $emit('update:selectedDestinations', val)
+                    "
                 />
-                <div
-                    class="flex flex-col border justify-center overflow-y-scroll h-fit max-h-full"
-                >
-                    <div
-                        v-for="(cities, country) in countryCitiesMap"
-                        :key="country"
-                        class="my-auto py-[8px]"
-                    >
-                        <VacationSearchDestinationFilterItem
-                            :key="country"
-                            :is-active="true"
-                            :country="country"
-                            :cities="cities"
-                        />
-                    </div>
-                </div>
             </div>
 
             <!-- Right column with the table -->
@@ -187,14 +176,27 @@
 import {ref} from 'vue';
 import type {Vacation} from '~/types/client/vacations';
 
-defineProps<{
+const props = defineProps<{
     vacations: Vacation[];
     total: number;
     currentPage: number;
-    countryCitiesMap: Record<string, string[]>;
+    destinations: {
+        country: string;
+        subDestinations: string[];
+    }[];
+    selectedDestinations: string[];
 }>();
 
-defineEmits(['selected-hotel-id', 'prev-page', 'next-page']);
+const computedSelectedDestinations = computed(() => {
+    return props.selectedDestinations;
+});
+
+defineEmits([
+    'selected-hotel-id',
+    'prev-page',
+    'next-page',
+    'update:selectedDestinations',
+]);
 
 const dateOptions = ref<string[]>([]);
 

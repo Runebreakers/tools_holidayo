@@ -130,9 +130,12 @@
                             Krajiny a destinácie
                         </div>
                         <MultiSelectDropdown
-                            v-model="selectedDestinations"
+                            :model-value="computedSelectedDestinations"
                             :options="destinations"
                             placeholder="Vyberte destinácie"
+                            @update:model-value="
+                                val => $emit('update:selectedDestinations', val)
+                            "
                         />
                     </div>
                 </div>
@@ -487,16 +490,48 @@
 </template>
 
 <script setup lang="ts">
-import {destinations} from '@/data/destinations.js';
 import {touroperators} from '@/data/touroperators.js';
 import {ref} from 'vue';
+
+const props = defineProps<{
+    selectedDestinations: string[];
+}>();
+
+const computedSelectedDestinations = computed(() => props.selectedDestinations);
+
+const emit = defineEmits<{
+    (
+        e: 'search',
+        payload: {
+            minPrice: string;
+            maxPrice: string;
+            adults: string;
+            childrenAges: string[];
+            hotelSearch: string;
+            selectedOperators: string[];
+            nights: number[];
+            centerDistance?: number[];
+            beachDistance?: number[];
+            dateRange: string[];
+            discountType: 'all' | 'last-minute' | 'first-moment';
+            hotelStars: number[];
+            selectedFacility: string[];
+            selectedMeal: string[];
+            selectedTransport: string[];
+            selectedTourType: string[];
+            tourId: string;
+            page: '1';
+        },
+    ): void;
+    (e: 'update:selectedDestinations', payload: string[]): void;
+}>();
+
 /* Refs */
 const minPrice = ref<string>('');
 const maxPrice = ref<string>('');
 const adults = ref<string>('');
 const childrenAges = ref<string>('');
 const hotelSearch = ref<string>('');
-const selectedDestinations = ref([]);
 const selectedOperators = ref([]);
 const nights = ref([0, 30]);
 const centerDistance = ref([0, 999999]);
@@ -550,33 +585,6 @@ const tourTypeOptions = ref<string[]>([
 
 const tourId = ref<string>('');
 
-const emit = defineEmits<{
-    (
-        e: 'search',
-        payload: {
-            minPrice: string;
-            maxPrice: string;
-            adults: string;
-            childrenAges: string[];
-            hotelSearch: string;
-            selectedDestinations: string[];
-            selectedOperators: string[];
-            nights: number[];
-            centerDistance?: number[];
-            beachDistance?: number[];
-            dateRange: string[];
-            discountType: 'all' | 'last-minute' | 'first-moment';
-            hotelStars: number[];
-            selectedFacility: string[];
-            selectedMeal: string[];
-            selectedTransport: string[];
-            selectedTourType: string[];
-            tourId: string;
-            page: '1';
-        },
-    ): void;
-}>();
-
 /* Methods */
 const onSearchClick = () => {
     const hotelStarsArrayBasedOnMaxHotelStars = Array.from(
@@ -592,7 +600,6 @@ const onSearchClick = () => {
         childrenAges:
             childrenAges.value?.split(',').map(age => age.trim()) || [],
         hotelSearch: hotelSearch.value,
-        selectedDestinations: selectedDestinations.value,
         selectedOperators: selectedOperators.value,
         nights: nights.value,
         centerDistance:
@@ -612,4 +619,30 @@ const onSearchClick = () => {
         page: '1',
     });
 };
+
+const destinations = ref<
+    {
+        country: string;
+        subDestinations: string[];
+    }[]
+>([]);
+
+const getLocations = async () => {
+    const result = await $fetch(
+        `/api/vacations/filters/locations?adults=${adults.value}&children_ages=${childrenAges.value}`,
+    );
+
+    if (result) {
+        destinations.value = result.initialCountries;
+    }
+};
+
+onMounted(() => {
+    getLocations();
+});
+
+// if adults/children change, fetch new locations
+watch([adults, childrenAges], () => {
+    getLocations();
+});
 </script>

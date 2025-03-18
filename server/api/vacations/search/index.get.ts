@@ -20,7 +20,8 @@ export default defineEventHandler(async event => {
                 : 2,
             sortBy:
                 searchParams.sort_by?.toString() ||
-                searchParams.sortBy?.toString(),
+                searchParams.sortBy?.toString() ||
+                'price-asc',
             hotelStars: searchParams.hotel_stars?.toString(),
             minPrice: searchParams.min_price
                 ? parseInt(searchParams.min_price as string, 10)
