@@ -35,18 +35,17 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue']);
 
-let noUiSlider;
 const slider = ref(null);
-const internalValues = ref([...props.modelValue]);
 
 const customWidth = props.width;
+const sliderInstance = ref(null);
 
 onMounted(async () => {
     const nouislider = await import('nouislider');
-    noUiSlider = nouislider.default;
+    const noUiSlider = nouislider.default;
 
-    const instance = noUiSlider.create(slider.value, {
-        start: internalValues.value,
+    sliderInstance.value = noUiSlider.create(slider.value, {
+        start: props.modelValue,
         connect: true,
         range: {
             min: props.min,
@@ -55,28 +54,30 @@ onMounted(async () => {
         step: props.step,
         tooltips: [true, true],
         format: {
-            to: value => Math.round(value),
-            from: value => Number(value),
+            to: v => Math.round(v),
+            from: v => +v,
         },
     });
 
-    // Emit updated values when user interacts with slider
-    instance.on('update', newValues => {
-        const roundedValues = newValues.map(v => Math.round(v));
-        internalValues.value = roundedValues;
-        emit('update:modelValue', roundedValues);
+    sliderInstance.value.on('update', values => {
+        // Emit up to parent
+        const rounded = values.map(v => Math.round(v));
+        emit('update:modelValue', rounded);
     });
-
-    // Reactively watch for external value changes
-    watch(
-        () => props.modelValue,
-        newVal => {
-            if (slider.value && slider.value.noUiSlider) {
-                slider.value.noUiSlider.set(newVal);
-            }
-        },
-    );
 });
+
+watch(
+    () => props.modelValue,
+    newVal => {
+        if (sliderInstance.value) {
+            const currentVals = sliderInstance.value.get().map(Number);
+            // Compare before calling set():
+            if (JSON.stringify(newVal) !== JSON.stringify(currentVals)) {
+                sliderInstance.value.set(newVal);
+            }
+        }
+    },
+);
 
 // Cleanup on component unmount
 onBeforeUnmount(() => {

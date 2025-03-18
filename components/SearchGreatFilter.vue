@@ -91,7 +91,6 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                    :checked="discountType === 'all'"
                                 />
                                 <span class="label-text">Všetko</span>
                             </label>
@@ -103,7 +102,6 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                    :checked="discountType === 'first-moment'"
                                 />
                                 <span class="label-text">First moment</span>
                             </label>
@@ -115,7 +113,6 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                    :checked="discountType === 'last-minute'"
                                 />
                                 <span class="label-text">Last minute</span>
                             </label>
@@ -182,7 +179,6 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="1"
-                                :checked="hotelStars === '1'"
                             />
                             <input
                                 v-model="hotelStars"
@@ -190,7 +186,6 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="2"
-                                :checked="hotelStars === '2'"
                             />
                             <input
                                 v-model="hotelStars"
@@ -198,7 +193,6 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="3"
-                                :checked="hotelStars === '3'"
                             />
                             <input
                                 v-model="hotelStars"
@@ -206,7 +200,6 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="4"
-                                :checked="hotelStars === '4'"
                             />
                             <input
                                 v-model="hotelStars"
@@ -214,7 +207,6 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="5"
-                                :checked="hotelStars === '5'"
                             />
                         </div>
                     </div>
@@ -591,6 +583,8 @@ const onSearchClick = () => {
         {length: parseInt(hotelStars.value)},
         (_, i) => i + 1,
     );
+
+    console.log('nights', nights.value);
     emit('search', {
         minPrice: minPrice.value,
         maxPrice: maxPrice.value,
@@ -606,9 +600,7 @@ const onSearchClick = () => {
                 ? undefined
                 : centerDistance.value,
         beachDistance:
-            beachDistance.value[1] === 999999
-                ? undefined
-                : centerDistance.value,
+            beachDistance.value[1] === 999999 ? undefined : beachDistance.value,
         dateRange: dateRange.value,
         discountType: discountType.value,
         hotelStars: hotelStarsArrayBasedOnMaxHotelStars,
