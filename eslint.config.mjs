@@ -5,5 +5,6 @@ export default withNuxt({
         'vue/multi-word-component-names': 'off',
         '@typescript-eslint/no-require-imports': 'off',
         '@typescript-eslint/no-explicit-any': 'warn',
+        '@typescript-eslint/ban-ts-comment': 'warn',
     },
 });
