@@ -233,11 +233,11 @@
                                                     class="text-sm text-gray-400"
                                                     >Vek detí:
                                                     {{
-                                                        tailoredVacationSubmisionDetails.travelers.substring(
-                                                            tailoredVacationSubmisionDetails.travelers.indexOf(
+                                                        tailoredVacationSubmisionDetails.travelers?.substring(
+                                                            tailoredVacationSubmisionDetails.travelers?.indexOf(
                                                                 '(',
                                                             ) + 1,
-                                                            tailoredVacationSubmisionDetails.travelers.lastIndexOf(
+                                                            tailoredVacationSubmisionDetails.travelers?.lastIndexOf(
                                                                 ')',
                                                             ),
                                                         )
@@ -248,11 +248,11 @@
                                                 class="font-semibold text-primary text-end text-sm"
                                             >
                                                 {{
-                                                    tailoredVacationSubmisionDetails.travelers.substring(
-                                                        tailoredVacationSubmisionDetails.travelers.indexOf(
+                                                    tailoredVacationSubmisionDetails.travelers?.substring(
+                                                        tailoredVacationSubmisionDetails.travelers?.indexOf(
                                                             '+',
                                                         ) + 1,
-                                                        tailoredVacationSubmisionDetails.travelers.lastIndexOf(
+                                                        tailoredVacationSubmisionDetails.travelers?.lastIndexOf(
                                                             ' ',
                                                         ),
                                                     )
