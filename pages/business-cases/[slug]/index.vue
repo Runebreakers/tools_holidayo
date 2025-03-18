@@ -101,7 +101,33 @@
                                             class="bg-red-500/5 h-[40px] w-[40px] rounded-[6px] padding-[6px] flex items-center justify-center"
                                         >
                                             <Icon
+                                                v-if="
+                                                    selectedTransport ===
+                                                    'plane'
+                                                "
                                                 icon="tabler:plane-departure"
+                                                class="w-6 h-6 text-red-500"
+                                            />
+                                            <Icon
+                                                v-if="
+                                                    selectedTransport === 'bus'
+                                                "
+                                                icon="tabler:bus"
+                                                class="w-6 h-6 text-red-500"
+                                            />
+                                            <Icon
+                                                v-if="
+                                                    selectedTransport ===
+                                                    'train'
+                                                "
+                                                icon="tabler:train"
+                                                class="w-6 h-6 text-red-500"
+                                            />
+                                            <Icon
+                                                v-if="
+                                                    selectedTransport === 'car'
+                                                "
+                                                icon="tabler:car"
                                                 class="w-6 h-6 text-red-500"
                                             />
                                         </div>
@@ -119,12 +145,24 @@
                                                     }}
                                                 </p>
                                                 <span
+                                                    v-if="
+                                                        selectedTransport ===
+                                                        'plane'
+                                                    "
                                                     class="text-sm text-gray-400"
                                                     >{{
                                                         selectedAirport.join(
                                                             ',',
                                                         )
                                                     }}</span
+                                                >
+                                                <span
+                                                    v-if="
+                                                        selectedTransport ===
+                                                        'bus'
+                                                    "
+                                                    class="text-sm text-gray-400"
+                                                    >{{ busStop }}</span
                                                 >
                                             </div>
                                         </div>
@@ -452,7 +490,7 @@
                                                 {{ selectedAirport.join(',') }}
                                             </summary>
                                             <ul
-                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-full p-2 shadow"
                                             >
                                                 <li
                                                     v-for="airport in airportOptions"
@@ -681,7 +719,7 @@
                                                 {{ selectedRoomType.join(',') }}
                                             </summary>
                                             <ul
-                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-60 p-2 shadow"
                                             >
                                                 <li
                                                     v-for="roomType in roomTypeOptions"
@@ -720,7 +758,7 @@
                                                 }}
                                             </summary>
                                             <ul
-                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-52 p-2 shadow-sm"
+                                                class="menu dropdown-content bg-base-100 rounded-box z-30 w-full p-2 shadow"
                                             >
                                                 <li
                                                     v-for="meal in dietOptions"
