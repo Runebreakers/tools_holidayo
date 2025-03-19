@@ -6,7 +6,7 @@
                 type="text"
                 placeholder="Hľadať termín"
                 class="input input-bordered w-full max-w-xs"
-            />
+            >
             <select
                 v-model="selectedMonth"
                 class="select select-bordered w-full"
@@ -69,7 +69,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br />
+                                >DÁTUM DO<br >
                                 ČAS ODLETU</span
                             >
                             <Icon icon="uil:sort" class="h-6 w-6" />
@@ -80,7 +80,7 @@
                             class="flex gap-4 justify-between items-center cursor-pointer"
                         >
                             <span
-                                >DÁTUM DO<br />
+                                >DÁTUM DO<br >
                                 ČAS PRÍLETU</span
                             >
                         </div>

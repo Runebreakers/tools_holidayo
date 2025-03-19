@@ -1,6 +1,6 @@
 <template>
     <div class="drawer drawer-end z-30">
-        <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+        <input id="my-drawer" type="checkbox" class="drawer-toggle" >
         <div class="drawer-content">
             <!-- Page content here -->
             <label for="my-drawer" class="btn btn-primary drawer-button">
@@ -88,7 +88,7 @@
                         <input
                             v-model="destinationOrHotel"
                             class="input input-bordered"
-                        />
+                        >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -106,7 +106,7 @@
                                     :value="transport"
                                     :name="transport"
                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
-                                />
+                                >
                                 <div class="text-gray-500">
                                     {{ getTransportTypeLabel(transport) }}
                                 </div>
@@ -150,7 +150,7 @@
                         class="flex flex-col gap-2 text-gray-500"
                     >
                         Napíšte preferované mesto odjazdu
-                        <input v-model="busStop" class="input input-bordered" />
+                        <input v-model="busStop" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
@@ -274,7 +274,7 @@
                         <input
                             v-model="maxiumTotalPrice"
                             class="input input-bordered"
-                        />
+                        >
                     </div>
 
                     <div class="flex flex-row gap-2">
@@ -285,12 +285,12 @@
                                     v-model="startDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                />
+                                >
                                 <input
                                     v-model="endDate"
                                     type="date"
                                     class="input input-bordered flex-1"
-                                />
+                                >
                             </div>
                         </div>
                     </div>
@@ -301,7 +301,7 @@
                             <input
                                 v-model="nightFrom"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -309,7 +309,7 @@
                             <input
                                 v-model="nightTo"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
                     </div>
 
@@ -358,7 +358,7 @@
                                 v-model="childrenAge"
                                 class="input input-bordered"
                                 placeholder="Oddeľujte čiarkou (,)"
-                            />
+                            >
                         </div>
                     </div>
 
@@ -380,7 +380,7 @@
                             <input
                                 v-model="firstName"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
 
                         <div class="flex flex-col gap-2 text-gray-500 flex-1">
@@ -388,18 +388,18 @@
                             <input
                                 v-model="lastName"
                                 class="input input-bordered"
-                            />
+                            >
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Email
-                        <input v-model="email" class="input input-bordered" />
+                        <input v-model="email" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-col gap-2 text-gray-500">
                         Tel. číslo
-                        <input v-model="phone" class="input input-bordered" />
+                        <input v-model="phone" class="input input-bordered" >
                     </div>
 
                     <div class="flex flex-row gap-3">

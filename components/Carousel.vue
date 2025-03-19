@@ -15,7 +15,7 @@
                     :src="item"
                     alt="Drink"
                     class="w-full object-cover p-1 rounded-3xl"
-                />
+                >
             </div>
         </div>
 

@@ -56,7 +56,7 @@
                                                         >
                                                             <img
                                                                 src="https://travelpro.com/cdn/shop/articles/shutterstock_1181523733_1024x1024.webp"
-                                                            />
+                                                            >
                                                         </div>
                                                     </div>
                                                     <div class="space-y-1">

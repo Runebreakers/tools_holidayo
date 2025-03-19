@@ -1,7 +1,7 @@
 <template>
     <div class="container mx-auto flex flex-col gap-8">
         <div
-            class="bg-base-100 grid grid-cols-3 sm:flex-row items-start rounded-[6px] p-[24px] gap-[26px]"
+            class="bg-base-100 grid grid-cols-1 lg:grid-cols-3 sm:flex-row items-start rounded-[6px] p-[24px] gap-[26px]"
         >
             <!-- Block 1 -->
             <div class="flex-col gap-[20px] flex-1 flex">
@@ -21,7 +21,7 @@
 
                 <div class="flex flex-row gap-[18px]">
                     <!-- Min price-->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Cena od</div>
                         <label
                             class="input input-bordered flex items-center gap-2"
@@ -30,7 +30,7 @@
                                 v-model="minPrice"
                                 type="number"
                                 class="w-40"
-                            />
+                            >
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -38,7 +38,7 @@
                         </label>
                     </div>
                     <!-- Max price -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">do</div>
                         <label
                             class="input input-bordered flex items-center gap-2"
@@ -47,7 +47,7 @@
                                 v-model="maxPrice"
                                 type="number"
                                 class="w-40"
-                            />
+                            >
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -57,26 +57,26 @@
                 </div>
 
                 <div class="flex flex-row gap-[18px]">
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2  w-1/2">
                         <!-- Number of adults-->
                         <div class="flex-col flex flex-1 gap-2">
                             <div class="text-sm text-gray-500">Dospelí</div>
                             <input
                                 v-model="adults"
                                 type="number"
-                                class="input input-bordered w-full max-w-xs"
-                            />
+                                class="input input-bordered w-full"
+                            >
                         </div>
                     </div>
                     <!-- Children ages -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Veky detí</div>
                         <input
                             v-model="childrenAges"
                             type="text"
                             class="input input-bordered"
                             placeholder="Oddeľujte čiarkou (,)"
-                        />
+                        >
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -102,7 +102,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -113,7 +113,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -123,7 +123,7 @@
 
             <!-- Block 2 -->
             <div class="flex-col gap-[20px] flex-1 flex">
-                <div class="flex flex-row gap-[18px]">
+                <div class="flex flex-row gap-[18px] w-full">
                     <!-- Destinations-->
                     <div class="flex-col flex flex-1 gap-2">
                         <div class="text-sm text-gray-500">
@@ -141,7 +141,7 @@
                 </div>
 
                 <!-- Hotel ID -->
-                <div class="flex-col flex flex-1 gap-2">
+                <div class="flex-col flex flex-1 gap-2 w-full">
                     <div class="text-sm text-gray-500">
                         Názov hotela alebo Master ID
                     </div>
@@ -149,7 +149,7 @@
                         v-model="hotelSearch"
                         type="text"
                         class="input input-bordered"
-                    />
+                    >
                 </div>
 
                 <!-- Hotel types -->
@@ -173,7 +173,7 @@
 
                 <div class="flex flex-row w-full gap-4">
                     <!-- Facilities -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Úroveň hotela</div>
                         <div class="rating mb-4 gap-2">
                             <input
@@ -182,54 +182,46 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="1"
-                            />
+                            >
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="2"
-                            />
+                            >
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="3"
-                            />
+                            >
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="4"
-                            />
+                            >
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="5"
-                            />
+                            >
                         </div>
                     </div>
 
                     <!-- Room types -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Facilities</div>
-                        <select
+                        <MultiSelectDropdown
                             v-model="selectedFacility"
-                            class="select select-bordered select-md w-full max-w-xs"
-                        >
-                            <option value="" />
-                            <option
-                                v-for="facility in facilities"
-                                :key="facility"
-                                :value="facility"
-                            >
-                                {{ facility }}
-                            </option>
-                        </select>
+                            :options="facilities"
+                            placeholder="Vyberte facility"
+                        />
                     </div>
                 </div>
             </div>
@@ -237,80 +229,56 @@
             <!-- Block 3 -->
             <div class="flex-col gap-[20px] flex-1 flex">
                 <!-- Travel agency -->
-                <div class="flex-col flex flex-1 gap-2">
+                <div class="flex-col flex flex-1 gap-2 w-full">
                     <div class="text-sm text-gray-500">Cestovná kancelária</div>
                     <MultiSelectDropdown
                         v-model="selectedOperators"
-                        :options="touroperators"
+                        :options="travelOffices"
                         placeholder="Vyberte destinácie"
                     />
                 </div>
 
                 <div class="flex flex-row w-full gap-4">
                     <!-- Strava -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Strava</div>
-                        <select
+                        <MultiSelectDropdown
                             v-model="selectedMeal"
-                            class="select select-bordered select-md w-full max-w-xs"
-                        >
-                            <option value="" />
-                            <option
-                                v-for="mealType in cateringOptions"
-                                :key="mealType"
-                                :value="mealType"
-                            >
-                                {{ mealType }}
-                            </option>
-                        </select>
+                            :options="cateringOptions"
+                            placeholder="Vyberte stravu"
+                        />
                     </div>
 
                     <!-- Transportation -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Doprava</div>
-                        <select
+                        <MultiSelectDropdown
                             v-model="selectedTransport"
-                            class="select select-bordered select-md w-full max-w-xs"
-                        >
-                            <option value="" />
-                            <option
-                                v-for="transport in transportationOptions"
-                                :key="transport"
-                                :value="transport"
-                            >
-                                {{ transport }}
-                            </option>
-                        </select>
+                            :options="transportationOptions"
+                            placeholder="Vyberte dopravu"
+                        />
                     </div>
                 </div>
 
                 <div class="flex flex-row w-full gap-4">
                     <!-- Tour types -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Typ zájazdu</div>
-                        <select
+                        <MultiSelectDropdown
                             v-model="selectedTourType"
-                            class="select select-bordered select-md w-full max-w-xs"
-                        >
-                            <option value="" />
-                            <option
-                                v-for="type in tourTypeOptions"
-                                :key="type"
-                                :value="type"
-                            >
-                                {{ type }}
-                            </option>
-                        </select>
+                            :options="tourTypeOptions"
+                            placeholder="Vyberte typ"
+                        />
                     </div>
 
                     <!-- Appointment number -->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <div class="text-sm text-gray-500">Číslo termínu</div>
                         <input
                             v-model="tourId"
                             type="text"
                             class="input input-bordered"
-                        />
+                        >
                     </div>
                 </div>
 
@@ -547,41 +515,16 @@ const dateRange = ref<string[]>([
 ]); //[isoDate, isoDate]
 const discountType = ref<'all' | 'last-minute' | 'first-moment'>('all');
 const hotelStars = ref('5');
-const facilities = ref<string[]>([
-    'wifi',
-    'parking',
-    'pool',
-    'restaurant',
-    'bar',
-    'gym',
-    'spa',
-    'pets',
-]);
+const facilities = ref<string[]>([]);
 const selectedFacility = ref<string[]>([]);
 const selectedMeal = ref<string[]>([]);
-const cateringOptions = ref<string[]>([
-    'All Inclusive Ultra',
-    'All Inclusive',
-    'Plná penzia',
-    'Polpenzia',
-    'Raňajky',
-    'Bez stravy',
-]);
+const cateringOptions = ref<string[]>([]);
 
 const selectedTransport = ref<string[]>([]);
-const transportationOptions = ref<string[]>([
-    'plane-bratislava',
-    'plane-kosice',
-    'plane-poprad',
-]);
+const transportationOptions = ref<string[]>([]);
 
 const selectedTourType = ref<string[]>([]);
-const tourTypeOptions = ref<string[]>([
-    'poznávacie',
-    'plážové',
-    'lyžiarske',
-    'wellness',
-]);
+const tourTypeOptions = ref<string[]>([]);
 
 const tourId = ref<string>('');
 
@@ -626,6 +569,7 @@ const destinations = ref<
         subDestinations: string[];
     }[]
 >([]);
+const travelOffices = ref<string[]>([]);
 
 const getLocations = async () => {
     const result = await $fetch(
@@ -637,8 +581,53 @@ const getLocations = async () => {
     }
 };
 
+const getVacationTypes = async () => {
+    const result = await $fetch('/api/vacations/filters/vacation-types');
+
+    if (result) {
+        tourTypeOptions.value = result.initialTypes;
+    }
+};
+
+const getMealTypes = async () => {
+    const result = await $fetch('/api/vacations/filters/catering');
+
+    if (result) {
+        cateringOptions.value = result.initialCatering;
+    }
+};
+
+const getTravelOffices = async () => {
+    const result = await $fetch('/api/vacations/filters/travel_office');
+
+    if (result) {
+        travelOffices.value = result.initialTravelOffice;
+    }
+}
+
+const getFacilities = async () => {
+    const result = await $fetch('/api/vacations/filters/facilities');
+
+    if (result) {
+        facilities.value = result.initialFacilities;
+    }
+};
+
+const getTransportation = async () => {
+    const result = await $fetch('/api/vacations/filters/transportation');
+
+    if (result) {
+        transportationOptions.value = result.initialTransportation;
+    }
+};
+
 onMounted(() => {
     getLocations();
+    getVacationTypes();
+    getMealTypes();
+    getTravelOffices();
+    getFacilities();
+    getTransportation();
 });
 
 // if adults/children change, fetch new locations

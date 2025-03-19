@@ -26,7 +26,7 @@
                 type="text"
                 placeholder="Search..."
                 class="w-[94%] m-2 p-2 border border-gray-300 rounded-lg focus:outline-none"
-            />
+            >
 
             <!-- Selected Options as Badges -->
             <div class="p-2 max-h-[100px] overflow-y-auto gap-2 flex flex-wrap">
@@ -75,7 +75,7 @@
                                     @change.stop="
                                         toggleParentSelection(destination)
                                     "
-                                />
+                                >
                                 <span class="text-gray-800 font-semibold">{{
                                     destination.country
                                 }}</span>
@@ -134,7 +134,7 @@
                                                 sub,
                                             )
                                     "
-                                />
+                                >
                                 <span class="text-gray-800">{{ sub }}</span>
                             </div>
                             <span

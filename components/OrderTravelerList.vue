@@ -25,7 +25,7 @@
                                             'https://avatar.iran.liara.run/public/37'
                                         "
                                         alt="Avatar"
-                                    />
+                                    >
                                 </div>
                             </div>
                             <div>
