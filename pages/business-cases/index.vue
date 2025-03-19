@@ -441,7 +441,6 @@ const fetchBusinessCases = async () => {
         totalPages.value = Math.ceil(response.total / maxItemsPerPage);
     } catch (error) {
         console.error('Error fetching orders:', error);
-        // Handle error appropriately
     }
 };
 

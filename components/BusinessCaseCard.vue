@@ -304,7 +304,7 @@ const getBusinessCaseStatusLabel = (status: string) => {
         case 'ended':
             return 'Ukončené';
         case 'closed':
-            return 'Uzavreté';
+            return 'Failed';
         default:
             return '';
     }
