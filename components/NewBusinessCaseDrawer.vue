@@ -752,9 +752,9 @@ watch(
                     vacationSubmission.dates ?? '',
                 )[3];
                 adults.value =
-                    parseString(vacationSubmission.travelers ?? '')[0] ?? '1';
+                    parseString(vacationSubmission.travelers ?? '')[0] ?? '2';
                 children.value =
-                    parseString(vacationSubmission.travelers ?? '')[1] ?? '1';
+                    parseString(vacationSubmission.travelers ?? '')[1] ?? '0';
                 childrenAge.value =
                     parseString(vacationSubmission.travelers ?? '')[2] ?? '';
             }
