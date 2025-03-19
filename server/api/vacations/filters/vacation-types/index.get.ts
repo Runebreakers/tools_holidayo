@@ -3,7 +3,7 @@ import type { Badges } from '~/types/client/vacations';
 import {getAppRequestUrl} from '~/utils/getRequestUrl';
 
 
-export default defineEventHandler(async event => {
+export default defineEventHandler(async () => {
     try {
         const url = `${getAppRequestUrl()}/api/vacations/filters/vacation-types`;
         const res = await fetch(url);

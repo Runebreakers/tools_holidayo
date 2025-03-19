@@ -1,4 +1,4 @@
-import {defineEventHandler, getQuery, createError} from 'h3';
+import {defineEventHandler, createError} from 'h3';
 import {serverSupabaseClient} from '#supabase/server';
 import type {Database} from '~/types/database.types';
 
