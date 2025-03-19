@@ -14,9 +14,6 @@
                             class="w-4 h-4"
                         />udalosť
                     </button>
-                    <!-- <button class="btn btn-sm">
-                        <Icon icon="tabler:mail-forward" class="w-4 h-4" />email
-                    </button> -->
                 </div>
             </div>
             <div class="mt-1">
@@ -38,13 +35,6 @@
                         >
                             <td>
                                 <div class="flex gap-2 items-center">
-                                    <!-- <div class="avatar">
-                                        <div class="mask mask-circle h-9 w-9">
-                                            <img
-                                                src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/martin.webp"
-                                            >
-                                        </div>
-                                    </div> -->
                                     <div class="items-center">
                                         <p
                                             class="text-sm font-medium text-nowrap"

@@ -1,6 +1,7 @@
 <template>
     <div class="container mx-auto flex flex-col gap-8">
         <Breadcrumbs title="Business cases" />
+        <!-- <BusinessCasesStats/> -->
         <!-- Business Cases Table -->
         <div class="overflow-x-auto rounded-lg bg-base-100 relative">
             <!-- Filters -->
@@ -96,7 +97,7 @@
                         <th>Zákazník</th>
                         <th>Status</th>
                         <th>Agent</th>
-                        <th>Posledná poznámka</th>
+                        <th>Posledná akcia</th>
                         <th />
                     </tr>
                 </thead>
@@ -124,14 +125,6 @@
                         </td>
                         <td>
                             <div class="flex items-center gap-3">
-                                <!-- <div class="avatar">
-                                    <div class="mask mask-squircle h-12 w-12">
-                                        <img
-                                            :src="'https://avatar.iran.liara.run/public/37'"
-                                            alt="Avatar"
-                                        >
-                                    </div>
-                                </div> -->
                                 <div>
                                     <div class="font-semibold">
                                         {{ businessCaseItem.name }}
@@ -182,27 +175,6 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <!-- <div
-                                        v-if="
-                                            !!businessCaseItem.agency
-                                                ?.first_name &&
-                                            !!businessCaseItem.agency?.last_name
-                                        "
-                                        class="font-semibold text-gray-500 uppercase"
-                                    >
-                                        {{
-                                            businessCaseItem.agency
-                                                ?.first_name?.[0] ?? ''
-                                        }}
-                                        {{
-                                            businessCaseItem.agency
-                                                ?.last_name?.[0] ?? ''
-                                        }}
-                                        {{
-                                            businessCaseItem.agency
-                                                ?.last_name?.[1] ?? ''
-                                        }}
-                                    </div> -->
                                     <div
                                         class="font-semibold text-gray-500 uppercase"
                                     >
@@ -214,37 +186,92 @@
                                         }}
                                     </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div
-                                v-if="
-                                    getLatestBusinessCaseNote(businessCaseItem)
-                                "
-                            >
-                                <span
+                                <div
                                     v-if="
                                         getLatestBusinessCaseNote(
                                             businessCaseItem,
-                                        ).created_at
+                                        )
                                     "
-                                    class="text-xs text-gray-500 block"
-                                >
-                                    {{
-                                        dayjs(
-                                            getLatestBusinessCaseNote(
-                                                businessCaseItem,
-                                            ).created_at,
-                                        ).format('DD.MM.YYYY, HH:mm')
-                                    }}
-                                </span>
-                                <span class="text-sm">
-                                    {{
+                                    class="tooltip"
+                                    :data-tip="
                                         getLatestBusinessCaseNote(
                                             businessCaseItem,
-                                        ).text
-                                    }}
-                                </span>
+                                        )
+                                    "
+                                >
+                                    <Icon
+                                        icon="tabler:message-dots"
+                                        class="last-note w-5 h-5 text-primary"
+                                    />
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="relative rounded-full text-error bg-opacity-10 h-10 w-10 flex items-center justify-center"
+                                    :class="{
+                                        'bg-red-500 text-red-500':
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.type === 'email',
+                                        'bg-green-500 text-green-500':
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.type === 'phone',
+                                        'bg-primary text-primary':
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.type === 'in_person',
+                                    }"
+                                >
+                                    <Icon
+                                        v-if="
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.type
+                                        "
+                                        :icon="
+                                            businessCaseEventTypeMapping[
+                                                getLatestBusinessCaseEvent(
+                                                    businessCaseItem,
+                                                )?.type ?? 'email'
+                                            ].icon
+                                        "
+                                        class="w-6 h-6"
+                                    />
+                                </div>
+                                <div
+                                    v-if="
+                                        getLatestBusinessCaseEvent(
+                                            businessCaseItem,
+                                        )
+                                    "
+                                >
+                                    <span
+                                        v-if="
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.created_at
+                                        "
+                                        class="text-xs text-gray-500 block"
+                                    >
+                                        {{
+                                            dayjs(
+                                                getLatestBusinessCaseEvent(
+                                                    businessCaseItem,
+                                                )?.created_at,
+                                            ).format('DD.MM.YYYY, HH:mm')
+                                        }}
+                                    </span>
+                                    <span class="text-sm">
+                                        {{
+                                            getLatestBusinessCaseEvent(
+                                                businessCaseItem,
+                                            )?.text
+                                        }}
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <th>
@@ -295,6 +322,7 @@ import {
     businessCaseStatusMapping,
     type BusinessCase,
 } from '~/types/client/business-cases';
+import {businessCaseEventTypeMapping} from '~/types/client/business-cases';
 import {useRouter, useRoute} from 'vue-router';
 import dayjs from 'dayjs';
 
@@ -356,16 +384,27 @@ const allAgencies = ref<
 >([]);
 const currentBusinessCase = ref<BusinessCase | null>(null);
 
-const getLatestBusinessCaseNote = (item: BusinessCase) => {
+const getLatestBusinessCaseEvent = (item: BusinessCase) => {
     if (item.businessCaseEvents.length > 0) {
         const latestEvent =
             item.businessCaseEvents[item.businessCaseEvents.length - 1];
-        return {
-            text: latestEvent.text,
-            created_at: latestEvent.created_at,
-        };
+        return latestEvent;
     }
-    return {text: '', created_at: null};
+    return null;
+};
+
+const getLatestBusinessCaseNote = (businessCase: BusinessCase) => {
+    if (
+        businessCase.businessCaseNotes &&
+        businessCase.businessCaseNotes.length > 0
+    ) {
+        const latestNote =
+            businessCase.businessCaseNotes[
+                businessCase.businessCaseNotes.length - 1
+            ];
+        return latestNote.text;
+    }
+    return null;
 };
 
 const onEditBC = (businessCase: BusinessCase) => {
@@ -402,7 +441,6 @@ const fetchBusinessCases = async () => {
         totalPages.value = Math.ceil(response.total / maxItemsPerPage);
     } catch (error) {
         console.error('Error fetching orders:', error);
-        // Handle error appropriately
     }
 };
 

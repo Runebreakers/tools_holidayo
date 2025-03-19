@@ -5,9 +5,13 @@ import type {Database} from '~/types/database.types';
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseServiceRole<Database>(event);
     const businessCaseId = getRouterParam(event, 'id');
+    const businessCaseIdAsNumber = Number(businessCaseId);
 
-    if (!businessCaseId) {
-        throw createError({statusCode: 400, statusMessage: 'Missing ID'});
+    if (!businessCaseId || isNaN(businessCaseIdAsNumber)) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'Invalid or missing ID',
+        });
     }
 
     const {data, error} = await supabase
@@ -18,9 +22,9 @@ export default defineEventHandler(async event => {
             BUSINESS_CASES_EVENTS (*),
             BUSINESS_CASE_NOTES (*),
             TAILORED_VACATIONS_SUBMISSION (*)
-          `,
+        `,
         )
-        .eq('id', businessCaseId)
+        .eq('id', businessCaseIdAsNumber)
         .single();
 
     if (error) {

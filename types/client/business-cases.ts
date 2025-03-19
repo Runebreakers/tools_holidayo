@@ -22,7 +22,7 @@ export const businessCaseStatusMapping = {
     closed: {
         text: 'text-green-500',
         bg: 'bg-green-100',
-        title: 'Uzavreté',
+        title: 'Failed',
     },
 };
 
