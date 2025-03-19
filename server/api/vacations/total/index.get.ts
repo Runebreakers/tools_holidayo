@@ -310,6 +310,7 @@ export default defineEventHandler(async event => {
             country: string;
             subDestinations: string[];
         }[] = [];
+
         Object.values(aggregatedData).forEach((obj: any) => {
             const {country, city} = obj;
             const countryIndex = countries.findIndex(
@@ -323,6 +324,12 @@ export default defineEventHandler(async event => {
             } else {
                 countries[countryIndex].subDestinations.push(city);
             }
+        });
+
+        // sort countries and subDestinations alphabetically
+        countries.sort((a, b) => a.country.localeCompare(b.country));
+        countries.forEach(country => {
+            country.subDestinations.sort();
         });
 
         // numberOfHotelsPerCountry

@@ -63,19 +63,29 @@
                         @click="toggleParentVisibility(destination.country)"
                     >
                         <label
-                            class="flex items-center space-x-2 cursor-pointer"
+                            class="flex items-center space-x-2 cursor-pointer w-full justify-between mr-8"
                         >
-                            <input
-                                type="checkbox"
-                                :checked="isParentSelected(destination.country)"
-                                class="checkbox checkbox-primary"
-                                @change.stop="
-                                    toggleParentSelection(destination)
-                                "
-                            />
-                            <span class="text-gray-800 font-semibold">{{
-                                destination.country
-                            }}</span>
+                            <div class="flex items-center space-x-2">
+                                <input
+                                    type="checkbox"
+                                    :checked="
+                                        isParentSelected(destination.country)
+                                    "
+                                    class="checkbox checkbox-primary"
+                                    @change.stop="
+                                        toggleParentSelection(destination)
+                                    "
+                                />
+                                <span class="text-gray-800 font-semibold">{{
+                                    destination.country
+                                }}</span>
+                            </div>
+                            <span
+                                v-if="destinationCounts[destination.country]"
+                                class="text-gray-500"
+                            >
+                                {{ destinationCounts[destination.country] }}
+                            </span>
                         </label>
                         <svg
                             v-if="destination.subDestinations.length > 0"
@@ -105,19 +115,34 @@
                         <label
                             v-for="sub in destination.subDestinations"
                             :key="sub"
-                            class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg cursor-pointer"
+                            class="flex items-center justify-between space-x-2 p-2 hover:bg-gray-100 rounded-lg cursor-pointer mr-8"
                         >
-                            <input
-                                type="checkbox"
-                                :checked="
-                                    isChildSelected(destination.country, sub)
-                                "
-                                class="checkbox checkbox-accent"
-                                @change="
-                                    () => toggleChildSelection(destination, sub)
-                                "
-                            />
-                            <span class="text-gray-800">{{ sub }}</span>
+                            <div class="flex items-center space-x-2">
+                                <input
+                                    type="checkbox"
+                                    :checked="
+                                        isChildSelected(
+                                            destination.country,
+                                            sub,
+                                        )
+                                    "
+                                    class="checkbox checkbox-accent"
+                                    @change="
+                                        () =>
+                                            toggleChildSelection(
+                                                destination,
+                                                sub,
+                                            )
+                                    "
+                                />
+                                <span class="text-gray-800">{{ sub }}</span>
+                            </div>
+                            <span
+                                v-if="destinationCounts[sub]"
+                                class="text-gray-500"
+                            >
+                                {{ destinationCounts[sub] }}
+                            </span>
                         </label>
                     </div>
                 </div>
@@ -160,7 +185,9 @@ const props = defineProps({
     modelValue: {type: Array, default: () => []},
     placeholder: {type: String, default: 'Select options'},
     alwaysOpen: {type: Boolean, default: false},
+    destinationCounts: {type: Object, default: () => ({})},
 });
+
 const emit = defineEmits(['update:modelValue']);
 
 // Reactive State

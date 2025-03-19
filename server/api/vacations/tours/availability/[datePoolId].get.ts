@@ -54,6 +54,7 @@ export default defineEventHandler(async event => {
                 name: string;
                 discountedPrice: string;
                 price: string;
+                count: number;
             }[];
         };
         return {

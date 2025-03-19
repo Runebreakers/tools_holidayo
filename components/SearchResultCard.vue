@@ -9,6 +9,7 @@
                     v-if="destinations"
                     :model-value="computedSelectedDestinations"
                     :options="destinations"
+                    :destination-counts="destinationCounts"
                     placeholder="Vyberte destinácie"
                     always-open
                     @update:model-value="
@@ -185,6 +186,7 @@ const props = defineProps<{
         subDestinations: string[];
     }[];
     selectedDestinations: string[];
+    destinationCounts: Record<string, number>;
 }>();
 
 const computedSelectedDestinations = computed(() => {

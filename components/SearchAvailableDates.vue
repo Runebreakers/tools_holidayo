@@ -201,17 +201,17 @@
                     </td>
                     <td>
                         <button
-                            class="btn btn-sm btn-primary"
+                            class="btn btn-sm btn-primary min-w-[113px]"
+                            :class="{
+                                'btn-primary': !wasAvailabilityChecked.includes(
+                                    entry.id,
+                                ),
+                                'btn-success': wasAvailabilityChecked.includes(
+                                    entry.id,
+                                ),
+                            }"
                             :disabled="loadingAvailability?.length > 0"
-                            @click.stop="
-                                $emit('check-availability', {
-                                    hotelSlug,
-                                    datePoolId: entry.id,
-                                    adults: selectedAdults,
-                                    children: selectedChildren,
-                                    childrenAges: selectedChildrenAges,
-                                })
-                            "
+                            @click.stop="emitCheckAvailability(entry.id)"
                         >
                             <span
                                 v-if="loadingAvailability === entry.id"
@@ -219,7 +219,10 @@
                             />
 
                             {{
-                                loadingAvailability === entry.id ? '' : 'Overiť'
+                                wasAvailabilityChecked.includes(entry.id) &&
+                                loadingAvailability !== entry.id
+                                    ? 'Overené'
+                                    : 'Overiť'
                             }}
                         </button>
                     </td>
@@ -248,9 +251,10 @@ const props = defineProps<{
     selectedChildrenAges: string[];
     hotelSlug: string;
     loadingAvailability: string;
+    wasAvailabilityChecked: string[];
 }>();
 
-defineEmits(['hotel-slug-selected', 'check-availability']);
+const emits = defineEmits(['hotel-slug-selected', 'check-availability']);
 
 const search = ref('');
 const selectedMonth = ref('');
@@ -258,6 +262,15 @@ type DataType = (typeof data.value)[number];
 const sortKey = ref<keyof DataType>('dateIn');
 
 const sortOrder = ref(1);
+const emitCheckAvailability = (datePoolId: string) => {
+    emits('check-availability', {
+        hotelSlug: props.hotelSlug,
+        datePoolId,
+        adults: props.selectedAdults,
+        children: props.selectedChildren,
+        childrenAges: props.selectedChildrenAges,
+    });
+};
 
 const data = computed(() =>
     props.datePools.map(datePool => ({

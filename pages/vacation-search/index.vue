@@ -63,6 +63,7 @@
                 :vacations="vacations"
                 :total="total"
                 :destinations="destinations"
+                :destination-counts="destinationCounts"
                 :current-page="currentPage"
                 :selected-destinations="selectedDestinations"
                 @selected-hotel-id="selectHotel"
@@ -87,6 +88,7 @@
                 :selected-children="selectedChildren"
                 :selected-children-ages="selectedChildrenAges"
                 :hotel-slug="selectedHotel.urlSlug"
+                :was-availability-checked="wasAvailabilityCheckedFor"
                 :loading-availability="loadingAvailabilityForDatePoolId"
                 @hotel-slug-selected="handleHotelSlugSelected"
                 @check-availability="checkAvailability"
@@ -117,6 +119,7 @@
                                 <th>Strava</th>
                                 <th>Stav</th>
                                 <th>Poplatky</th>
+                                <th>Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -163,7 +166,7 @@
                                             <template
                                                 v-if="addon.id === 'per-adult'"
                                             >
-                                                Za dospelého:
+                                                Dosp.
                                                 <strong>{{
                                                     addon.discountedPrice
                                                 }}</strong>
@@ -173,7 +176,7 @@
                                                     addon.id === 'per-child'
                                                 "
                                             >
-                                                Za dieťa:
+                                                | Dieťa
                                                 <strong>{{
                                                     addon.discountedPrice
                                                 }}</strong>
@@ -183,7 +186,7 @@
                                                     addon.id === 'per-infant'
                                                 "
                                             >
-                                                Za novorodenca:
+                                                | Novor.
                                                 <strong>{{
                                                     addon.discountedPrice
                                                 }}</strong>
@@ -196,6 +199,22 @@
                                             </template>
                                         </div>
                                     </div>
+                                </td>
+                                <td>
+                                    <strong class="whitespace-nowrap">
+                                        {{
+                                            res.availability?.addons.reduce(
+                                                (acc, curr) =>
+                                                    acc +
+                                                    Number(
+                                                        curr.discountedPrice,
+                                                    ) *
+                                                        Number(curr.count),
+                                                0,
+                                            ) || '--.--'
+                                        }}
+                                        €
+                                    </strong>
                                 </td>
                             </tr>
                         </tbody>
@@ -234,6 +253,7 @@ const availabilityResult = ref<
                 name: string;
                 discountedPrice: string;
                 price: string;
+                count: number;
             }[];
         };
         catering: string | null;
@@ -243,6 +263,7 @@ const availabilityResult = ref<
 >([]); // or a more specific type if you have one
 
 const loadingAvailabilityForDatePoolId = ref<string>('');
+const wasAvailabilityCheckedFor = ref<string[]>([]);
 
 // DATE POOLS
 const datePools = computed(() => {
@@ -315,6 +336,7 @@ const checkAvailability = async (entry: {
     // Store the response in a ref so we can show it in a modal
     availabilityResult.value = availabilityRes || [];
     loadingAvailabilityForDatePoolId.value = '';
+    wasAvailabilityCheckedFor.value.push(entry.datePoolId);
 };
 
 // SELECT HOTEL
@@ -347,6 +369,8 @@ const destinations = ref<
         subDestinations: string[];
     }[]
 >([]);
+const destinationCounts = ref<Record<string, number>>({});
+
 const total = ref(0);
 
 const lastQuery = ref<string>('');
@@ -450,6 +474,20 @@ async function handleSearch(params: {
 
         if (totalResponse?.countries) {
             destinations.value = totalResponse.countries;
+        }
+
+        if (totalResponse?.numberOfHotelsPerCityObject) {
+            destinationCounts.value = {
+                ...destinationCounts.value,
+                ...totalResponse.numberOfHotelsPerCityObject,
+            };
+        }
+
+        if (totalResponse?.numberOfHotelsPerCountryObject) {
+            destinationCounts.value = {
+                ...destinationCounts.value,
+                ...totalResponse.numberOfHotelsPerCountryObject,
+            };
         }
     } catch (error) {
         console.error('Error fetching vacations:', error);
