@@ -253,7 +253,7 @@
                                                             '+',
                                                         ) + 1,
                                                         tailoredVacationSubmisionDetails.travelers?.lastIndexOf(
-                                                            ' ',
+                                                            '',
                                                         ),
                                                     )
                                                 }}
