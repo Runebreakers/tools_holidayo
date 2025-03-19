@@ -67,15 +67,7 @@ export default defineEventHandler(async event => {
 
     const {error: businessCaseEventError} = await supabase
         .from('BUSINESS_CASES_EVENTS')
-        .insert([
-            {
-                business_case_id: newBusinessCase[0].id,
-                sb_agent_id: AGENT_ID,
-                type: 'email',
-                actor: 'customer',
-                text: 'Vytvorené formulárom - Dovolenka na mieru',
-            },
-        ]);
+        .insert([]);
 
     if (businessCaseEventError) {
         console.log(error);

@@ -9,13 +9,6 @@
                                 <span class="font-medium text-lg"
                                     >#{{ bcId }}</span
                                 >
-                                <!-- <Icon
-                                    icon="heroicons:link-16-solid"
-                                    class="text-primary h-4 w-4"
-                                />
-                                <NuxtLink class="badge badge-primary" to="#"
-                                    >#BC0298</NuxtLink
-                                > -->
                             </div>
                             <div
                                 class="bg-base-200 px-2 py-1 rounded-lg text-xs text-gray-500"
@@ -132,148 +125,6 @@
                                         class="input input-md input-bordered w-full max-w-xs"
                                     />
                                 </label>
-
-                                <!-- <div
-                                    v-for="(email, index) in emails"
-                                    :key="`email-${index}`"
-                                    class="flex gap-4 justify-between items-end"
-                                >
-                                    <label class="form-control w-full max-w-xs">
-                                        <div class="label">
-                                            <span class="label-text"
-                                                >Email</span
-                                            >
-                                        </div>
-                                        <input
-                                            v-model="email.value"
-                                            type="text"
-                                            placeholder=""
-                                            class="input input-md input-bordered w-full max-w-xs"
-                                        >
-                                    </label>
-                                    <div class="flex gap-2">
-                                        <button
-                                            v-if="emails.length > 1"
-                                            class="remove-email p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                                            @click="removeEmail(index)"
-                                        >
-                                            <Icon
-                                                icon="tabler:minus"
-                                                class="w-5 h-5"
-                                            />
-                                        </button>
-                                        <button
-                                            v-if="index === emails.length - 1"
-                                            class="add-email p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                                            @click="addEmail"
-                                        >
-                                            <Icon
-                                                icon="tabler:plus"
-                                                class="w-5 h-5"
-                                            />
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div
-                                    v-for="(tel, index) in tels"
-                                    :key="`tel-${index}`"
-                                    class="flex gap-4 justify-between items-end"
-                                >
-                                    <label class="form-control w-full max-w-xs">
-                                        <div class="label">
-                                            <span class="label-text"
-                                                >Tel. číslo</span
-                                            >
-                                        </div>
-                                        <input
-                                            v-model="tel.value"
-                                            type="text"
-                                            placeholder=""
-                                            class="input input-md input-bordered w-full max-w-xs"
-                                        >
-                                    </label>
-                                    <div class="flex gap-2">
-                                        <button
-                                            v-if="tels.length > 1"
-                                            class="remove-tel p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                                            @click="removeTel(index)"
-                                        >
-                                            <Icon
-                                                icon="tabler:minus"
-                                                class="w-5 h-5"
-                                            />
-                                        </button>
-                                        <button
-                                            v-if="index === tels.length - 1"
-                                            class="add-tel p-4 bg-primary/5 rounded-xl text-primary h-full w-auto"
-                                            @click="addTel"
-                                        >
-                                            <Icon
-                                                icon="tabler:plus"
-                                                class="w-5 h-5"
-                                            />
-                                        </button>
-                                    </div>
-                                </div> -->
-
-                                <!-- Agent selector -->
-                                <!-- <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text"
-                                            >Realizuje aggent</span
-                                        >
-                                    </label>
-                                    <select
-                                        class="select select-bordered w-full"
-                                    >
-                                        <option selected>Martin Uhrin</option>
-                                        <option>Beata Hricová</option>
-                                        <option>Peter Strnisko</option>
-                                        <option>TBD</option>
-                                    </select>
-                                </div> -->
-
-                                <!-- Connected BC -->
-                                <!-- <div class="form-control w-full mt-4">
-                                    <button
-                                        class="connection flex gap-2 items-center"
-                                        @click="showSelector = true"
-                                    >
-                                        <Icon
-                                            icon="heroicons:link-16-solid"
-                                            class="text-primary h-4 w-4"
-                                        />
-                                        Prepojiť s iným biznis prípadom
-                                    </button>
-
-                                    <div
-                                        v-if="showSelector"
-                                        class="mt-4 space-y-4"
-                                    >
-                                        <div class="flex gap-4 items-center">
-                                            <select
-                                                class="select select-bordered w-full"
-                                            >
-                                                <option>
-                                                    Vyberte biznis prípad
-                                                </option>
-                                                <option>#BC0294</option>
-                                                <option>#BC0295</option>
-                                                <option>#BC0296</option>
-                                            </select>
-                                            <button
-                                                class="remove-connection p-4 bg-error/5 rounded-xl text-error h-full w-auto"
-                                                @click="removeConnection"
-                                            >
-                                                <Icon
-                                                    icon="tabler:minus"
-                                                    class="w-5 h-5"
-                                                />
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div> -->
 
                                 <!-- Poznámka k prepojeniu (Note for connection) -->
                                 <label
@@ -404,12 +255,6 @@
                     <div
                         class="mt-4 items-center flex justify-center text-[#7367F0]"
                     >
-                        <!-- <button class="btn btn-ghost btn-sm gap-1 px-2">
-                            <Icon
-                                icon="tabler:arrow-back-up"
-                                class="h-4 w-4"
-                            />Zobraziť predošlú
-                        </button> -->
                         <button
                             class="btn btn-ghost btn-sm gap-1 px-2"
                             @click="createNewNote"
@@ -586,39 +431,5 @@ const cancelNewNote = () => {
     newNoteMode.value = false;
 };
 
-// Initialize email and telephone fields with a default empty field
-// const emails = ref([{value: ''}]);
-// const tels = ref([{value: ''}]);
-
-// Function to add a new email field
-// const addEmail = () => {
-//     emails.value.push({value: ''});
-// };
-
-// Function to remove an email field
-// const removeEmail = index => {
-//     if (emails.value.length > 1) {
-//         emails.value.splice(index, 1);
-//     }
-// };
-
-// Function to add a new telephone field
-// const addTel = () => {
-//     tels.value.push({value: ''});
-// };
-
-// // Function to remove a telephone field
-// const removeTel = index => {
-//     if (tels.value.length > 1) {
-//         tels.value.splice(index, 1);
-//     }
-// };
-
-// Ref to track when to show the selector field
 const showSelector = ref(false);
-
-// Function to remove the connection and hide the selector field
-// const removeConnection = () => {
-//     showSelector.value = false;
-// };
 </script>

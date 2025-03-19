@@ -423,7 +423,7 @@
                         />
                     </template>
 
-                    <!-- <BusinessCasesEmailLog /> -->
+                    <!-- <Add new BC/> -->
                     <dialog id="edit-bc-info-modal" class="modal">
                         <div class="modal-box w-11/12 max-4xl px-14 py-10">
                             <div class="space-y-3 text-sm font-normal">
