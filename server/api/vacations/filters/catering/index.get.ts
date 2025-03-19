@@ -6,8 +6,8 @@ export default defineEventHandler(async event => {
     try {
         const supabase = await serverSupabaseClient<Database>(event);
 
-         // Fetching unique values using the custom SQL function
-         const fetchUniqueValues = async () => {
+        // Fetching unique values using the custom SQL function
+        const fetchUniqueValues = async () => {
             const {data, error} = await supabase.rpc(
                 'get_unique_catering_options',
             );

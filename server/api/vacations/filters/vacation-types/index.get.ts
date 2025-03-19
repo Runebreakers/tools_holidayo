@@ -1,21 +1,20 @@
 import {defineEventHandler, createError} from 'h3';
-import type { Badges } from '~/types/client/vacations';
+import type {Badges} from '~/types/client/vacations';
 import {getAppRequestUrl} from '~/utils/getRequestUrl';
-
 
 export default defineEventHandler(async () => {
     try {
         const url = `${getAppRequestUrl()}/api/vacations/filters/vacation-types`;
         const res = await fetch(url);
 
-        const initialTypes = await res.json() as {
+        const initialTypes = (await res.json()) as {
             id: string;
             title: Badges;
             icon: string;
-        }[]; 
+        }[];
 
         if (!res.ok) {
-            console.log(initialTypes)
+            console.log(initialTypes);
             throw createError({
                 statusCode: 500,
                 statusMessage: 'Error occurred while fetching listings',

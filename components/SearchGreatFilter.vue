@@ -30,7 +30,7 @@
                                 v-model="minPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -47,7 +47,7 @@
                                 v-model="maxPrice"
                                 type="number"
                                 class="w-40"
-                            >
+                            />
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -57,7 +57,7 @@
                 </div>
 
                 <div class="flex flex-row gap-[18px]">
-                    <div class="flex-col flex flex-1 gap-2  w-1/2">
+                    <div class="flex-col flex flex-1 gap-2 w-1/2">
                         <!-- Number of adults-->
                         <div class="flex-col flex flex-1 gap-2">
                             <div class="text-sm text-gray-500">Dospelí</div>
@@ -65,7 +65,7 @@
                                 v-model="adults"
                                 type="number"
                                 class="input input-bordered w-full"
-                            >
+                            />
                         </div>
                     </div>
                     <!-- Children ages -->
@@ -76,7 +76,7 @@
                             type="text"
                             class="input input-bordered"
                             placeholder="Oddeľujte čiarkou (,)"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                >
+                                />
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -102,7 +102,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                >
+                                />
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -113,7 +113,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                >
+                                />
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -149,7 +149,7 @@
                         v-model="hotelSearch"
                         type="text"
                         class="input input-bordered"
-                    >
+                    />
                 </div>
 
                 <!-- Hotel types -->
@@ -182,35 +182,35 @@
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="1"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="2"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="3"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="4"
-                            >
+                            />
                             <input
                                 v-model="hotelStars"
                                 type="radio"
                                 name="rating-2"
                                 class="mask mask-star-2 bg-orange-400"
                                 value="5"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -278,7 +278,7 @@
                             v-model="tourId"
                             type="text"
                             class="input input-bordered"
-                        >
+                        />
                     </div>
                 </div>
 
@@ -458,7 +458,6 @@
 </template>
 
 <script setup lang="ts">
-import {touroperators} from '@/data/touroperators.js';
 import {ref} from 'vue';
 
 const props = defineProps<{
@@ -603,7 +602,7 @@ const getTravelOffices = async () => {
     if (result) {
         travelOffices.value = result.initialTravelOffice;
     }
-}
+};
 
 const getFacilities = async () => {
     const result = await $fetch('/api/vacations/filters/facilities');

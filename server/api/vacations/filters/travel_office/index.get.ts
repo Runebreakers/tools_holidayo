@@ -6,7 +6,7 @@ export default defineEventHandler(async event => {
     try {
         const supabase = await serverSupabaseClient<Database>(event);
 
-         // Fetching unique values using the custom SQL function
+        // Fetching unique values using the custom SQL function
         const fetchUniqueValues = async () => {
             const {data, error} = await supabase.rpc(
                 'get_unique_travel_office_options',
@@ -19,7 +19,9 @@ export default defineEventHandler(async event => {
         const values = await fetchUniqueValues();
 
         return {
-            initialTravelOffice: Array.from(values).map(val => val.travel_office),
+            initialTravelOffice: Array.from(values).map(
+                val => val.travel_office,
+            ),
         };
     } catch (error) {
         console.error(error);
