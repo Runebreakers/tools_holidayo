@@ -404,7 +404,8 @@ async function handleSearch(params: {
     selectedAdults.value = params.adults || '2';
 
     if (params.childrenAges) {
-        selectedChildrenAges.value = params.childrenAges;
+        selectedChildrenAges.value =
+            params.childrenAges?.filter(val => val?.length > 0) || [];
     }
 
     if (selectedDestinations.value.length)
