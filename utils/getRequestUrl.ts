@@ -34,7 +34,7 @@ export const getAppRequestUrl = () => {
     const vercel = process.env.VERCEL_ENV ?? process.env.NEXT_PUBLIC_VERCEL_ENV;
 
     if (vercel === 'production') {
-        return `https://holidayo-fe-next.vercel.app`;
+        return `https://holidayo.com`;
     }
 
     return `https://dev-holidayo-fe-next.vercel.app`;
