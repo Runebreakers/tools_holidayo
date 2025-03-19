@@ -311,7 +311,11 @@ const data = computed(() =>
             ),
         personPrice: datePool.price_from,
         price: datePool.price_from,
-        link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights - 1}&max_nights=${datePool.nights}&adults=${props.selectedAdults}&children=${childrenCount.value}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
+        link:
+            `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights - 1}&max_nights=${datePool.nights}&adults=${props.selectedAdults}&children=${childrenCount.value}&end_date=${datePool.end_date}&start_date=${datePool.start_date}` +
+            (props.selectedChildrenAges.length > 0
+                ? `&children_ages=${props.selectedChildrenAges.join(',')}`
+                : ''),
     })),
 );
 
