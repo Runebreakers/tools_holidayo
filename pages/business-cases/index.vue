@@ -61,7 +61,9 @@
                 <!-- Add new button -->
                 <div>
                     <NewBusinessCaseDrawer
-                        :business-case="currentBusinessCase || undefined"
+                        :business-case="
+                            (currentBusinessCase as BusinessCase) || undefined
+                        "
                         @bc-modal-close="currentBusinessCase = null"
                         @create-business-case-success="fetchBusinessCases"
                     />
@@ -187,17 +189,9 @@
                                     </div>
                                 </div>
                                 <div
-                                    v-if="
-                                        getLatestBusinessCaseNote(
-                                            businessCaseItem,
-                                        )
-                                    "
+                                    v-if="businessCaseItem?.latest_note"
                                     class="tooltip"
-                                    :data-tip="
-                                        getLatestBusinessCaseNote(
-                                            businessCaseItem,
-                                        )
-                                    "
+                                    :data-tip="businessCaseItem?.latest_note"
                                 >
                                     <Icon
                                         icon="tabler:message-dots"
@@ -361,11 +355,13 @@ const navigateToBusinessCase = (id: number | string) => {
     router.push(`/business-cases/${id}`);
 };
 
+type BusinessCaseList = Omit<BusinessCase, 'businessCaseNotes'>;
+
 const pageSize = ref(20);
 const total = ref(0);
 const totalPages = ref(0);
 const maxItemsPerPage = 20;
-const businessCaseItems = ref<BusinessCase[]>([]);
+const businessCaseItems = ref<BusinessCaseList[]>([]);
 const allStatuses = ref<string[]>([
     'in_progress',
     'reservation',
@@ -382,9 +378,9 @@ const allAgencies = ref<
         avatar: string | null;
     }[]
 >([]);
-const currentBusinessCase = ref<BusinessCase | null>(null);
+const currentBusinessCase = ref<BusinessCaseList | null>(null);
 
-const getLatestBusinessCaseEvent = (item: BusinessCase) => {
+const getLatestBusinessCaseEvent = (item: BusinessCaseList) => {
     if (item.businessCaseEvents.length > 0) {
         const latestEvent =
             item.businessCaseEvents[item.businessCaseEvents.length - 1];
@@ -393,21 +389,7 @@ const getLatestBusinessCaseEvent = (item: BusinessCase) => {
     return null;
 };
 
-const getLatestBusinessCaseNote = (businessCase: BusinessCase) => {
-    if (
-        businessCase.businessCaseNotes &&
-        businessCase.businessCaseNotes.length > 0
-    ) {
-        const latestNote =
-            businessCase.businessCaseNotes[
-                businessCase.businessCaseNotes.length - 1
-            ];
-        return latestNote.text;
-    }
-    return null;
-};
-
-const onEditBC = (businessCase: BusinessCase) => {
+const onEditBC = (businessCase: BusinessCaseList) => {
     currentBusinessCase.value = businessCase;
     document.getElementById('my-drawer')?.click();
 };
@@ -424,7 +406,8 @@ const fetchBusinessCases = async () => {
             },
         });
 
-        businessCaseItems.value = response.data as unknown as BusinessCase[];
+        businessCaseItems.value =
+            response.data as unknown as BusinessCaseList[];
         response.data.forEach(v => {
             if (!v.agency) {
                 return;

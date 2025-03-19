@@ -102,6 +102,7 @@ export interface TailoredVacationsSubmission {
 
 export interface BusinessCase {
     additional_note: string | null;
+    latest_note?: string | null;
     city: string | null;
     country: string | null;
     created_at: string;

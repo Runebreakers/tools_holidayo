@@ -22,7 +22,8 @@ export default defineEventHandler(async event => {
             `
             *,
             BUSINESS_CASES_EVENTS (*),
-            TAILORED_VACATIONS_SUBMISSION (*)
+            TAILORED_VACATIONS_SUBMISSION (*),
+            BUSINESS_CASE_NOTES (*)
           `,
             {count: 'exact'},
         )
@@ -54,8 +55,14 @@ export default defineEventHandler(async event => {
         );
         const agency = data?.data?.user;
         const name = agency?.email?.split('@')?.[0] ?? '';
+        const latestBusinessCaseNote = item.BUSINESS_CASE_NOTES?.sort(
+            (a, b) =>
+                new Date(b.created_at).getTime() -
+                new Date(a.created_at).getTime(),
+        )[0];
         result.push({
             ...item,
+            latest_note: latestBusinessCaseNote?.text,
             businessCaseEvents: item.BUSINESS_CASES_EVENTS,
             tailoredVacationsSubmission: item.TAILORED_VACATIONS_SUBMISSION,
             ...(agency && {
