@@ -125,7 +125,7 @@
             <div class="flex-col gap-[20px] flex-1 flex">
                 <div class="flex flex-row gap-[18px] w-full">
                     <!-- Destinations-->
-                    <div class="flex-col flex flex-1 gap-2">
+                    <div class="flex-col flex flex-1 gap-2 w-full">
                         <div class="text-sm text-gray-500">
                             Krajiny a destinácie
                         </div>
@@ -174,42 +174,37 @@
                 <div class="flex flex-row w-full gap-4">
                     <!-- Facilities -->
                     <div class="flex-col flex flex-1 gap-2 w-1/2">
-                        <div class="text-sm text-gray-500">Úroveň hotela</div>
-                        <div class="rating mb-4 gap-2">
+                        <div class="text-sm text-gray-500">Hviezdy hotela</div>
+                        <div class="mb-4 gap-2">
                             <input
-                                v-model="hotelStars"
-                                type="radio"
+                                v-model="hotelStarOne"
+                                type="checkbox"
                                 name="rating-2"
-                                class="mask mask-star-2 bg-orange-400"
-                                value="1"
+                                class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
                             />
                             <input
-                                v-model="hotelStars"
-                                type="radio"
+                                v-model="hotelStarTwo"
+                                type="checkbox"
                                 name="rating-2"
-                                class="mask mask-star-2 bg-orange-400"
-                                value="2"
+                                class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
                             />
                             <input
-                                v-model="hotelStars"
-                                type="radio"
+                                v-model="hotelStarThree"
+                                type="checkbox"
                                 name="rating-2"
-                                class="mask mask-star-2 bg-orange-400"
-                                value="3"
+                                class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
                             />
                             <input
-                                v-model="hotelStars"
-                                type="radio"
+                                v-model="hotelStarFour"
+                                type="checkbox"
                                 name="rating-2"
-                                class="mask mask-star-2 bg-orange-400"
-                                value="4"
+                                class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
                             />
                             <input
-                                v-model="hotelStars"
-                                type="radio"
+                                v-model="hotelStarFive"
+                                type="checkbox"
                                 name="rating-2"
-                                class="mask mask-star-2 bg-orange-400"
-                                value="5"
+                                class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
                             />
                         </div>
                     </div>
@@ -513,7 +508,13 @@ const dateRange = ref<string[]>([
     nextYear.toISOString().split('T')[0],
 ]); //[isoDate, isoDate]
 const discountType = ref<'all' | 'last-minute' | 'first-moment'>('all');
-const hotelStars = ref('5');
+
+const hotelStarOne = ref<boolean>(false);
+const hotelStarTwo = ref<boolean>(false);
+const hotelStarThree = ref<boolean>(false);
+const hotelStarFour = ref<boolean>(false);
+const hotelStarFive = ref<boolean>(false);
+
 const facilities = ref<string[]>([]);
 const selectedFacility = ref<string[]>([]);
 const selectedMeal = ref<string[]>([]);
@@ -529,12 +530,14 @@ const tourId = ref<string>('');
 
 /* Methods */
 const onSearchClick = () => {
-    const hotelStarsArrayBasedOnMaxHotelStars = Array.from(
-        {length: parseInt(hotelStars.value)},
-        (_, i) => i + 1,
-    );
+    const hotelStarsArray = [
+        hotelStarOne.value ? 1 : null,
+        hotelStarTwo.value ? 2 : null,
+        hotelStarThree.value ? 3 : null,
+        hotelStarFour.value ? 4 : null,
+        hotelStarFive.value ? 5 : null,
+    ].filter(Boolean) as number[];
 
-    console.log('nights', nights.value);
     emit('search', {
         minPrice: minPrice.value,
         maxPrice: maxPrice.value,
@@ -552,7 +555,7 @@ const onSearchClick = () => {
             beachDistance.value[1] === 999999 ? undefined : beachDistance.value,
         dateRange: dateRange.value,
         discountType: discountType.value,
-        hotelStars: hotelStarsArrayBasedOnMaxHotelStars,
+        hotelStars: hotelStarsArray,
         selectedFacility: selectedFacility.value,
         selectedMeal: selectedMeal.value,
         selectedTransport: selectedTransport.value,

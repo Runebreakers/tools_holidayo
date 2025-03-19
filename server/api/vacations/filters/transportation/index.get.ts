@@ -17,8 +17,6 @@ export default defineEventHandler(async event => {
 
         const values = (await fetchUniqueValues()) as string[];
 
-        console.log(values);
-
         return {
             initialTransportation: values,
         };
