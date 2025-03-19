@@ -124,7 +124,7 @@
                             hotelSlug,
                             datePoolId: entry.id,
                             adults: selectedAdults,
-                            children: selectedChildren,
+                            children: childrenCount,
                             childrenAges: selectedChildrenAges,
                         })
                     "
@@ -247,12 +247,18 @@ import type {Vacation} from '~/types/client/vacations';
 const props = defineProps<{
     datePools: Vacation['date_pools'];
     selectedAdults: string;
-    selectedChildren: string;
     selectedChildrenAges: string[];
     hotelSlug: string;
     loadingAvailability: string;
     wasAvailabilityChecked: string[];
 }>();
+
+const childrenCount = computed(
+    () =>
+        props.selectedChildrenAges.filter(
+            age => Number(age) >= 2 && Number(age) < 18,
+        ).length,
+);
 
 const emits = defineEmits(['hotel-slug-selected', 'check-availability']);
 
@@ -267,7 +273,7 @@ const emitCheckAvailability = (datePoolId: string) => {
         hotelSlug: props.hotelSlug,
         datePoolId,
         adults: props.selectedAdults,
-        children: props.selectedChildren,
+        children: childrenCount.value,
         childrenAges: props.selectedChildrenAges,
     });
 };
@@ -289,23 +295,23 @@ const data = computed(() =>
             ?.filter(
                 val =>
                     val ===
-                    `${props.selectedAdults || 2}+${props.selectedChildren || 0}`,
+                    `${props.selectedAdults || 2}+${childrenCount.value || 0}`,
             )
             .join(', '),
         roomLong: datePool.distinct_room_type
             ?.filter(val =>
                 val.startsWith(
-                    `${props.selectedAdults || 2}+${props.selectedChildren || 0}`,
+                    `${props.selectedAdults || 2}+${childrenCount.value || 0}`,
                 ),
             )
             .join(' | ')
             ?.replaceAll(
-                `${props.selectedAdults || 2}+${props.selectedChildren || 0} `,
+                `${props.selectedAdults || 2}+${childrenCount.value || 0} `,
                 '',
             ),
         personPrice: datePool.price_from,
         price: datePool.price_from,
-        link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights - 1}&max_nights=${datePool.nights}&adults=${props.selectedAdults}&children=${props.selectedChildren}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
+        link: `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights - 1}&max_nights=${datePool.nights}&adults=${props.selectedAdults}&children=${childrenCount.value}&children_ages=${props.selectedChildrenAges.join(',')}&end_date=${datePool.end_date}&start_date=${datePool.start_date}`,
     })),
 );
 

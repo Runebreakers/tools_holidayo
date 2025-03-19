@@ -85,7 +85,6 @@
             <SearchAvailableDates
                 :date-pools="datePools"
                 :selected-adults="selectedAdults"
-                :selected-children="selectedChildren"
                 :selected-children-ages="selectedChildrenAges"
                 :hotel-slug="selectedHotel.urlSlug"
                 :was-availability-checked="wasAvailabilityCheckedFor"
@@ -359,7 +358,6 @@ const travelOffices = computed(() => {
 
 // OTHER REFS
 const selectedAdults = ref('2');
-const selectedChildren = ref('0');
 const selectedChildrenAges = ref<string[]>([]);
 
 const selectedDestinations = ref<string[]>([]);
@@ -407,9 +405,6 @@ async function handleSearch(params: {
 
     if (params.childrenAges) {
         selectedChildrenAges.value = params.childrenAges;
-        selectedChildren.value = params.childrenAges
-            ?.filter(val => Number(val) >= 2 || Number(val) <= 17)
-            .length.toString();
     }
 
     if (selectedDestinations.value.length)
