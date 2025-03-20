@@ -274,18 +274,19 @@ import {ref, defineProps, defineEmits} from 'vue';
 import type {BusinessCaseNote} from '~/types/client/business-cases';
 import dayjs from 'dayjs';
 
-const {status, bcId, email, phone, fullName, initialNote, notes, createdAt} =
-    defineProps<{
-        bcId: string;
-        title: string;
-        fullName: string;
-        email: string;
-        phone: string;
-        status: string;
-        notes: BusinessCaseNote[];
-        initialNote?: string;
-        createdAt: string;
-    }>();
+const props = defineProps<{
+    bcId: string;
+    title: string;
+    fullName: string;
+    email: string;
+    phone: string;
+    status: string;
+    notes?: BusinessCaseNote[];
+    initialNote?: string;
+    createdAt: string;
+}>();
+
+const {status, bcId, email, phone, fullName, initialNote, createdAt} = props;
 
 const notesWithInitialNote = computed(() =>
     initialNote
@@ -296,9 +297,9 @@ const notesWithInitialNote = computed(() =>
                   created_at: createdAt,
                   agencyName: 'Support',
               },
-              ...notes,
+              ...(props.notes || []),
           ]
-        : notes,
+        : props.notes || [],
 );
 
 const selectedStatus = ref(status ?? 'in_progress');

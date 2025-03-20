@@ -94,6 +94,7 @@
                                 )?.distance || ''
                             "
                             :ar="vacation.hotel.rating"
+                            :is-selected="vacation.hotel.id === selectedHotelId"
                             :price="vacation.hotel.startingPrice"
                             @click="
                                 () =>
@@ -187,6 +188,7 @@ const props = defineProps<{
     }[];
     selectedDestinations: string[];
     destinationCounts: Record<string, number>;
+    selectedHotelId?: string;
 }>();
 
 const computedSelectedDestinations = computed(() => {

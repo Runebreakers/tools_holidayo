@@ -66,12 +66,40 @@
                 :destination-counts="destinationCounts"
                 :current-page="currentPage"
                 :selected-destinations="selectedDestinations"
+                :selected-hotel-id="selectedHotel?.id"
                 @selected-hotel-id="selectHotel"
                 @prev-page="page => handleSearchNextPage(page)"
                 @next-page="page => handleSearchNextPage(page)"
                 @update:selected-destinations="updateSelectedDestinations"
             />
             <VacationDetailCard v-if="activeTab !== 'results'" />
+        </div>
+
+        <div
+            v-if="
+                selectedHotel?.name &&
+                activeTab === 'results' &&
+                datePools.length
+            "
+            class="bg-base-100 w-full flex flex-col gap-2 justify-center items-center py-4"
+        >
+            <h3 class="text-xl font-medium">Turnusy pre hotel:</h3>
+            <table class="table w-full max-w-[800px] bg-base-200">
+                <VacationSearchTableRow
+                    :key="selectedHotel.id"
+                    :hotel-image-url="selectedHotel.photos?.[0] || ''"
+                    :hotel-name="selectedHotel.name"
+                    :star="selectedHotel.hotelStars"
+                    :type="'Hotel'"
+                    :destination="selectedHotel.city"
+                    :distance-beach="
+                        selectedHotel.nearby.find(n => n.name === 'Pláž')
+                            ?.distance || ''
+                    "
+                    :ar="selectedHotel.rating"
+                    :price="selectedHotel.startingPrice"
+                />
+            </table>
         </div>
 
         <div
@@ -123,7 +151,31 @@
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(res, idx) in availabilityResult"
+                                v-for="(res, idx) in availabilityResult.sort(
+                                    (a, b) => {
+                                        // sort by price
+                                        return (
+                                            a.availability?.addons.reduce(
+                                                (acc, curr) =>
+                                                    acc +
+                                                    Number(
+                                                        curr.discountedPrice,
+                                                    ) *
+                                                        Number(curr.count),
+                                                0,
+                                            ) -
+                                            b.availability?.addons.reduce(
+                                                (acc, curr) =>
+                                                    acc +
+                                                    Number(
+                                                        curr.discountedPrice,
+                                                    ) *
+                                                        Number(curr.count),
+                                                0,
+                                            )
+                                        );
+                                    },
+                                )"
                                 :key="res.externalDateId + idx"
                             >
                                 <!-- Room Type -->
@@ -395,6 +447,7 @@ async function handleSearch(params: {
     selectedMeal: string[];
     selectedTransport: string[];
     selectedTourType: string[];
+    selectedTravelOffice: string[];
     tourId: string;
     page: string;
 }) {
@@ -435,6 +488,8 @@ async function handleSearch(params: {
     if (params.nights) query.set('max_nights', params.nights[1].toString());
     if (params.discountType) query.set('view', params.discountType);
     if (params.tourId) query.set('tourId', params.tourId);
+    if (params.selectedTravelOffice)
+        query.set('travel_office', params.selectedTravelOffice.join(','));
 
     currentPage.value = 1;
     query.set('page', '1');

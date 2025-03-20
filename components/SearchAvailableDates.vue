@@ -194,9 +194,17 @@
                     <td>
                         <div class="flex flex-col text-right">
                             <span class="text-xs text-gray-400"
-                                >{{ entry.personPrice }} €</span
+                                >{{ entry.personPrice?.toFixed(2) }} €</span
                             >
-                            <span class="font-medium">{{ entry.price }} €</span>
+                            <span class="font-medium"
+                                >{{
+                                    (
+                                        entry.price *
+                                        Number(selectedAdults || 2)
+                                    ).toFixed(2)
+                                }}
+                                €</span
+                            >
                         </div>
                     </td>
                     <td>
@@ -265,7 +273,7 @@ const emits = defineEmits(['hotel-slug-selected', 'check-availability']);
 const search = ref('');
 const selectedMonth = ref('');
 type DataType = (typeof data.value)[number];
-const sortKey = ref<keyof DataType>('dateIn');
+const sortKey = ref<keyof DataType>('price');
 
 const sortOrder = ref(1);
 const emitCheckAvailability = (datePoolId: string) => {

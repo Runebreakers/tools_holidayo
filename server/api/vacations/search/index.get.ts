@@ -50,6 +50,7 @@ export default defineEventHandler(async event => {
             max_nights: searchParams.max_nights
                 ? parseInt(searchParams.max_nights as string, 10)
                 : undefined,
+            travel_office: searchParams.travel_office?.toString(),
             view: searchParams.view,
         };
 
@@ -75,6 +76,7 @@ export default defineEventHandler(async event => {
             startDate: startDateQuery,
             endDate: endDateQuery,
             view,
+            travel_office,
         } = queryParams;
 
         // 3. Handle start/end dates logic
@@ -228,6 +230,9 @@ export default defineEventHandler(async event => {
                         : undefined,
                 _min_nights: min_nights ? Number(min_nights) : undefined,
                 _max_nights: max_nights ? Number(max_nights) : undefined,
+                _travel_office: travel_office
+                    ? travel_office.split(',')
+                    : undefined,
                 _sort_by: sortBy || 'best-selling',
                 _exact_dates: exactDates,
                 _limit: limit,

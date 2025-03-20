@@ -482,6 +482,7 @@ const emit = defineEmits<{
             selectedTransport: string[];
             selectedTourType: string[];
             tourId: string;
+            selectedTravelOffice: string[];
             page: '1';
         },
     ): void;
@@ -561,6 +562,7 @@ const onSearchClick = () => {
         selectedTransport: selectedTransport.value,
         selectedTourType: selectedTourType.value,
         tourId: tourId.value,
+        selectedTravelOffice: selectedOperators.value,
         page: '1',
     });
 };
