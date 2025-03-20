@@ -12,6 +12,7 @@
                     phone: '+421 905 123 456',
                     status: 'active',
                     notes: [],
+                    createdAt: '2024-11-12',
                 }"
             />
             <!-- Right side -->

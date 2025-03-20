@@ -283,7 +283,7 @@ const {status, bcId, email, phone, fullName, initialNote, notes, createdAt} =
         phone: string;
         status: string;
         notes: BusinessCaseNote[];
-        initialNote: string;
+        initialNote?: string;
         createdAt: string;
     }>();
 
