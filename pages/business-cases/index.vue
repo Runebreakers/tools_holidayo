@@ -189,9 +189,15 @@
                                     </div>
                                 </div>
                                 <div
-                                    v-if="businessCaseItem?.latest_note"
+                                    v-if="
+                                        businessCaseItem?.latest_note ||
+                                        businessCaseItem?.additional_note
+                                    "
                                     class="tooltip"
-                                    :data-tip="businessCaseItem?.latest_note"
+                                    :data-tip="
+                                        businessCaseItem?.latest_note ||
+                                        businessCaseItem?.additional_note
+                                    "
                                 >
                                     <Icon
                                         icon="tabler:message-dots"

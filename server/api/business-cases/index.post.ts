@@ -28,6 +28,7 @@ export default defineEventHandler(async event => {
                 surname: payload.full_name.split(' ')[1],
                 phone_number: payload.phone,
                 sb_agent_id: AGENT_ID,
+                additional_note: payload.message,
             },
         ])
         .select('id');

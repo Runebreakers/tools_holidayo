@@ -219,7 +219,7 @@
                 <div v-else class="swap-note">
                     <div class="max-h-[300px] overflow-y-scroll">
                         <div
-                            v-for="note in notes"
+                            v-for="note in notesWithInitialNote"
                             :key="note.id"
                             class="flex flex-col"
                         >
@@ -274,15 +274,32 @@ import {ref, defineProps, defineEmits} from 'vue';
 import type {BusinessCaseNote} from '~/types/client/business-cases';
 import dayjs from 'dayjs';
 
-const {status, bcId, email, phone, fullName} = defineProps<{
-    bcId: string;
-    title: string;
-    fullName: string;
-    email: string;
-    phone: string;
-    status: string;
-    notes: BusinessCaseNote[];
-}>();
+const {status, bcId, email, phone, fullName, initialNote, notes, createdAt} =
+    defineProps<{
+        bcId: string;
+        title: string;
+        fullName: string;
+        email: string;
+        phone: string;
+        status: string;
+        notes: BusinessCaseNote[];
+        initialNote: string;
+        createdAt: string;
+    }>();
+
+const notesWithInitialNote = computed(() =>
+    initialNote
+        ? [
+              {
+                  id: -1,
+                  text: initialNote,
+                  created_at: createdAt,
+                  agencyName: 'Support',
+              },
+              ...notes,
+          ]
+        : notes,
+);
 
 const selectedStatus = ref(status ?? 'in_progress');
 const allStatuses = ref<string[]>([

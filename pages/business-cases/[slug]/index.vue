@@ -11,7 +11,9 @@
                     :email="businessCaseDetail.email"
                     :phone="businessCaseDetail.phone_number"
                     :status="businessCaseDetail.status"
+                    :initial-note="businessCaseDetail.additional_note"
                     :notes="businessCaseNotes"
+                    :created-at="businessCaseDetail.created_at"
                     @add-new-business-case-note-success="
                         fetchBusinessCaseDetail
                     "
