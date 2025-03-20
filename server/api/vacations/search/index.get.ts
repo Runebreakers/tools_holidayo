@@ -83,11 +83,16 @@ export default defineEventHandler(async event => {
         let startDate =
             startDateQuery || new Date().toISOString().split('T')[0];
         let endDate = endDateQuery;
+        const isTravelOffice = !!travel_office || travel_office !== 'undefined';
+        const desiredFutureDays = isTravelOffice ? 720 : 365;
 
         if (!endDate) {
+            console.log('end date not provided, calculating...');
+
             // set end date to 120 days from start date
             const newEndDate = new Date(
-                new Date(startDate).getTime() + 240 * 24 * 60 * 60 * 1000,
+                new Date(startDate).getTime() +
+                    desiredFutureDays * 24 * 60 * 60 * 1000,
             );
             endDate = newEndDate.toISOString().split('T')[0];
         }
@@ -98,9 +103,11 @@ export default defineEventHandler(async event => {
             const diffDays =
                 (endDateObj.getTime() - startDateObj.getTime()) /
                 (1000 * 3600 * 24);
-            if (diffDays > 60) {
+
+            if (diffDays > desiredFutureDays) {
                 const newEndDate = new Date(
-                    startDateObj.getTime() + 60 * 24 * 60 * 60 * 1000,
+                    startDateObj.getTime() +
+                        desiredFutureDays * 24 * 60 * 60 * 1000,
                 );
                 endDate = newEndDate.toISOString().split('T')[0];
             }
@@ -196,6 +203,48 @@ export default defineEventHandler(async event => {
             });
 
             vacationTypeStr = vtArray.join(',');
+        }
+
+        if (process.env.NODE_ENV === 'development') {
+            console.log('debug data');
+            console.log(queryParams.view);
+            console.log({
+                _location: location ? location.split(',') : undefined,
+                _transportation: transportation
+                    ? transportation.split(',')
+                    : undefined,
+                _adults: adults || 2,
+                _children: childrens || 0,
+                _min_price: minPrice || undefined,
+                _max_price: maxPrice || undefined,
+                _start_date: startDate || undefined,
+                _end_date: endDate || undefined,
+                _hotel_stars: hotelStars ? hotelStars.map(Number) : undefined,
+                _distance_beach: distanceBeach
+                    ? Number(distanceBeach)
+                    : undefined,
+                _distance_center: distanceCenter
+                    ? Number(distanceCenter)
+                    : undefined,
+                _distance_airport: distanceAirport
+                    ? Number(distanceAirport)
+                    : undefined,
+                _facilities: facilities ? facilities.split(',') : undefined,
+                _catering: catering ? catering.split(',') : undefined,
+                _vacation_type:
+                    vacationTypeStr && vacationTypeStr.length > 0
+                        ? vacationTypeStr.split(',')
+                        : undefined,
+                _min_nights: min_nights ? Number(min_nights) : undefined,
+                _max_nights: max_nights ? Number(max_nights) : undefined,
+                _travel_office: travel_office
+                    ? travel_office.split(',')
+                    : undefined,
+                _sort_by: sortBy || 'best-selling',
+                _exact_dates: exactDates,
+                _limit: limit,
+                _offset: offset,
+            });
         }
 
         // 7. Call your Postgres function or query
