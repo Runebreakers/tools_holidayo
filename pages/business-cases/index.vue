@@ -209,7 +209,7 @@
                         <td>
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="relative rounded-full text-error bg-opacity-10 h-10 w-10 flex items-center justify-center"
+                                    class="relative rounded-full text-error bg-opacity-10 h-10 w-10 min-w-10 flex items-center justify-center"
                                     :class="{
                                         'bg-red-500 text-red-500':
                                             getLatestBusinessCaseEvent(
@@ -264,7 +264,9 @@
                                             ).format('DD.MM.YYYY, HH:mm')
                                         }}
                                     </span>
-                                    <span class="text-sm">
+                                    <span
+                                        class="text-sm break-all line-clamp-2"
+                                    >
                                         {{
                                             getLatestBusinessCaseEvent(
                                                 businessCaseItem,

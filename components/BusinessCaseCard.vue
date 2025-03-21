@@ -247,7 +247,9 @@
                                 </button>
                             </div>
                             <div class="mt-4">
-                                <p>{{ note.text }}</p>
+                                <p class="break-words break-all">
+                                    {{ note.text }}
+                                </p>
                             </div>
                         </div>
                     </div>

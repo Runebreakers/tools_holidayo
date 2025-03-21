@@ -54,7 +54,7 @@
                             <td>
                                 <div class="flex gap-1 items-center">
                                     <div
-                                        class="relative rounded-full text-error bg-opacity-10 h-10 w-10 flex items-center justify-center"
+                                        class="relative rounded-full text-error bg-opacity-10 h-10 w-10 min-w-10 flex items-center justify-center"
                                         :class="{
                                             'bg-red-500 text-red-500':
                                                 event.type === 'email',
@@ -76,9 +76,10 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="text-sm flex gap-2 items-center">{{
-                                    event.text
-                                }}</span>
+                                <span
+                                    class="text-sm flex gap-2 items-center break-all"
+                                    >{{ event.text }}</span
+                                >
                             </td>
                             <th>
                                 <button
