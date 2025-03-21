@@ -63,7 +63,12 @@ export default defineEventHandler(async event => {
         result.push({
             ...item,
             latest_note: latestBusinessCaseNote?.text,
-            businessCaseEvents: item.BUSINESS_CASES_EVENTS,
+            // sort with last event last
+            businessCaseEvents: item.BUSINESS_CASES_EVENTS?.sort(
+                (a, b) =>
+                    new Date(b.created_at).getTime() -
+                    new Date(a.created_at).getTime(),
+            ),
             tailoredVacationsSubmission: item.TAILORED_VACATIONS_SUBMISSION,
             ...(agency && {
                 agency: {
