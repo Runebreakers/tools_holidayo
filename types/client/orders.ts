@@ -51,7 +51,7 @@ export interface OrderItem extends OrderListItem {
         vs: string;
         amount: number;
     }[];
-    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk';
+    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk' | 'solvex';
     travelers: Traveler[];
     documents: Document[];
     activity: {
