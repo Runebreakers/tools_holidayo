@@ -247,6 +247,12 @@ export const travelOfficeMapping = {
         email: 'info@kartago.sk',
         system: 'https://ube.fischer.cz/#/search/',
     },
+    solvex: {
+        name: 'Solvex',
+        logo: 'https://solvex.sk/uploads/35/files/logosolvexbase.svg',
+        email: 'solvex@solvex.sk',
+        system: 'https://online.solvex.sk/',
+    },
 };
 
 export const orderActivityToLabel = {
