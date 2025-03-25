@@ -7,7 +7,7 @@ defineEventHandler(async event => {
         // protect routes that start with /api from unauthorized access
         const supabase = await serverSupabaseUser(event);
 
-        if (!supabase?.id) {
+        if (!supabase?.email?.endsWith('@holidayo.com')) {
             throw createError({
                 message: 'Unauthorized',
                 status: 401,
