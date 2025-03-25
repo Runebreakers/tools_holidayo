@@ -310,6 +310,7 @@ async function fetchRecentUrls() {
     try {
         // Because our new endpoint is the same path (but GET)
         // as the PUT endpoint, we simply call `/api/tools/tours-url-builder`
+        // @ts-ignore
         const data: UrlRecord[] = await $fetch(
             '/api/tools/tours-url-builder/recent',
             {
