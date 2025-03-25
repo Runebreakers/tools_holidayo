@@ -88,6 +88,19 @@
                                         )
                                     }}
                                 </td>
+                                <th>
+                                    <button
+                                        class="btn btn-ghost btn-sm px-2"
+                                        @click="
+                                            deleteAttachment(attachment.name)
+                                        "
+                                    >
+                                        <Icon
+                                            icon="tabler:trash"
+                                            class="w-5 h-5 text-red-500"
+                                        />
+                                    </button>
+                                </th>
                             </tr>
                         </tbody>
                     </table>
@@ -123,6 +136,21 @@ const getAllAttachments = async () => {
         },
     });
     attachments.value = res;
+};
+
+const deleteAttachment = async (attachmentName: string) => {
+    const {error} = await supabase.storage
+        .from(`business-cases`)
+        .remove([`${bcId}/${attachmentName}`]);
+    if (error) {
+        console.log(error);
+        toast.error(`File delete failed for: ${attachmentName}`);
+
+        return '';
+    } else {
+        toast.success(`Successfully deleted ${attachmentName}`);
+    }
+    await getAllAttachments();
 };
 
 const download = (attachmentName: string) => {
