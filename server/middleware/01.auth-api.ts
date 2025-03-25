@@ -1,6 +1,6 @@
 import {serverSupabaseUser} from '#supabase/server';
 
-defineEventHandler(async event => {
+export default defineEventHandler(async event => {
     const url = getRequestURL(event);
 
     if (url.pathname.startsWith('/api')) {
