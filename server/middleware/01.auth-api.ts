@@ -1,0 +1,17 @@
+import {serverSupabaseUser} from '#supabase/server';
+
+defineEventHandler(async event => {
+    const url = getRequestURL(event);
+
+    if (url.pathname.startsWith('/api')) {
+        // protect routes that start with /api from unauthorized access
+        const supabase = await serverSupabaseUser(event);
+
+        if (!supabase?.id) {
+            throw createError({
+                message: 'Unauthorized',
+                status: 401,
+            });
+        }
+    }
+});

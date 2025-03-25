@@ -51,6 +51,13 @@
                                 Vacation Search
                             </NuxtLink>
                         </li>
+                        <li>
+                            <NuxtLink
+                                to="/tools"
+                                :class="{active: isActive('/tools')}"
+                                >Tools</NuxtLink
+                            >
+                        </li>
                     </ul>
                     <div class="flex gap-4 items-center">
                         <label class="swap swap-rotate">
@@ -149,6 +156,28 @@
                                             to="/chat"
                                         >
                                             Chat
+                                        </NuxtLink>
+                                    </li>
+                                    <li>
+                                        <NuxtLink
+                                            :class="{
+                                                active: isActive(
+                                                    '/vacation-search',
+                                                ),
+                                            }"
+                                            to="/vacation-search"
+                                        >
+                                            Vacation Search
+                                        </NuxtLink>
+                                    </li>
+                                    <li>
+                                        <NuxtLink
+                                            to="/tools"
+                                            :class="{
+                                                active: isActive('/tools'),
+                                            }"
+                                        >
+                                            Tools
                                         </NuxtLink>
                                     </li>
                                 </ul>
