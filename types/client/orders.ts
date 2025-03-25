@@ -51,7 +51,13 @@ export interface OrderItem extends OrderListItem {
         vs: string;
         amount: number;
     }[];
-    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk' | 'solvex';
+    travelOffice:
+        | 'hydrotour'
+        | 'fischersk'
+        | 'kartagosk'
+        | 'solvex'
+        | 'happy_travel'
+        | 'satur';
     travelers: Traveler[];
     documents: Document[];
     activity: {
@@ -252,6 +258,18 @@ export const travelOfficeMapping = {
         logo: 'https://solvex.sk/uploads/35/files/logosolvexbase.svg',
         email: 'solvex@solvex.sk',
         system: 'https://online.solvex.sk/',
+    },
+    happy_travel: {
+        name: 'Happy travel',
+        logo: 'https://www.happytravel.sk/images/logo.png',
+        email: 'info@happytravel.sk',
+        system: 'https://online.happytravel.sk/',
+    },
+    satur: {
+        name: 'Satur',
+        logo: 'https://cdn.satur.sk/navbar/satur.svg',
+        email: 'provizne@satur.sk',
+        system: 'https://app.satur.sk/',
     },
 };
 
