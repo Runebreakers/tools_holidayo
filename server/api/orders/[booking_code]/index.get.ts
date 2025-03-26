@@ -75,6 +75,27 @@ export default defineEventHandler(async event => {
             url: url,
         };
     }) as OrderItem['documents'];
+    const {data: manualUploadedDocuments} = await supabase.storage
+        .from('holidayo-orders')
+        .list(order.booking_code?.toString(), {
+            offset: 0,
+        });
+    const orderManualUploadedDocuments = [];
+    for (const document of manualUploadedDocuments ?? []) {
+        const {data} = await supabase.storage
+            .from(`holidayo-orders/${order.booking_code}`)
+            .getPublicUrl(document.name);
+        orderManualUploadedDocuments.push({
+            type: getMediaType(document.metadata.mimetype) as
+                | 'pdf'
+                | 'word'
+                | 'image'
+                | 'file',
+            name: document.name,
+            createdAt: document.created_at,
+            url: data.publicUrl,
+        });
+    }
     const pdfServiceApiKey = process.env.PDF_SERVICE_API_KEY;
     const mappedData: OrderItem = {
         id: order.id.toString(),
@@ -99,7 +120,9 @@ export default defineEventHandler(async event => {
         businessCase: order.BUSINESS_CASES[0]?.id?.toString() || '',
         customer: {
             id: order.ORDERING_PERSON[0]?.id,
-            name: `${order.ORDERING_PERSON[0]?.first_name || ''} ${order.ORDERING_PERSON[0]?.last_name || ''}`.trim(),
+            name: `${order.ORDERING_PERSON[0]?.first_name || ''} ${
+                order.ORDERING_PERSON[0]?.last_name || ''
+            }`.trim(),
             email: order.ORDERING_PERSON[0]?.email || '',
             phone: order.ORDERING_PERSON[0]?.phone || '',
             avatar: order.ORDERING_PERSON[0]?.ACCOUNTS?.avatar || '',
@@ -131,7 +154,9 @@ export default defineEventHandler(async event => {
                       type: 'pdf',
                       name: `Faktura-${order.ORDERING_PERSON[0]?.first_name}_${order.ORDERING_PERSON[0]?.last_name}.pdf`,
                       createdAt: order.created_at,
-                      url: `${getPdfServiceUrl()}/holidayo-invoice/${order.session_id}?apiKey=${pdfServiceApiKey}`,
+                      url: `${getPdfServiceUrl()}/holidayo-invoice/${
+                          order.session_id
+                      }?apiKey=${pdfServiceApiKey}`,
                   },
                   {
                       type: 'pdf',
@@ -139,8 +164,12 @@ export default defineEventHandler(async event => {
                       createdAt: order.created_at,
                       url:
                           order.travel_office === 'hydrotour'
-                              ? `${getPdfServiceUrl()}/contract-hydrotour/${order.external_id}?apiKey=${pdfServiceApiKey}`
-                              : `${getPdfServiceUrl()}/contract-dt/${order.session_id}?apiKey=${pdfServiceApiKey}`,
+                              ? `${getPdfServiceUrl()}/contract-hydrotour/${
+                                    order.external_id
+                                }?apiKey=${pdfServiceApiKey}`
+                              : `${getPdfServiceUrl()}/contract-dt/${
+                                    order.session_id
+                                }?apiKey=${pdfServiceApiKey}`,
                   },
               ]
             : [],
@@ -151,6 +180,7 @@ export default defineEventHandler(async event => {
         bookingCode: order.booking_code!,
         sessionId: order.session_id,
         agentStatus: order.agent_order_status || 'idle',
+        uploadedAttachments: orderManualUploadedDocuments,
     };
 
     if (insuranceProduct) {
@@ -161,3 +191,16 @@ export default defineEventHandler(async event => {
         orderDetail: mappedData,
     };
 });
+
+const getMediaType = (metadata: string) => {
+    if (metadata.toLowerCase().includes('image')) {
+        return 'image';
+    }
+    if (metadata.toLowerCase().includes('pdf')) {
+        return 'pdf';
+    }
+    if (metadata.toLowerCase().includes('doc')) {
+        return 'word';
+    }
+    return 'file';
+};

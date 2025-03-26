@@ -26,7 +26,13 @@
                     @payment-to-ck="onPaymentToCK"
                 />
                 <OrderTravelerList :travelers="order.travelers" />
-                <OrderDocumentsList :documents="order.documents" />
+                <OrderDocumentsList
+                    :orderId="orderId"
+                    @delete-document-success="fetchOrderById"
+                    @upload-document-success="fetchOrderById"
+                    :documents="order.documents"
+                    :uploadedAttachments="order.uploadedAttachments"
+                />
             </div>
             <div id="right-side" class="flex flex-col gap-6">
                 <OrderDetailVacationDetail :hotel-data="order.hotelData" />
@@ -195,6 +201,7 @@ import {toast} from '@steveyuowo/vue-hot-toast';
 const order = ref<OrderItem | null>();
 
 const slug = useRoute().params.slug;
+const orderId = slug as string;
 
 const travelOfficeData = computed(() => {
     if (order.value) {

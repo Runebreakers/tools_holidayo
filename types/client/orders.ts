@@ -60,6 +60,7 @@ export interface OrderItem extends OrderListItem {
         | 'satur';
     travelers: Traveler[];
     documents: Document[];
+    uploadedAttachments: Document[];
     activity: {
         date: string;
         message: string;
