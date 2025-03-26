@@ -133,6 +133,7 @@ export const agentStatusToColor = {
 };
 
 export type OrderStatus = keyof typeof statusToLabels;
+export type PaymentStatus = keyof typeof paymentStatusToLabels;
 export type AgentOrderStatus = keyof typeof agentStatusToLabels;
 
 export const paymentStatusToLabels = {

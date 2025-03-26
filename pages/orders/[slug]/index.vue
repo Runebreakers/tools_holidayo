@@ -23,6 +23,7 @@
                 />
                 <OrderPaymentsList
                     :payments="order.payments"
+                    :booking-code="order.bookingCode"
                     @payment-to-ck="onPaymentToCK"
                 />
                 <OrderTravelerList :travelers="order.travelers" />
