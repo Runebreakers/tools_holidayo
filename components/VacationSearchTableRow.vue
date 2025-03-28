@@ -3,7 +3,7 @@
     <tr class="cursor-pointer" :class="{'bg-base-300': isSelected}">
         <td class="flex flex-row gap-2 items-center">
             <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" />
-            <button @click="my_modal_3.showModal()">
+            <button @click="showModal">
                 <label class="font-medium text-gray-500">{{ hotelName }}</label>
             </button>
         </td>
@@ -32,6 +32,9 @@
 </template>
 
 <script lang="ts" setup>
+const showModal = () => {
+    (document.getElementById('my_modal_3') as any).showModal();
+};
 const {
     hotelImageUrl,
     hotelName,
