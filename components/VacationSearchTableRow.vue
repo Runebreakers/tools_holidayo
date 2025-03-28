@@ -22,11 +22,17 @@
         </td>
         <td class="text-gray-500 font-bold">{{ price }} €</td>
         <td>
-            <Icon
-                icon="tabler:eye"
-                class="text-gray-400 h-5 w-5"
-                onclick="my_modal_3.showModal()"
-            />
+            <button @click="onSave">
+                <div>
+                    <Icon
+                        icon="tabler:heart-filled"
+                        :class="[
+                            'h-5 w-5',
+                            isHotelSaved ? 'text-red-600' : 'text-gray-400',
+                        ]"
+                    />
+                </div>
+            </button>
         </td>
     </tr>
 </template>
@@ -46,6 +52,7 @@ const {
     distanceBeach,
     // New prop for highlighting
     isSelected,
+    id,
 } = defineProps({
     hotelName: String,
     hotelImageUrl: String,
@@ -57,5 +64,50 @@ const {
     distanceBeach: String,
     // Accept a boolean to indicate selection
     isSelected: Boolean,
+    id: Number,
+});
+
+const savedVacationIds = ref<string[]>([]);
+const isHotelSaved = ref<boolean>(false);
+
+const SAVED_VACATIONS_KEY = 'saved-vacations-vacation-search-key';
+
+const vacationHotelId = id?.toString() ?? '';
+const getSavedVacations = () => {
+    const itemStr = sessionStorage.getItem(SAVED_VACATIONS_KEY);
+    if (itemStr) {
+        savedVacationIds.value = itemStr.split(',');
+        isHotelSaved.value = itemStr.includes(vacationHotelId);
+    }
+};
+
+const addItemToSavedVacation = (item: string) => {
+    savedVacationIds.value.push(item);
+    sessionStorage.setItem(
+        SAVED_VACATIONS_KEY,
+        savedVacationIds.value.join(','),
+    );
+    getSavedVacations();
+};
+
+const removeItemFromSavedVacation = (item: string) => {
+    savedVacationIds.value = savedVacationIds.value.filter(v => v !== item);
+    sessionStorage.setItem(
+        SAVED_VACATIONS_KEY,
+        savedVacationIds.value.join(','),
+    );
+    getSavedVacations();
+};
+
+const onSave = () => {
+    if (isHotelSaved.value) {
+        removeItemFromSavedVacation(vacationHotelId);
+    } else {
+        addItemToSavedVacation(vacationHotelId);
+    }
+};
+
+onMounted(() => {
+    getSavedVacations();
 });
 </script>

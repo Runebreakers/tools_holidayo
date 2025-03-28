@@ -91,6 +91,7 @@
                                 }
                                 return true;
                             })"
+                            :id="vacation.vacation_id"
                             :key="vacation.vacation_id"
                             :hotel-image-url="
                                 vacation.hotel.photos?.[0] || imgUrl
