@@ -3,7 +3,9 @@
     <tr class="cursor-pointer" :class="{'bg-base-300': isSelected}">
         <td class="flex flex-row gap-2 items-center">
             <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" />
-            <label class="font-medium text-gray-500">{{ hotelName }}</label>
+            <button @click="my_modal_3.showModal()">
+                <label class="font-medium text-gray-500">{{ hotelName }}</label>
+            </button>
         </td>
         <td class="text-gray-500">{{ star }}*</td>
         <td class="text-gray-500">{{ destination }}</td>
