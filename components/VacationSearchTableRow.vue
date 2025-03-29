@@ -3,7 +3,7 @@
     <tr class="cursor-pointer" :class="{'bg-base-300': isSelected}">
         <td class="flex flex-row gap-2 items-center">
             <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" />
-            <button @click="showModal">
+            <button @click="onClickHotelName">
                 <label class="font-medium text-gray-500">{{ hotelName }}</label>
             </button>
         </td>
@@ -66,7 +66,10 @@ const {
     isSelected: Boolean,
     id: Number,
 });
-
+const onClickHotelName = (event: Event) => {
+    showModal();
+    event.stopPropagation();
+};
 const savedVacationIds = ref<string[]>([]);
 const isHotelSaved = ref<boolean>(false);
 
@@ -99,12 +102,13 @@ const removeItemFromSavedVacation = (item: string) => {
     getSavedVacations();
 };
 
-const onSave = () => {
+const onSave = (event: Event) => {
     if (isHotelSaved.value) {
         removeItemFromSavedVacation(vacationHotelId);
     } else {
         addItemToSavedVacation(vacationHotelId);
     }
+    event.stopPropagation();
 };
 
 onMounted(() => {
