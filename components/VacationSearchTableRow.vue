@@ -27,8 +27,8 @@
                     <Icon
                         icon="tabler:heart-filled"
                         :class="[
-                            'h-5 w-5',
-                            isHotelSaved ? 'text-red-600' : 'text-gray-400',
+                            'text-gray-400 h-5 w-5',
+                            isHotelSaved ? 'text-red-600' : '',
                         ]"
                     />
                 </div>
@@ -85,12 +85,14 @@ const getSavedVacations = () => {
 };
 
 const addItemToSavedVacation = (item: string) => {
-    savedVacationIds.value.push(item);
-    sessionStorage.setItem(
-        SAVED_VACATIONS_KEY,
-        savedVacationIds.value.join(','),
-    );
-    getSavedVacations();
+    if (!savedVacationIds.value.includes(item)) {
+        savedVacationIds.value.push(item);
+        sessionStorage.setItem(
+            SAVED_VACATIONS_KEY,
+            savedVacationIds.value.join(','),
+        );
+        getSavedVacations();
+    }
 };
 
 const removeItemFromSavedVacation = (item: string) => {
