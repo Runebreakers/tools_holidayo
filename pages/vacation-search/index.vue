@@ -76,16 +76,16 @@
         </div>
 
         <div
-            id="search-available-dates-result"
             v-if="
                 selectedHotel?.name &&
                 activeTab === 'results' &&
                 datePools.length
             "
+            id="search-available-dates-result"
             class="bg-base-100 w-full flex flex-col gap-2 justify-center items-center py-4"
         >
             <h3 class="text-xl font-medium">Turnusy pre hotel:</h3>
-            <table class="table w-full max-w-[800px] bg-base-200"></table>
+            <table class="table w-full max-w-[800px] bg-base-200" />
         </div>
 
         <div

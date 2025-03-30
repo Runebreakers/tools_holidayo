@@ -13,10 +13,10 @@
                 class="w-1/3 flex-shrink-0"
             >
                 <img
-                    @click="onClickImage"
                     :src="item"
                     alt="Drink"
                     class="w-full object-cover p-1 rounded-3xl"
+                    @click="onClickImage"
                 />
             </div>
         </div>
