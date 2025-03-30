@@ -22,6 +22,7 @@ export interface OrderListItem {
     price: string;
     bookingCode: number;
     agentStatus: 'idle' | 'in_progress' | 'done';
+    external_id: string | null;
 }
 
 export interface OrderItem extends OrderListItem {

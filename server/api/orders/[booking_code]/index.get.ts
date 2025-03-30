@@ -99,6 +99,7 @@ export default defineEventHandler(async event => {
     const pdfServiceApiKey = process.env.PDF_SERVICE_API_KEY;
     const mappedData: OrderItem = {
         id: order.id.toString(),
+        external_id: order.external_id,
         date: order.created_at,
         paymentStatus: order.payment_status || 'pending',
         status: order.status,

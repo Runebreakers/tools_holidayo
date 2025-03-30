@@ -5,7 +5,14 @@
             <!-- Order Info -->
             <div>
                 <h2 class="text-lg font-semibold">Order #{{ orderId }}</h2>
-                <span class="text-sm opacity-50">{{ formattedOrderDate }}</span>
+                <div class="flex flex-col">
+                    <span class="text-sm opacity-50"
+                        >External ID: {{ externalProductId }}</span
+                    >
+                    <span class="text-sm opacity-50">{{
+                        formattedOrderDate
+                    }}</span>
+                </div>
             </div>
 
             <!-- Payment Status and Order Status -->
@@ -210,6 +217,7 @@ const props = defineProps<{
     tax: string;
     price: string;
     isCanceled: boolean;
+    externalProductId: string | null;
 }>();
 
 // Emit Event Definition

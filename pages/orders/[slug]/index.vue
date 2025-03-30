@@ -7,6 +7,7 @@
             <div id="left-side" class="flex flex-col gap-6">
                 <!-- Use the OrderProductDetail Component -->
                 <OrderProductDetail
+                    :external-product-id="order.external_id"
                     :order-id="order.bookingCode"
                     :order-date="order.date"
                     :payment-status="order.paymentStatus"
