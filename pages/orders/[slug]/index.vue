@@ -28,11 +28,11 @@
                 />
                 <OrderTravelerList :travelers="order.travelers" />
                 <OrderDocumentsList
-                    :orderId="orderId"
+                    :order-id="orderId"
+                    :documents="order.documents"
+                    :uploaded-attachments="order.uploadedAttachments"
                     @delete-document-success="fetchOrderById"
                     @upload-document-success="fetchOrderById"
-                    :documents="order.documents"
-                    :uploadedAttachments="order.uploadedAttachments"
                 />
             </div>
             <div id="right-side" class="flex flex-col gap-6">

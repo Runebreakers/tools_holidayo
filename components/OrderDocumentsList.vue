@@ -97,8 +97,8 @@
                     </td>
                     <th>
                         <button
-                            @click="deleteAttachment(document.name)"
                             class="btn btn-ghost btn-sm px-2"
+                            @click="deleteAttachment(document.name)"
                         >
                             <Icon
                                 icon="tabler:trash"

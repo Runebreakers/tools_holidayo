@@ -94,6 +94,7 @@ export default defineEventHandler(async event => {
     const orders: OrderListItem[] = data.map(order => ({
         id: order.id.toString(),
         date: order.created_at,
+        external_id: order.external_id,
         customer: {
             name: `${order.ORDERING_PERSON?.[0]?.first_name || ''} ${
                 order.ORDERING_PERSON?.[0]?.last_name || ''
