@@ -93,9 +93,7 @@
                             })"
                             :id="vacation.vacation_id"
                             :key="vacation.vacation_id"
-                            :hotel-image-url="
-                                vacation.hotel.photos?.[0] || imgUrl
-                            "
+                            :hotel-image-urls="vacation.hotel.photos ?? []"
                             :hotel-name="vacation.hotel.name"
                             :star="vacation.hotel.hotelStars"
                             :type="'Hotel'"
@@ -216,8 +214,4 @@ defineEmits([
 ]);
 
 const dateOptions = ref<string[]>([]);
-
-// Fallback image if none is available
-const imgUrl =
-    'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
 </script>
