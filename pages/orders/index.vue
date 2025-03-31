@@ -151,8 +151,9 @@
                                     <div class="mask mask-squircle h-12 w-12">
                                         <img
                                             :src="
-                                                order.customer.avatar ||
-                                                'https://avatar.iran.liara.run/public/37'
+                                                !!order.customer.avatar
+                                                    ? order.customer.avatar
+                                                    : 'https://avatar.iran.liara.run/public/37'
                                             "
                                             alt="Avatar"
                                         />

@@ -29,7 +29,9 @@
         <td class="text-green-500 font-medium">
             {{ Math.ceil((Number(ar) / 5) * 100) }}%
         </td>
-        <td class="text-gray-500 font-bold">{{ price }} €</td>
+        <td class="text-gray-500 font-bold">
+            {{ formatCurrency(Number(price ?? ''), '.') }}
+        </td>
         <td>
             <button @click="onSave">
                 <div>

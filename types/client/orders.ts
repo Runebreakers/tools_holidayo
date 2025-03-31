@@ -22,6 +22,7 @@ export interface OrderListItem {
     price: string;
     bookingCode: number;
     agentStatus: 'idle' | 'in_progress' | 'done';
+    external_id: string | null;
 }
 
 export interface OrderItem extends OrderListItem {
@@ -51,9 +52,16 @@ export interface OrderItem extends OrderListItem {
         vs: string;
         amount: number;
     }[];
-    travelOffice: 'hydrotour' | 'fischersk' | 'kartagosk';
+    travelOffice:
+        | 'hydrotour'
+        | 'fischersk'
+        | 'kartagosk'
+        | 'solvex'
+        | 'happy_travel'
+        | 'satur';
     travelers: Traveler[];
     documents: Document[];
+    uploadedAttachments: Document[];
     activity: {
         date: string;
         message: string;
@@ -247,6 +255,24 @@ export const travelOfficeMapping = {
         logo: 'https://www.kartago.sk/KartagoSK/media/KartagoSK/logo/KartagoSK_favicon.svg',
         email: 'info@kartago.sk',
         system: 'https://ube.fischer.cz/#/search/',
+    },
+    solvex: {
+        name: 'Solvex',
+        logo: 'https://solvex.sk/uploads/35/files/logosolvexbase.svg',
+        email: 'solvex@solvex.sk',
+        system: 'https://online.solvex.sk/',
+    },
+    happy_travel: {
+        name: 'Happy travel',
+        logo: 'https://www.happytravel.sk/images/logo.png',
+        email: 'info@happytravel.sk',
+        system: 'https://online.happytravel.sk/',
+    },
+    satur: {
+        name: 'Satur',
+        logo: 'https://cdn.satur.sk/navbar/satur.svg',
+        email: 'provizne@satur.sk',
+        system: 'https://app.satur.sk/',
     },
 };
 

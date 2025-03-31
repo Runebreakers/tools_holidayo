@@ -7,6 +7,7 @@
             <div id="left-side" class="flex flex-col gap-6">
                 <!-- Use the OrderProductDetail Component -->
                 <OrderProductDetail
+                    :external-product-id="order.external_id"
                     :order-id="order.bookingCode"
                     :order-date="order.date"
                     :payment-status="order.paymentStatus"
@@ -27,7 +28,13 @@
                     @payment-to-ck="onPaymentToCK"
                 />
                 <OrderTravelerList :travelers="order.travelers" />
-                <OrderDocumentsList :documents="order.documents" />
+                <OrderDocumentsList
+                    :order-id="orderId"
+                    :documents="order.documents"
+                    :uploaded-attachments="order.uploadedAttachments"
+                    @delete-document-success="fetchOrderById"
+                    @upload-document-success="fetchOrderById"
+                />
             </div>
             <div id="right-side" class="flex flex-col gap-6">
                 <OrderDetailVacationDetail :hotel-data="order.hotelData" />
@@ -196,6 +203,7 @@ import {toast} from '@steveyuowo/vue-hot-toast';
 const order = ref<OrderItem | null>();
 
 const slug = useRoute().params.slug;
+const orderId = slug as string;
 
 const travelOfficeData = computed(() => {
     if (order.value) {
