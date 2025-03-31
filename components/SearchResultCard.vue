@@ -65,11 +65,29 @@
                         :center="mapCenterPoint"
                         :zoom="15"
                     >
-                        <Marker
+                        <!-- <CustomMarker
                             v-for="point in hotelMapDatas"
                             :key="`${point.lat}-${point.lng}`"
                             :options="{position: point}"
-                        />
+                        /> -->
+                        <CustomMarker
+                            v-for="mapData in hotelMapDatas"
+                            :key="`${mapData.position.lat}-${mapData.position.lng}`"
+                            :options="{
+                                position: mapData.position,
+                                anchorPoint: 'BOTTOM_CENTER',
+                            }"
+                        >
+                            <div
+                                class="text-left absolute left-1/2 -translate-x-1/2 transition-all after:absolute after:border-r after:border-b after:rotate-45 translate-y-1/2 min-w-fit px-4 py-1 rounded-full border-cyan-400 after:-bottom-[5px] after:w-2 after:h-2 bottom-2 shadow-md flex justify-center items-center h-fit border cursor-pointer hover:border-2 bg-cyan-400 border-white after:border-white after:bg-cyan-400"
+                            >
+                                <span
+                                    className="truncate text-base py-1 text-white font-medium"
+                                >
+                                    {{ mapData.placeholder }}
+                                </span>
+                            </div>
+                        </CustomMarker>
                     </GoogleMap>
                 </template>
                 <template v-if="selectedView === 'list'">
@@ -218,7 +236,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import type {Vacation} from '~/types/client/vacations';
-import {GoogleMap, Marker} from 'vue3-google-map';
+import {GoogleMap, CustomMarker} from 'vue3-google-map';
 
 const props = defineProps<{
     vacations: Vacation[];
@@ -236,8 +254,13 @@ const props = defineProps<{
 const hotelMapDatas = computed(() => {
     return props.vacations.map(vacation => {
         return {
-            lat: parseFloat(vacation.hotel.latitude),
-            lng: parseFloat(vacation.hotel.longitude),
+            position: {
+                lat: parseFloat(vacation.hotel.latitude),
+                lng: parseFloat(vacation.hotel.longitude),
+            },
+            placeholder: formatCurrency(
+                parseFloat(vacation.hotel.startingPrice),
+            ),
         };
     });
 });
@@ -255,7 +278,7 @@ const mapCenterPoint = computed(() => {
               lng: parseFloat(selectedHotel.value?.longitude),
           }
         : hotelMapDatas.value.length > 0
-          ? hotelMapDatas.value?.[0]
+          ? hotelMapDatas.value?.[0].position
           : defaultCenterPoint;
 });
 
