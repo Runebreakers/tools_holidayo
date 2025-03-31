@@ -22,7 +22,7 @@ export default defineEventHandler(async event => {
         .select(
             '*, ORDER_ACTIVITY (*), PAYMENTS_LOG (*), ORDER_PAYMENTS (*), ORDER_DETAILS(*), BUSINESS_CASES (*), ORDERING_PERSON (*, ACCOUNTS (*)), TRAVELERS (*)',
         )
-        .eq('booking_code', bookingCode)
+        .eq('booking_code', Number(bookingCode))
         .limit(1)
         .single();
 

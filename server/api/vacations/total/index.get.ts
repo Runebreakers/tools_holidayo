@@ -205,7 +205,10 @@ export default defineEventHandler(async event => {
 
         // Stars
         if (hotelStars) {
-            query = query.in('hotel_stars', hotelStars);
+            query = query.in(
+                'hotel_stars',
+                hotelStars?.map(val => Number(val)),
+            );
         }
 
         // Catering

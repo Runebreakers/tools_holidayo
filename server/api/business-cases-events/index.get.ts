@@ -8,7 +8,7 @@ export default defineEventHandler(async event => {
     if (!query.businessCaseId) {
         throw createError('No Id found');
     }
-    const bcId = query.businessCaseId;
+    const bcId = Number(query.businessCaseId);
     const page = parseInt(query.page as string) || 1;
     const limit = parseInt(query.limit as string) || 10;
     const sortBy = (query.sort_by as string) || 'created_at';

@@ -2,7 +2,7 @@
 
 import {serverSupabaseServiceRole} from '#supabase/server';
 import {getQuery} from 'h3';
-import type {OrderListItem} from '~/types/client/orders';
+import type {OrderListItem, OrderStatus} from '~/types/client/orders';
 import type {Database} from '~/types/database.types';
 
 export default defineEventHandler(async event => {
@@ -32,7 +32,7 @@ export default defineEventHandler(async event => {
         );
 
     if (statusFilter) {
-        supabaseQuery = supabaseQuery.eq('status', statusFilter);
+        supabaseQuery = supabaseQuery.eq('status', statusFilter as OrderStatus);
     }
 
     if (createdAfter) {
