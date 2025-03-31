@@ -1,5 +1,5 @@
 <template>
-    <dialog id="my_modal_3" class="modal">
+    <dialog id="hotel_modal" class="modal">
         <div class="modal-box w-11/12 max-w-5xl space-y-2">
             <form method="dialog">
                 <button

@@ -2,18 +2,21 @@
     <!-- Notice the extra :class binding -->
     <tr class="cursor-pointer" :class="{'bg-base-300': isSelected}">
         <ImageCarouselModal
-            id="vacation-search-table-row"
+            :id="`vacation-search-table-row_${id}`"
             :images="hotelImageUrls ?? []"
         />
         <td class="flex flex-row gap-2 items-center">
-            <button @click="onClickImage">
+            <button @click.stop="onClickImage">
                 <img
                     :src="hotelImageUrls?.[0] ?? imgUrl"
-                    class="w-[38px] h-[38px] rounded-[6px]"
+                    class="w-[38px] h-[38px] rounded-[6px] hover:scale-105 transition-all"
                 />
             </button>
-            <button @click="onClickHotelName">
-                <label class="font-medium text-gray-500">{{ hotelName }}</label>
+            <button @click.stop="onClickHotelName">
+                <label
+                    class="font-medium text-gray-500 hover:text-[102%] hover:font-bold transition-all hover:text-primary hover:cursor-pointer"
+                    >{{ hotelName }}</label
+                >
             </button>
         </td>
         <td class="text-gray-500">{{ star }}*</td>
@@ -49,9 +52,6 @@
 </template>
 
 <script lang="ts" setup>
-const showModal = () => {
-    (document.getElementById('my_modal_3') as any).showModal();
-};
 const {
     hotelImageUrls,
     hotelName,
@@ -77,14 +77,24 @@ const {
     isSelected: Boolean,
     id: Number,
 });
+
+const emit = defineEmits(['select-for-modal']);
+
+const showModal = () => {
+    emit('select-for-modal', id);
+};
+
 const imgUrl =
     'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
+
 const onClickHotelName = (event: Event) => {
     showModal();
     event.stopPropagation();
 };
 const onClickImage = (event: Event) => {
-    (document.getElementById('vacation-search-table-row') as any).showModal();
+    (
+        document.getElementById('vacation-search-table-row' + `_${id}`) as any
+    ).showModal();
     event.stopPropagation();
 };
 const savedVacationIds = ref<string[]>([]);

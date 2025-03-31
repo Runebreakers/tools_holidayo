@@ -68,6 +68,7 @@
                 :selected-destinations="selectedDestinations"
                 :selected-hotel-id="selectedHotel?.id"
                 @selected-hotel-id="selectHotel"
+                @select-hotel-for-modal="selectHotelForModal"
                 @prev-page="page => handleSearchNextPage(page)"
                 @next-page="page => handleSearchNextPage(page)"
                 @update:selected-destinations="updateSelectedDestinations"
@@ -107,10 +108,11 @@
                 @check-availability="checkAvailability"
             />
         </div>
+
         <!-- Modal Hotel Details -->
         <SearchModalHotel
-            v-if="selectedHotel"
-            :hotel-data="selectedHotel"
+            v-if="selectedHotelForModal"
+            :hotel-data="selectedHotelForModal"
             :travel-offices="travelOffices"
         />
 
@@ -279,6 +281,7 @@ const loadingVacations = ref(false);
 // VACATIONS & HOTEL
 const vacations = ref<Vacation[]>([]);
 const selectedHotel = ref<Vacation['hotel'] | null>(null);
+const selectedHotelForModal = ref<Vacation['hotel'] | null>(null);
 
 // STORES THE AVAILABILITY RESPONSE
 const availabilityResult = ref<
@@ -390,10 +393,20 @@ const selectHotel = (hotelId: string) => {
     }, 500);
 };
 
+const selectHotelForModal = (hotelId: string) => {
+    console.log('selected hotel for modal', hotelId);
+    const hotelById = vacations.value.find(v => v.hotel.id === hotelId);
+    console.log(hotelById);
+    if (hotelById) {
+        selectedHotelForModal.value = hotelById.hotel;
+        (document.getElementById('hotel_modal') as any)?.showModal();
+    }
+};
+
 // TRAVEL OFFICES
 const travelOffices = computed(() => {
     const vacationData = vacations.value.find(
-        v => v.hotel.id === selectedHotel.value?.id,
+        v => v.hotel.id === selectedHotelForModal.value?.id,
     );
     const offices = vacationData?.date_pools?.map(dp => dp.travel_office) || [];
     return Array.from(new Set(offices));

@@ -113,6 +113,13 @@
                                         vacation.hotel.id,
                                     )
                             "
+                            @select-for-modal="
+                                () =>
+                                    $emit(
+                                        'select-hotel-for-modal',
+                                        vacation.hotel.id,
+                                    )
+                            "
                         />
                     </tbody>
                 </table>
@@ -211,6 +218,7 @@ defineEmits([
     'prev-page',
     'next-page',
     'update:selectedDestinations',
+    'select-hotel-for-modal',
 ]);
 
 const dateOptions = ref<string[]>([]);
