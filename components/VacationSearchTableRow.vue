@@ -98,7 +98,6 @@ const onClickImage = (event: Event) => {
     event.stopPropagation();
 };
 const savedVacationIds = ref<string[]>([]);
-const isHotelSaved = ref<boolean>(false);
 
 const SAVED_VACATIONS_KEY = 'saved-vacations-vacation-search-key';
 
@@ -107,9 +106,12 @@ const getSavedVacations = () => {
     const itemStr = sessionStorage.getItem(SAVED_VACATIONS_KEY);
     if (itemStr) {
         savedVacationIds.value = itemStr.split(',');
-        isHotelSaved.value = itemStr.includes(vacationHotelId);
     }
 };
+
+const isHotelSaved = computed(() => {
+    return savedVacationIds.value.includes(vacationHotelId);
+});
 
 const addItemToSavedVacation = (item: string) => {
     if (!savedVacationIds.value.includes(item)) {
