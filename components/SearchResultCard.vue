@@ -82,7 +82,7 @@
                                         selectedHotelIdPin ===
                                         mapData.hotelData.hotelId
                                     "
-                                    class="w-[300px] h-[120px] bg-white rounded-xl absolute -top-[140px] justify-center items-center p-2 flex flex-row gap-2"
+                                    class="max-w-[350px] h-[120px] bg-white rounded-xl absolute -top-[140px] justify-center items-center p-2 flex flex-row gap-2"
                                 >
                                     <img
                                         :src="mapData.hotelData.thumbnail"
@@ -92,7 +92,7 @@
                                         class="flex flex-1 flex-col justify-start gap-2"
                                     >
                                         <div
-                                            class="font-bold text-lg text-gray-600 flex flex-row gap-1 items-center"
+                                            class="font-bold text-[16px] text-gray-600 flex flex-row gap-1 items-center"
                                         >
                                             {{ mapData.hotelData.hotelName }}
                                             <svg
@@ -102,8 +102,8 @@
                                                     (_, i) => i + 1,
                                                 )"
                                                 xmlns="http://www.w3.org/2000/svg"
-                                                width="16"
-                                                height="16"
+                                                width="24"
+                                                height="24"
                                                 viewBox="0 0 24 24"
                                                 fill="none"
                                             >
