@@ -18,11 +18,13 @@
                     class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between"
                 >
                     <a
+                        onclick="event.stopPropagation()"
                         :href="`#${id}-slide${index === 0 ? images.length : index}`"
                         class="btn btn-circle z-50"
                         >❮</a
                     >
                     <a
+                        onclick="event.stopPropagation()"
                         :href="`#${id}-slide${index === images.length - 1 ? `1` : index + 2}`"
                         class="btn btn-circle z-50"
                         >❯</a
