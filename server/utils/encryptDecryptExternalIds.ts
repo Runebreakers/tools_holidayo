@@ -5,7 +5,6 @@ const encodeSalt = process.env.NEXT_HOLIDAYO_ENCODE_SALT!;
 
 // Generate the encryption key
 const salt = Buffer.from(encodeSalt);
-// @ts-expect-error node outdated types
 const key = crypto.pbkdf2Sync(uuid, salt, 100000, 32, 'sha256');
 
 export function encryptId(id: string): string {
@@ -14,7 +13,6 @@ export function encryptId(id: string): string {
     }
     // Generate a random IV for each encryption
     const iv = crypto.randomBytes(16);
-    // @ts-expect-error node outdated types
     const cipher = crypto.createCipheriv('aes-256-cbc', key, iv);
 
     // Encrypt the ID
@@ -36,7 +34,6 @@ export function decryptId(encryptedId: string): string {
     }
 
     const iv = Buffer.from(ivHex, 'hex');
-    // @ts-expect-error node outdated types
     const decipher = crypto.createDecipheriv('aes-256-cbc', key, iv);
 
     // Decrypt the ciphertext
