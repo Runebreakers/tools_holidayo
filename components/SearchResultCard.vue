@@ -61,11 +61,15 @@
                 <template v-if="selectedView === 'map'">
                     <GoogleMap
                         api-key="AIzaSyBYkq-2ldIaW0TCNLr2N3S_ROYAIljoBys"
-                        style="width: 100%; height: 500px"
-                        :center="center"
+                        class="w-full h-[500px]"
+                        :center="mapCenterPoint"
                         :zoom="15"
                     >
-                        <Marker :options="{position: center}" />
+                        <Marker
+                            v-for="point in hotelMapDatas"
+                            :key="`${point.lat}-${point.lng}`"
+                            :options="{position: point}"
+                        />
                     </GoogleMap>
                 </template>
                 <template v-if="selectedView === 'list'">
@@ -229,6 +233,32 @@ const props = defineProps<{
     selectedHotelId?: string;
 }>();
 
+const hotelMapDatas = computed(() => {
+    return props.vacations.map(vacation => {
+        return {
+            lat: parseFloat(vacation.hotel.latitude),
+            lng: parseFloat(vacation.hotel.longitude),
+        };
+    });
+});
+
+const selectedHotel = computed(() => {
+    return props.vacations
+        .map(v => v.hotel)
+        .find(h => h.id === props.selectedHotelId);
+});
+
+const mapCenterPoint = computed(() => {
+    return selectedHotel.value
+        ? {
+              lat: parseFloat(selectedHotel.value?.latitude),
+              lng: parseFloat(selectedHotel.value?.longitude),
+          }
+        : hotelMapDatas.value.length > 0
+          ? hotelMapDatas.value?.[0]
+          : defaultCenterPoint;
+});
+
 const computedSelectedDestinations = computed(() => {
     return props.selectedDestinations;
 });
@@ -244,7 +274,7 @@ defineEmits([
 
 const dateOptions = ref<string[]>([]);
 
-const selectedView = ref<'list' | 'map'>('map');
+const selectedView = ref<'list' | 'map'>('list');
 
-const center = {lat: 40.689247, lng: -74.044502};
+const defaultCenterPoint = {lat: 40.689247, lng: -74.044502};
 </script>
