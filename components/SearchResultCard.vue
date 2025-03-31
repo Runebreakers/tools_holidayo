@@ -65,11 +65,6 @@
                         :center="mapCenterPoint"
                         :zoom="15"
                     >
-                        <!-- <CustomMarker
-                            v-for="point in hotelMapDatas"
-                            :key="`${point.lat}-${point.lng}`"
-                            :options="{position: point}"
-                        /> -->
                         <CustomMarker
                             v-for="mapData in hotelMapDatas"
                             :key="`${mapData.position.lat}-${mapData.position.lng}`"
@@ -77,10 +72,66 @@
                                 position: mapData.position,
                                 anchorPoint: 'BOTTOM_CENTER',
                             }"
+                            @click="onSelectHotelPin(mapData.hotelData.hotelId)"
                         >
                             <div
                                 class="text-left absolute left-1/2 -translate-x-1/2 transition-all after:absolute after:border-r after:border-b after:rotate-45 translate-y-1/2 min-w-fit px-4 py-1 rounded-full border-cyan-400 after:-bottom-[5px] after:w-2 after:h-2 bottom-2 shadow-md flex justify-center items-center h-fit border cursor-pointer hover:border-2 bg-cyan-400 border-white after:border-white after:bg-cyan-400"
                             >
+                                <div
+                                    v-if="
+                                        selectedHotelIdPin ===
+                                        mapData.hotelData.hotelId
+                                    "
+                                    class="w-[300px] h-[120px] bg-white rounded-xl absolute -top-[140px] justify-center items-center p-2 flex flex-row gap-2"
+                                >
+                                    <img
+                                        :src="mapData.hotelData.thumbnail"
+                                        class="w-[80px] h-[80px] rounded-xl"
+                                    />
+                                    <div
+                                        class="flex flex-1 flex-col justify-start gap-2"
+                                    >
+                                        <div
+                                            class="font-bold text-lg text-gray-600 flex flex-row gap-1 items-center"
+                                        >
+                                            {{ mapData.hotelData.hotelName }}
+                                            <svg
+                                                :key="`star-${item}-${mapData.hotelData.hotelId}`"
+                                                v-for="item in Array.from(
+                                                    {length: 5},
+                                                    (_, i) => i + 1,
+                                                )"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                            >
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    clip-rule="evenodd"
+                                                    d="M12.4739 19.4866C12.1824 19.333 11.834 19.3329 11.5423 19.4862L6.65262 22.057C5.91898 22.4427 5.06151 21.8197 5.20165 21.0028L6.13575 15.5575C6.19144 15.2328 6.08369 14.9016 5.84766 14.6718L1.887 10.8165C1.29273 10.2381 1.62033 9.22924 2.44108 9.11029L7.90499 8.31842C8.23085 8.2712 8.51258 8.06659 8.6583 7.77132L11.1034 2.81701C11.4702 2.07376 12.53 2.07376 12.8968 2.81701L15.3419 7.77133C15.4876 8.06659 15.7694 8.2712 16.0952 8.31842L21.5591 9.11029C22.3799 9.22924 22.7075 10.2381 22.1132 10.8165L18.1526 14.6718C17.9165 14.9016 17.8088 15.2328 17.8645 15.5575L18.7982 21.0005C18.9384 21.8178 18.08 22.4408 17.3464 22.0542L12.4739 19.4866Z"
+                                                    fill="#FFBE00"
+                                                    style="
+                                                        fill: #ffbe00;
+                                                        fill: color(
+                                                            display-p3 1 0.7451
+                                                                0
+                                                        );
+                                                        fill-opacity: 1;
+                                                    "
+                                                />
+                                            </svg>
+                                        </div>
+
+                                        <div class="text-sm text-gray-400">
+                                            {{
+                                                mapData.hotelData.hotelCountry
+                                            }},
+                                            {{ mapData.hotelData.hotelCity }}
+                                        </div>
+                                    </div>
+                                </div>
                                 <span
                                     className="truncate text-base py-1 text-white font-medium"
                                 >
@@ -261,6 +312,14 @@ const hotelMapDatas = computed(() => {
             placeholder: formatCurrency(
                 parseFloat(vacation.hotel.startingPrice),
             ),
+            hotelData: {
+                hotelId: vacation.hotel.id,
+                hotelName: vacation.hotel.name,
+                hotelCity: vacation.hotel.city,
+                hotelCountry: vacation.hotel.country,
+                hotelStars: vacation.hotel.hotelStars,
+                thumbnail: vacation.hotel.photos?.[0],
+            },
         };
     });
 });
@@ -270,6 +329,16 @@ const selectedHotel = computed(() => {
         .map(v => v.hotel)
         .find(h => h.id === props.selectedHotelId);
 });
+
+const selectedHotelIdPin = ref<string>('');
+
+const onSelectHotelPin = (hotelId: string) => {
+    if (selectedHotelIdPin.value === hotelId) {
+        selectedHotelIdPin.value = '';
+        return;
+    }
+    selectedHotelIdPin.value = hotelId;
+};
 
 const mapCenterPoint = computed(() => {
     return selectedHotel.value
