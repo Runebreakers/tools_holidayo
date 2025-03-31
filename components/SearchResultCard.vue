@@ -22,6 +22,7 @@
             <div class="col-span-2 flex-col gap-4 flex">
                 <div class="w-full flex justify-between items-center">
                     <input
+                        v-model="hotelNameSearchText"
                         type="text"
                         class="input input-bordered max-w-[200px]"
                         placeholder="Hľadať hotel"
@@ -79,11 +80,20 @@
                     <tbody>
                         <!-- Instead of static rows, loop over vacations -->
                         <VacationSearchTableRow
-                            v-for="vacation in vacations"
+                            v-for="vacation in vacations.filter(v => {
+                                if (hotelNameSearchText) {
+                                    return v.hotel.name
+                                        .toLowerCase()
+                                        .toLowerCase()
+                                        .includes(
+                                            hotelNameSearchText.toLowerCase(),
+                                        );
+                                }
+                                return true;
+                            })"
+                            :id="vacation.vacation_id"
                             :key="vacation.vacation_id"
-                            :hotel-image-url="
-                                vacation.hotel.photos?.[0] || imgUrl
-                            "
+                            :hotel-image-urls="vacation.hotel.photos ?? []"
                             :hotel-name="vacation.hotel.name"
                             :star="vacation.hotel.hotelStars"
                             :type="'Hotel'"
@@ -194,6 +204,7 @@ const props = defineProps<{
 const computedSelectedDestinations = computed(() => {
     return props.selectedDestinations;
 });
+const hotelNameSearchText = ref<string>('');
 
 defineEmits([
     'selected-hotel-id',
@@ -203,8 +214,4 @@ defineEmits([
 ]);
 
 const dateOptions = ref<string[]>([]);
-
-// Fallback image if none is available
-const imgUrl =
-    'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
 </script>

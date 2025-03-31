@@ -1,5 +1,6 @@
 <template>
     <div class="relative w-full overflow-hidden rounded-2xl">
+        <ImageCarouselModal id="carousel-image-modal" :images="images" />
         <!-- Carousel Container -->
         <div
             class="flex transition-transform duration-300 ease-in-out"
@@ -15,6 +16,7 @@
                     :src="item"
                     alt="Drink"
                     class="w-full object-cover p-1 rounded-3xl"
+                    @click="onClickImage"
                 />
             </div>
         </div>
@@ -42,7 +44,9 @@ import {ref} from 'vue';
 const props = defineProps<{
     images: string[];
 }>();
-
+const onClickImage = () => {
+    (document.getElementById('carousel-image-modal') as any).showModal();
+};
 // Reactive variable for current index
 const currentIndex = ref(0);
 

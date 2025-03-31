@@ -1,9 +1,20 @@
 <template>
     <!-- Notice the extra :class binding -->
     <tr class="cursor-pointer" :class="{'bg-base-300': isSelected}">
+        <ImageCarouselModal
+            id="vacation-search-table-row"
+            :images="hotelImageUrls ?? []"
+        />
         <td class="flex flex-row gap-2 items-center">
-            <img :src="hotelImageUrl" class="w-[38px] h-[38px] rounded-[6px]" />
-            <label class="font-medium text-gray-500">{{ hotelName }}</label>
+            <button @click="onClickImage">
+                <img
+                    :src="hotelImageUrls?.[0] ?? imgUrl"
+                    class="w-[38px] h-[38px] rounded-[6px]"
+                />
+            </button>
+            <button @click="onClickHotelName">
+                <label class="font-medium text-gray-500">{{ hotelName }}</label>
+            </button>
         </td>
         <td class="text-gray-500">{{ star }}*</td>
         <td class="text-gray-500">{{ destination }}</td>
@@ -20,18 +31,27 @@
         </td>
         <td class="text-gray-500 font-bold">{{ price }} €</td>
         <td>
-            <Icon
-                icon="tabler:eye"
-                class="text-gray-400 h-5 w-5"
-                onclick="my_modal_3.showModal()"
-            />
+            <button @click="onSave">
+                <div>
+                    <Icon
+                        icon="tabler:heart-filled"
+                        :class="[
+                            'text-gray-400 h-5 w-5',
+                            isHotelSaved ? 'text-red-600' : '',
+                        ]"
+                    />
+                </div>
+            </button>
         </td>
     </tr>
 </template>
 
 <script lang="ts" setup>
+const showModal = () => {
+    (document.getElementById('my_modal_3') as any).showModal();
+};
 const {
-    hotelImageUrl,
+    hotelImageUrls,
     hotelName,
     star,
     destination,
@@ -41,9 +61,10 @@ const {
     distanceBeach,
     // New prop for highlighting
     isSelected,
+    id,
 } = defineProps({
     hotelName: String,
-    hotelImageUrl: String,
+    hotelImageUrls: Array as PropType<string[]>,
     star: String,
     destination: String,
     type: String,
@@ -52,5 +73,62 @@ const {
     distanceBeach: String,
     // Accept a boolean to indicate selection
     isSelected: Boolean,
+    id: Number,
+});
+const imgUrl =
+    'https://img.12go.asia/0/fit/1024/0/ce/1/plain/s3://12go-web-static/static/images/upload-media/4319.jpeg';
+const onClickHotelName = (event: Event) => {
+    showModal();
+    event.stopPropagation();
+};
+const onClickImage = (event: Event) => {
+    (document.getElementById('vacation-search-table-row') as any).showModal();
+    event.stopPropagation();
+};
+const savedVacationIds = ref<string[]>([]);
+const isHotelSaved = ref<boolean>(false);
+
+const SAVED_VACATIONS_KEY = 'saved-vacations-vacation-search-key';
+
+const vacationHotelId = id?.toString() ?? '';
+const getSavedVacations = () => {
+    const itemStr = sessionStorage.getItem(SAVED_VACATIONS_KEY);
+    if (itemStr) {
+        savedVacationIds.value = itemStr.split(',');
+        isHotelSaved.value = itemStr.includes(vacationHotelId);
+    }
+};
+
+const addItemToSavedVacation = (item: string) => {
+    if (!savedVacationIds.value.includes(item)) {
+        savedVacationIds.value.push(item);
+        sessionStorage.setItem(
+            SAVED_VACATIONS_KEY,
+            savedVacationIds.value.join(','),
+        );
+        getSavedVacations();
+    }
+};
+
+const removeItemFromSavedVacation = (item: string) => {
+    savedVacationIds.value = savedVacationIds.value.filter(v => v !== item);
+    sessionStorage.setItem(
+        SAVED_VACATIONS_KEY,
+        savedVacationIds.value.join(','),
+    );
+    getSavedVacations();
+};
+
+const onSave = (event: Event) => {
+    if (isHotelSaved.value) {
+        removeItemFromSavedVacation(vacationHotelId);
+    } else {
+        addItemToSavedVacation(vacationHotelId);
+    }
+    event.stopPropagation();
+};
+
+onMounted(() => {
+    getSavedVacations();
 });
 </script>

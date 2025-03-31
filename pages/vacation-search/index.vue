@@ -81,25 +81,11 @@
                 activeTab === 'results' &&
                 datePools.length
             "
+            id="search-available-dates-result"
             class="bg-base-100 w-full flex flex-col gap-2 justify-center items-center py-4"
         >
             <h3 class="text-xl font-medium">Turnusy pre hotel:</h3>
-            <table class="table w-full max-w-[800px] bg-base-200">
-                <VacationSearchTableRow
-                    :key="selectedHotel.id"
-                    :hotel-image-url="selectedHotel.photos?.[0] || ''"
-                    :hotel-name="selectedHotel.name"
-                    :star="selectedHotel.hotelStars"
-                    :type="'Hotel'"
-                    :destination="selectedHotel.city"
-                    :distance-beach="
-                        selectedHotel.nearby.find(n => n.name === 'Pláž')
-                            ?.distance || ''
-                    "
-                    :ar="selectedHotel.rating"
-                    :price="selectedHotel.startingPrice"
-                />
-            </table>
+            <table class="table w-full max-w-[800px] bg-base-200" />
         </div>
 
         <div
@@ -397,6 +383,11 @@ const selectHotel = (hotelId: string) => {
     if (hotelById) {
         selectedHotel.value = hotelById.hotel;
     }
+    setTimeout(() => {
+        document
+            .getElementById('search-available-dates-result')
+            ?.scrollIntoView({behavior: 'smooth'});
+    }, 500);
 };
 
 // TRAVEL OFFICES
