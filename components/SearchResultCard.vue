@@ -31,10 +31,12 @@
                         <div class="form-control">
                             <label class="label cursor-pointer gap-2">
                                 <input
+                                    v-model="selectedView"
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                    checked
+                                    :checked="selectedView === 'list'"
+                                    value="list"
                                 />
                                 <span class="label-text">List</span>
                             </label>
@@ -42,6 +44,9 @@
                         <div class="form-control">
                             <label class="label cursor-pointer gap-2">
                                 <input
+                                    value="map"
+                                    :checked="selectedView === 'map'"
+                                    v-model="selectedView"
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
@@ -53,139 +58,154 @@
                 </div>
 
                 <!-- Main Table -->
-                <table class="table border-[1px] border-gray-300">
-                    <thead>
-                        <tr class="bg-gray-100">
-                            <th>Názov</th>
-                            <th>
-                                <!-- This column heading includes an SVG for star rating. Left as-is -->
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="20"
-                                    height="20"
-                                    viewBox="0 0 20 20"
-                                    fill="none"
-                                >
-                                    <!-- star path details omitted for brevity -->
-                                </svg>
-                            </th>
-                            <th>Destinácia</th>
-                            <th>Typ</th>
-                            <th>Pláž</th>
-                            <th>AR</th>
-                            <th>Cena</th>
-                            <th />
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Instead of static rows, loop over vacations -->
-                        <VacationSearchTableRow
-                            v-for="vacation in vacations.filter(v => {
-                                if (hotelNameSearchText) {
-                                    return v.hotel.name
-                                        .toLowerCase()
-                                        .toLowerCase()
-                                        .includes(
-                                            hotelNameSearchText.toLowerCase(),
-                                        );
-                                }
-                                return true;
-                            })"
-                            :id="vacation.vacation_id"
-                            :key="vacation.vacation_id"
-                            :hotel-image-urls="vacation.hotel.photos ?? []"
-                            :hotel-name="vacation.hotel.name"
-                            :star="vacation.hotel.hotelStars"
-                            :type="'Hotel'"
-                            :destination="vacation.hotel.city"
-                            :distance-beach="
-                                vacation.hotel.nearby.find(
-                                    n => n.name === 'Pláž',
-                                )?.distance || ''
-                            "
-                            :ar="vacation.hotel.rating"
-                            :is-selected="vacation.hotel.id === selectedHotelId"
-                            :price="vacation.hotel.startingPrice"
-                            @click="
-                                () =>
-                                    $emit(
-                                        'selected-hotel-id',
-                                        vacation.hotel.id,
-                                    )
-                            "
-                            @select-for-modal="
-                                () =>
-                                    $emit(
-                                        'select-hotel-for-modal',
-                                        vacation.hotel.id,
-                                    )
-                            "
-                        />
-                    </tbody>
-                </table>
+                <template v-if="selectedView === 'map'">
+                    <GoogleMap
+                        api-key="AIzaSyBYkq-2ldIaW0TCNLr2N3S_ROYAIljoBys"
+                        style="width: 100%; height: 500px"
+                        :center="center"
+                        :zoom="15"
+                    >
+                        <Marker :options="{position: center}" />
+                    </GoogleMap>
+                </template>
+                <template v-if="selectedView === 'list'">
+                    <table class="table border-[1px] border-gray-300">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th>Názov</th>
+                                <th>
+                                    <!-- This column heading includes an SVG for star rating. Left as-is -->
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 20 20"
+                                        fill="none"
+                                    >
+                                        <!-- star path details omitted for brevity -->
+                                    </svg>
+                                </th>
+                                <th>Destinácia</th>
+                                <th>Typ</th>
+                                <th>Pláž</th>
+                                <th>AR</th>
+                                <th>Cena</th>
+                                <th />
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Instead of static rows, loop over vacations -->
+                            <VacationSearchTableRow
+                                v-for="vacation in vacations.filter(v => {
+                                    if (hotelNameSearchText) {
+                                        return v.hotel.name
+                                            .toLowerCase()
+                                            .toLowerCase()
+                                            .includes(
+                                                hotelNameSearchText.toLowerCase(),
+                                            );
+                                    }
+                                    return true;
+                                })"
+                                :id="vacation.vacation_id"
+                                :key="vacation.vacation_id"
+                                :hotel-image-urls="vacation.hotel.photos ?? []"
+                                :hotel-name="vacation.hotel.name"
+                                :star="vacation.hotel.hotelStars"
+                                :type="'Hotel'"
+                                :destination="vacation.hotel.city"
+                                :distance-beach="
+                                    vacation.hotel.nearby.find(
+                                        n => n.name === 'Pláž',
+                                    )?.distance || ''
+                                "
+                                :ar="vacation.hotel.rating"
+                                :is-selected="
+                                    vacation.hotel.id === selectedHotelId
+                                "
+                                :price="vacation.hotel.startingPrice"
+                                @click="
+                                    () =>
+                                        $emit(
+                                            'selected-hotel-id',
+                                            vacation.hotel.id,
+                                        )
+                                "
+                                @select-for-modal="
+                                    () =>
+                                        $emit(
+                                            'select-hotel-for-modal',
+                                            vacation.hotel.id,
+                                        )
+                                "
+                            />
+                        </tbody>
+                    </table>
 
-                <!-- Table footer (pagination, etc.) -->
-                <div class="flex flex-row justify-between w-full">
-                    <div class="flex flex-row gap-3 items-center">
-                        <select class="select select-bordered select-md">
-                            <option value="">12</option>
-                            <option
-                                v-for="(label, status) in dateOptions"
-                                :key="status"
-                                :value="status"
-                            >
-                                {{ label }}
-                            </option>
-                        </select>
-                        <div class="text-sm text-gray-300">
-                            Showing 1 to {{ vacations.length }} of
-                            {{ total }} entries
+                    <!-- Table footer (pagination, etc.) -->
+                    <div class="flex flex-row justify-between w-full">
+                        <div class="flex flex-row gap-3 items-center">
+                            <select class="select select-bordered select-md">
+                                <option value="">12</option>
+                                <option
+                                    v-for="(label, status) in dateOptions"
+                                    :key="status"
+                                    :value="status"
+                                >
+                                    {{ label }}
+                                </option>
+                            </select>
+                            <div class="text-sm text-gray-300">
+                                Showing 1 to {{ vacations.length }} of
+                                {{ total }} entries
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex justify-center">
-                        <div class="join">
-                            <button
-                                class="join-item btn"
-                                @click="
-                                    $emit(
-                                        'prev-page',
-                                        Math.min(currentPage - 1, 1),
-                                    )
-                                "
-                            >
-                                «
-                            </button>
-                            <button class="join-item btn">
-                                Page {{ currentPage }} of
-                                {{
-                                    Math.ceil(
-                                        Number(total / 1) /
-                                            Number(vacations.length || 1),
-                                    )
-                                }}
-                            </button>
-                            <button
-                                class="join-item btn"
-                                @click="
-                                    $emit(
-                                        'next-page',
-                                        Math.min(
-                                            currentPage + 1,
-                                            Math.ceil(
-                                                Number(total / 1) /
-                                                    Number(
-                                                        vacations.length || 1,
-                                                    ),
+                        <div class="flex justify-center">
+                            <div class="join">
+                                <button
+                                    class="join-item btn"
+                                    @click="
+                                        $emit(
+                                            'prev-page',
+                                            Math.min(currentPage - 1, 1),
+                                        )
+                                    "
+                                >
+                                    «
+                                </button>
+                                <button class="join-item btn">
+                                    Page {{ currentPage }} of
+                                    {{
+                                        Math.ceil(
+                                            Number(total / 1) /
+                                                Number(vacations.length || 1),
+                                        )
+                                    }}
+                                </button>
+                                <button
+                                    class="join-item btn"
+                                    @click="
+                                        $emit(
+                                            'next-page',
+                                            Math.min(
+                                                currentPage + 1,
+                                                Math.ceil(
+                                                    Number(total / 1) /
+                                                        Number(
+                                                            vacations.length ||
+                                                                1,
+                                                        ),
+                                                ),
                                             ),
-                                        ),
-                                    )
-                                "
-                            >
-                                »
-                            </button>
+                                        )
+                                    "
+                                >
+                                    »
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
         </div>
     </div>
@@ -194,6 +214,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import type {Vacation} from '~/types/client/vacations';
+import {GoogleMap, Marker} from 'vue3-google-map';
 
 const props = defineProps<{
     vacations: Vacation[];
@@ -222,4 +243,8 @@ defineEmits([
 ]);
 
 const dateOptions = ref<string[]>([]);
+
+const selectedView = ref<'list' | 'map'>('map');
+
+const center = {lat: 40.689247, lng: -74.044502};
 </script>
