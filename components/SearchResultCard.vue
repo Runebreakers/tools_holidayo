@@ -44,9 +44,9 @@
                         <div class="form-control">
                             <label class="label cursor-pointer gap-2">
                                 <input
+                                    v-model="selectedView"
                                     value="map"
                                     :checked="selectedView === 'map'"
-                                    v-model="selectedView"
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
@@ -97,11 +97,11 @@
                                     >
                                         {{ mapData.hotelData.hotelName }}
                                         <svg
-                                            :key="`star-${item}-${mapData.hotelData.hotelId}`"
                                             v-for="item in Array.from(
                                                 {length: 5},
                                                 (_, i) => i + 1,
                                             )"
+                                            :key="`star-${item}-${mapData.hotelData.hotelId}`"
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="24"
                                             height="24"
