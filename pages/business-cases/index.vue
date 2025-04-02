@@ -70,7 +70,7 @@
                 </div>
             </div>
             <!-- Pagination Controls -->
-            <div class="absolute justify-end m-6 top-[70px] right-0">
+            <div class="absolute justify-end m-6 top-[70px] right-0 z-10">
                 <div class="join">
                     <button
                         class="join-item btn btn-sm"
