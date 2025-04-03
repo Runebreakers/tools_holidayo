@@ -207,7 +207,11 @@
                                             >
                                                 Dosp.
                                                 <strong>{{
-                                                    addon.discountedPrice
+                                                    formatCurrency(
+                                                        parseFloat(
+                                                            addon.discountedPrice,
+                                                        ),
+                                                    )
                                                 }}</strong>
                                             </template>
                                             <template
@@ -217,7 +221,11 @@
                                             >
                                                 | Dieťa
                                                 <strong>{{
-                                                    addon.discountedPrice
+                                                    formatCurrency(
+                                                        parseFloat(
+                                                            addon.discountedPrice,
+                                                        ),
+                                                    )
                                                 }}</strong>
                                             </template>
                                             <template
@@ -227,13 +235,21 @@
                                             >
                                                 | Novor.
                                                 <strong>{{
-                                                    addon.discountedPrice
+                                                    formatCurrency(
+                                                        parseFloat(
+                                                            addon.discountedPrice,
+                                                        ),
+                                                    )
                                                 }}</strong>
                                             </template>
                                             <template v-else>
                                                 {{ addon.name }}:
                                                 <strong>{{
-                                                    addon.discountedPrice
+                                                    formatCurrency(
+                                                        parseFloat(
+                                                            addon.discountedPrice,
+                                                        ),
+                                                    )
                                                 }}</strong>
                                             </template>
                                         </div>
@@ -242,17 +258,18 @@
                                 <td>
                                     <strong class="whitespace-nowrap">
                                         {{
-                                            res.availability?.addons.reduce(
-                                                (acc, curr) =>
-                                                    acc +
-                                                    Number(
-                                                        curr.discountedPrice,
-                                                    ) *
-                                                        Number(curr.count),
-                                                0,
+                                            formatCurrency(
+                                                res.availability?.addons.reduce(
+                                                    (acc, curr) =>
+                                                        acc +
+                                                        Number(
+                                                            curr.discountedPrice,
+                                                        ) *
+                                                            Number(curr.count),
+                                                    0,
+                                                ),
                                             ) || '--.--'
                                         }}
-                                        €
                                     </strong>
                                 </td>
                             </tr>
