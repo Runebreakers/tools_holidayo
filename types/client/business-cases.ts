@@ -77,6 +77,7 @@ export interface BusinessCaseEvent {
     text: string | null;
     type: 'email' | 'phone' | 'in_person' | null;
     agencyName: string;
+    flow: 'incoming' | 'outgoing';
 }
 
 export interface TailoredVacationsSubmission {
