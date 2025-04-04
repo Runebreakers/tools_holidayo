@@ -166,9 +166,12 @@
                             >
                                 <label class="label cursor-pointer flex gap-2">
                                     <input
+                                        v-model="editFlow"
+                                        value="incoming"
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
+                                        :checked="editFlow === 'incoming'"
                                     />
                                     <span class="label-text"
                                         >Prichádzajúca</span
@@ -176,9 +179,12 @@
                                 </label>
                                 <label class="label cursor-pointer flex gap-2">
                                     <input
+                                        v-model="editFlow"
+                                        value="outgoing"
                                         type="radio"
                                         name="radio-2"
                                         class="radio radio-primary"
+                                        :checked="editFlow === 'outgoing'"
                                     />
                                     <span class="label-text">Odchádzajúca</span>
                                 </label>
@@ -233,11 +239,13 @@ const events = ref<BusinessCaseEvent[]>([]);
 const selectedEvent = ref<BusinessCaseEvent>();
 const editType = ref('');
 const editContent = ref('');
+const editFlow = ref<'incoming' | 'outgoing'>('incoming');
 
 const onEdit = (event: BusinessCaseEvent) => {
     selectedEvent.value = event;
     editType.value = event.type ?? '';
     editContent.value = event.text ?? '';
+    editFlow.value = event.flow ?? 'incoming';
     (document.getElementById('edit-modal') as any)?.showModal();
 };
 
@@ -249,6 +257,7 @@ const onSaveBusinessCaseEvent = async () => {
                 id: selectedEvent.value.id,
                 type: editType.value,
                 text: editContent.value,
+                flow: editFlow.value,
             },
         });
         if (response !== 'success') {
