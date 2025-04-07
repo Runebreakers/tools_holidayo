@@ -52,14 +52,21 @@ export default defineEventHandler(async event => {
                 Number(payment.count),
         }));
 
+    const fullPriceFromPayments = productsFromPayments.reduce(
+        (acc, product) => acc + product.total,
+        0,
+    );
+
     const insuranceProduct: OrderItem['products'][0] | undefined =
         order.external_insurance_id
             ? {
                   id: order.external_insurance_id,
                   name: order.insurance || '',
-                  price: order.insurance_price,
+                  price:
+                      order.insurance_price /
+                      Number(order.ORDER_DETAILS[0].adults || 0),
                   quantity: order.ORDER_DETAILS[0].adults || 0,
-                  total: order.full_price,
+                  total: order.insurance_price,
               }
             : undefined;
 
@@ -96,6 +103,7 @@ export default defineEventHandler(async event => {
             url: data.publicUrl,
         });
     }
+
     const pdfServiceApiKey = process.env.PDF_SERVICE_API_KEY;
     const mappedData: OrderItem = {
         id: order.id.toString(),
@@ -117,7 +125,7 @@ export default defineEventHandler(async event => {
             vacationCountry: order.ORDER_DETAILS[0].vacation_country || '',
         },
         products: productsFromPayments,
-        price: (order.full_price + order.insurance_price).toString(),
+        price: (fullPriceFromPayments + order.insurance_price).toString(),
         businessCase: order.BUSINESS_CASES[0]?.id?.toString() || '',
         customer: {
             id: order.ORDERING_PERSON[0]?.id,
