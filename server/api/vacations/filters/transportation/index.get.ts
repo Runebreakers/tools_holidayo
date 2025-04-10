@@ -18,7 +18,9 @@ export default defineEventHandler(async event => {
         const values = (await fetchUniqueValues()) as string[];
 
         return {
-            initialTransportation: values,
+            initialTransportation: values
+                .filter(Boolean)
+                .filter(val => !val.includes('undefined')),
         };
     } catch (error) {
         console.error(error);

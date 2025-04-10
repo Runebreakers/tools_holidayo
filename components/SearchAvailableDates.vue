@@ -323,6 +323,9 @@ const data = computed(() =>
             `https://holidayo.com/dovolenka/${props.hotelSlug}?min_nights=${datePool.nights - 1}&max_nights=${datePool.nights}&adults=${props.selectedAdults}&end_date=${datePool.end_date}&start_date=${datePool.start_date}` +
             (props.selectedChildrenAges.length > 0
                 ? `&children_ages=${props.selectedChildrenAges.join(',')}&children=${childrenCount.value}`
+                : '') +
+            (datePool.transportation
+                ? `&transportation=${datePool.transportation}`
                 : ''),
     })),
 );
