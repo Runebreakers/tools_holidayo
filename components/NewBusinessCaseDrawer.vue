@@ -409,7 +409,7 @@
                                 props.businessCase ? onUpdate() : onCreate()
                             "
                         >
-                            Vytvoriť
+                            {{ props.businessCase ? 'Uložiť' : 'Vytvoriť' }}
                         </button>
                         <button
                             class="btn btn-soft inline-block"
@@ -544,6 +544,7 @@ const onUpdate = async () => {
         email: email.value,
         phone_number: phone.value,
     };
+    alert('Run');
     try {
         await $fetch(`/api/business-cases`, {
             method: 'PUT',
@@ -579,6 +580,7 @@ const onUpdate = async () => {
                 },
             });
         }
+        closeModal();
     } catch {
         toast.error('Error updating business case');
     }
