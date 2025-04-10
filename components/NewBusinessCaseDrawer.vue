@@ -409,7 +409,7 @@
                                 props.businessCase ? onUpdate() : onCreate()
                             "
                         >
-                            Vytvoriť
+                            {{ props.businessCase ? 'Uložiť' : 'Vytvoriť' }}
                         </button>
                         <button
                             class="btn btn-soft inline-block"
@@ -579,6 +579,9 @@ const onUpdate = async () => {
                 },
             });
         }
+        toast.success('Successfully update a bussiness case');
+        closeModal();
+        emit('create-business-case-success');
     } catch {
         toast.error('Error updating business case');
     }

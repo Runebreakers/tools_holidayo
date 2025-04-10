@@ -218,8 +218,13 @@ const selectedDisplay = computed(() => {
 
 // Filtered Options
 const filteredOptions = computed(() => {
-    return normalizedOptions.value.filter(option =>
-        option.country.toLowerCase().includes(searchQuery.value.toLowerCase()),
+    return normalizedOptions.value.filter(
+        option =>
+            option &&
+            option.country &&
+            option.country
+                .toLowerCase()
+                .includes(searchQuery.value.toLowerCase()),
     );
 });
 
