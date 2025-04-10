@@ -337,7 +337,7 @@ const selectedStatus = ref((route.query.status as string) || '');
 const searchQuery = ref((route.query.search as string) || '');
 const selectedFilterAgencyId = ref((route.query.agencyId as string) || '');
 
-watch([page, selectedStatus, searchQuery, selectedFilterAgencyId], () => {
+watch([page, selectedStatus, selectedFilterAgencyId], () => {
     router.replace({
         query: {
             ...route.query, // Keep other existing query params
@@ -355,6 +355,19 @@ const sortedBusinessCases = computed(() => {
         .filter(
             item =>
                 !selectedStatus.value || item.status === selectedStatus.value,
+        )
+        .filter(
+            item =>
+                item.id.toString().includes(searchQuery.value.toLowerCase()) ||
+                item.name
+                    ?.toString()
+                    .includes(searchQuery.value.toLowerCase()) ||
+                item.surname
+                    ?.toString()
+                    .includes(searchQuery.value.toLowerCase()) ||
+                item.email
+                    ?.toString()
+                    .includes(searchQuery.value.toLowerCase()),
         )
         .sort((a, b) => b.id - a.id); // Sort by ID descending
 });
