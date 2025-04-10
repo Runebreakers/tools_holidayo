@@ -932,11 +932,10 @@ const fetchBusinessCaseDetail = async () => {
     if (response.businessCaseNotes.length > 0) {
         businessCaseNotes.value = response.businessCaseNotes;
     }
-    destinationOrHotel.value = businessCaseDetail.value.city ?? '';
 
     if (tailoredVacationSubmisionDetails.value) {
         const vacationSubmission = tailoredVacationSubmisionDetails.value;
-
+        destinationOrHotel.value = vacationSubmission.destination ?? '';
         selectedTransport.value = vacationSubmission.transport ?? '';
         selectedAirport.value = vacationSubmission.airport?.split(',') ?? [];
         selectedMealTypes.value = vacationSubmission.meal?.split(',') ?? [];
