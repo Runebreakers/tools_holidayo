@@ -544,7 +544,6 @@ const onUpdate = async () => {
         email: email.value,
         phone_number: phone.value,
     };
-    alert('Run');
     try {
         await $fetch(`/api/business-cases`, {
             method: 'PUT',
@@ -580,7 +579,9 @@ const onUpdate = async () => {
                 },
             });
         }
+        toast.success('Successfully update a bussiness case');
         closeModal();
+        emit('create-business-case-success');
     } catch {
         toast.error('Error updating business case');
     }
