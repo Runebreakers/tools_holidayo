@@ -111,7 +111,7 @@ export default defineEventHandler(async event => {
                 2,
             ) || '',
         bookingCode: order.booking_code!,
-        agentStatus: order.agent_order_status || 'idle',
+        agentStatus: order.agent_status || 'idle',
     }));
 
     return {

@@ -39,7 +39,7 @@ export default defineEventHandler(async event => {
 
     const {data: currentOrder, error: currentOrderError} = await supabase
         .from('ORDERS')
-        .select('agent_order_status')
+        .select('agent_status')
         .eq('booking_code', parseInt(bookingCode, 10))
         .limit(1)
         .single();
@@ -58,7 +58,7 @@ export default defineEventHandler(async event => {
         });
     }
 
-    if (currentOrder.agent_order_status === newStatus) {
+    if (currentOrder.agent_status === newStatus) {
         return {
             statusCode: 200,
             body: {
@@ -70,7 +70,7 @@ export default defineEventHandler(async event => {
     // update order status
     const {error} = await supabase
         .from('ORDERS')
-        .update({agent_order_status: newStatus})
+        .update({agent_status: newStatus})
         .eq('booking_code', parseInt(bookingCode, 10));
 
     if (error) {
