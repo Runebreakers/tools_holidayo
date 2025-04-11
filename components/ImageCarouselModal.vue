@@ -7,31 +7,35 @@
                 :key="image"
                 class="carousel-item relative w-full items-center justify-center"
             >
-                <button
-                    class="btn btn-circle btn-md absolute top-[30px] right-[30px]"
-                    @click="onCloseModal"
-                >
-                    <Icon icon="tabler:x" class="h-6 w-6" />
-                </button>
-                <img
-                    :src="image"
-                    class="w-[calc(100vw-20vw)] h-[calc(100vh-20vh)] items-center justify-center"
-                />
                 <div
-                    class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between"
+                    class="w-[calc(100vw-20vw)] h-[calc(100vh-20vh)] flex flex-col justify-center items-center"
                 >
-                    <a
-                        onclick="event.stopPropagation()"
-                        :href="`#${id}-slide${index === 0 ? images.length : index}`"
-                        class="btn btn-circle z-50"
-                        >❮</a
+                    <button
+                        class="btn btn-circle btn-md absolute top-[calc(100vh-88vh)] right-[calc(100vw-88vw)]"
+                        @click="onCloseModal"
                     >
-                    <a
-                        onclick="event.stopPropagation()"
-                        :href="`#${id}-slide${index === images.length - 1 ? `1` : index + 2}`"
-                        class="btn btn-circle z-50"
-                        >❯</a
+                        <Icon icon="tabler:x" class="h-6 w-6" />
+                    </button>
+                    <img
+                        :src="image"
+                        class="w-[calc(100vw-20vw)] h-[calc(100vh-20vh)] items-center justify-center"
+                    />
+                    <div
+                        class="absolute top-1/2 flex -translate-y-1/2 transform justify-between w-[calc(100vw-25vw)]"
                     >
+                        <a
+                            onclick="event.stopPropagation()"
+                            :href="`#${id}-slide${index === 0 ? images.length : index}`"
+                            class="btn btn-circle z-50"
+                            >❮</a
+                        >
+                        <a
+                            onclick="event.stopPropagation()"
+                            :href="`#${id}-slide${index === images.length - 1 ? `1` : index + 2}`"
+                            class="btn btn-circle z-50"
+                            >❯</a
+                        >
+                    </div>
                 </div>
             </div>
         </div>
