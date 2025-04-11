@@ -5,7 +5,7 @@
                 v-for="(image, index) in images"
                 :id="`${id}-slide${index + 1}`"
                 :key="image"
-                class="carousel-item relative w-full"
+                class="carousel-item relative w-full items-center justify-center"
             >
                 <button
                     class="btn btn-circle btn-md absolute top-[30px] right-[30px]"
@@ -13,7 +13,10 @@
                 >
                     <Icon icon="tabler:x" class="h-6 w-6" />
                 </button>
-                <img :src="image" class="w-full" />
+                <img
+                    :src="image"
+                    class="w-[calc(100vw-20vw)] h-[calc(100vh-20vh)] items-center justify-center"
+                />
                 <div
                     class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between"
                 >

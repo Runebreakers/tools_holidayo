@@ -52,7 +52,7 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="flex gap-1 items-center">
+                                <div class="flex gap-2 items-center flex-row">
                                     <div
                                         class="relative rounded-full text-error bg-opacity-10 h-10 w-10 min-w-10 flex items-center justify-center"
                                         :class="{
@@ -71,6 +71,31 @@
                                                 ].icon
                                             "
                                             class="h-6 w-6"
+                                        />
+                                    </div>
+
+                                    <div
+                                        class="relative rounded-full bg-opacity-10 h-10 w-10 min-w-10 flex items-center justify-center"
+                                        :class="{
+                                            'bg-red-500':
+                                                event.flow === 'incoming',
+                                            'bg-green-500':
+                                                event.flow === 'outgoing',
+                                        }"
+                                    >
+                                        <Icon
+                                            :icon="
+                                                event.flow === 'incoming'
+                                                    ? 'tabler:download'
+                                                    : 'tabler:upload'
+                                            "
+                                            class="h-6 w-6"
+                                            :class="{
+                                                'text-red-500':
+                                                    event.flow === 'incoming',
+                                                'text-green-500':
+                                                    event.flow === 'outgoing',
+                                            }"
                                         />
                                     </div>
                                 </div>
