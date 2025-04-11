@@ -47,18 +47,23 @@
                     <div class="flex gap-6 items-center text-sm font-normal">
                         <label class="label cursor-pointer flex gap-2">
                             <input
+                                v-model="editFlow"
+                                value="incoming"
                                 type="radio"
                                 name="radio-2"
                                 class="radio radio-primary"
-                                checked
+                                :checked="editFlow === 'incoming'"
                             />
                             <span class="label-text">Prichádzajúca</span>
                         </label>
                         <label class="label cursor-pointer flex gap-2">
                             <input
+                                v-model="editFlow"
+                                value="outgoing"
                                 type="radio"
                                 name="radio-2"
                                 class="radio radio-primary"
+                                :checked="editFlow === 'outgoing'"
                             />
                             <span class="label-text">Odchádzajúca</span>
                         </label>
@@ -209,6 +214,7 @@ const onCreate = async () => {
     const payload = {
         type: selectedType.value,
         text: content.value,
+        flow: editFlow.value,
         bcId,
     };
     const response = await $fetch(`/api/business-cases-events/`, {
@@ -235,4 +241,5 @@ const onClose = () => {
 };
 // Show/hide additional fields
 const showMore = ref(false);
+const editFlow = ref<'incoming' | 'outgoing'>('incoming');
 </script>

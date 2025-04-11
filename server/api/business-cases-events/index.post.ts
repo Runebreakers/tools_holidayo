@@ -5,7 +5,7 @@ export default defineEventHandler(async event => {
 
     const payload = await readBody(event);
 
-    if (!payload.type || !payload.text || !payload.bcId) {
+    if (!payload.type || !payload.text || !payload.bcId || !payload.flow) {
         return 'Missing required fields';
     }
 
@@ -21,6 +21,7 @@ export default defineEventHandler(async event => {
             business_case_id: payload.bcId,
             text: payload.text,
             type: payload.type,
+            flow: payload.flow,
             actor: 'customer',
         },
     ]);
