@@ -156,13 +156,13 @@
                 >
                     Clear
                 </button>
-                <button
+                <!-- <button
                     v-if="!alwaysOpen"
                     class="btn btn-primary"
                     @click="confirmSelection"
                 >
                     Confirm
-                </button>
+                </button> -->
             </div>
         </div>
     </div>
@@ -342,7 +342,7 @@ const clearSelection = () => {
 };
 
 // Confirm Selection (Just Close)
-const confirmSelection = () => {
-    isOpen.value = false;
-};
+// const confirmSelection = () => {
+//     isOpen.value = false;
+// };
 </script>
