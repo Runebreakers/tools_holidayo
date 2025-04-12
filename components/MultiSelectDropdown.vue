@@ -62,12 +62,14 @@
                     >
                         <div class="flex items-center space-x-2">
                             <input
-                                @click="clearSelection"
                                 type="checkbox"
                                 :checked="allOptionSelected"
                                 class="checkbox checkbox-primary"
+                                @click="clearSelection"
                             />
-                            <span class="text-gray-800 font-semibold">All</span>
+                            <span class="text-gray-800 font-semibold"
+                                >Všetky</span
+                            >
                         </div>
                     </label>
                 </div>
