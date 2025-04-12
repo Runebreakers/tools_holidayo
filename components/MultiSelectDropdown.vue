@@ -54,6 +54,24 @@
                 }"
             >
                 <div
+                    v-if="enableAllOption"
+                    class="flex items-center justify-between p-2 hover:bg-gray-100 rounded-lg cursor-pointer"
+                >
+                    <label
+                        class="flex items-center space-x-2 cursor-pointer w-full justify-between mr-8"
+                    >
+                        <div class="flex items-center space-x-2">
+                            <input
+                                @click="clearSelection"
+                                type="checkbox"
+                                :checked="allOptionSelected"
+                                class="checkbox checkbox-primary"
+                            />
+                            <span class="text-gray-800 font-semibold">All</span>
+                        </div>
+                    </label>
+                </div>
+                <div
                     v-for="destination in filteredOptions"
                     :key="destination.country"
                 >
@@ -149,7 +167,10 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="p-2 border-t border-gray-300 flex justify-between">
+            <div
+                v-if="!enableAllOption"
+                class="p-2 border-t border-gray-300 flex justify-between"
+            >
                 <button
                     class="btn btn-outline btn-error"
                     @click="clearSelection"
@@ -186,6 +207,7 @@ const props = defineProps({
     placeholder: {type: String, default: 'Select options'},
     alwaysOpen: {type: Boolean, default: false},
     destinationCounts: {type: Object, default: () => ({})},
+    enableAllOption: {type: Boolean, default: true},
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -195,6 +217,9 @@ const isOpen = ref(false);
 const searchQuery = ref('');
 const selectedOptions = ref([...props.modelValue]);
 const expandedParents = ref([]);
+const allOptionSelected = computed(() => {
+    return props.enableAllOption && selectedOptions.value.length === 0;
+});
 
 // watch for modelValue update and set selectedOptions
 watch(
