@@ -209,6 +209,24 @@ watch(selectedOptions, () => emit('update:modelValue', selectedOptions.value), {
     deep: true,
 });
 
+const dropdown = ref(null);
+
+// Close Dropdown on Outside Click
+const handleClickOutside = event => {
+    if (dropdown.value && !dropdown.value.contains(event.target)) {
+        isOpen.value = false;
+    }
+};
+
+// Add and remove event listeners
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
+
 // Computed Display Value
 const selectedDisplay = computed(() => {
     return selectedOptions.value.length
