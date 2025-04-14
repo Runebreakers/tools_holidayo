@@ -300,25 +300,32 @@ const props = defineProps<{
 }>();
 
 const hotelMapDatas = computed(() => {
-    return props.vacations.map(vacation => {
-        return {
-            position: {
-                lat: parseFloat(vacation.hotel.latitude),
-                lng: parseFloat(vacation.hotel.longitude),
-            },
-            placeholder: formatCurrency(
-                parseFloat(vacation.hotel.startingPrice),
-            ),
-            hotelData: {
-                hotelId: vacation.hotel.id,
-                hotelName: vacation.hotel.name,
-                hotelCity: vacation.hotel.city,
-                hotelCountry: vacation.hotel.country,
-                hotelStars: vacation.hotel.hotelStars,
-                thumbnail: vacation.hotel.photos?.[0],
-            },
-        };
-    });
+    return props.vacations
+        .map(vacation => {
+            return {
+                position: {
+                    lat: parseFloat(vacation.hotel.latitude),
+                    lng: parseFloat(vacation.hotel.longitude),
+                },
+                placeholder: formatCurrency(
+                    parseFloat(vacation.hotel.startingPrice),
+                ),
+                hotelData: {
+                    hotelId: vacation.hotel.id,
+                    hotelName: vacation.hotel.name,
+                    hotelCity: vacation.hotel.city,
+                    hotelCountry: vacation.hotel.country,
+                    hotelStars: vacation.hotel.hotelStars,
+                    thumbnail: vacation.hotel.photos?.[0],
+                },
+            };
+        })
+        .filter(hotelMapData => {
+            return (
+                !isNaN(hotelMapData.position.lat) &&
+                !isNaN(hotelMapData.position.lng)
+            );
+        });
 });
 
 const selectedHotel = computed(() => {
@@ -338,16 +345,13 @@ const onSelectHotelPin = (hotelId: string) => {
 };
 
 const mapCenterPoint = computed(() => {
-    const firstHotelWithPosition = hotelMapDatas.value.find(
-        hotel => !isNaN(hotel.position.lat) && !isNaN(hotel.position.lng),
-    );
     return selectedHotel.value
         ? {
               lat: parseFloat(selectedHotel.value?.latitude),
               lng: parseFloat(selectedHotel.value?.longitude),
           }
-        : firstHotelWithPosition
-          ? firstHotelWithPosition.position
+        : hotelMapDatas.value.length > 0
+          ? hotelMapDatas.value?.[0]?.position
           : defaultCenterPoint;
 });
 
