@@ -338,13 +338,16 @@ const onSelectHotelPin = (hotelId: string) => {
 };
 
 const mapCenterPoint = computed(() => {
+    const firstHotelWithPosition = hotelMapDatas.value.find(
+        hotel => !isNaN(hotel.position.lat) && !isNaN(hotel.position.lng),
+    );
     return selectedHotel.value
         ? {
               lat: parseFloat(selectedHotel.value?.latitude),
               lng: parseFloat(selectedHotel.value?.longitude),
           }
-        : hotelMapDatas.value.length > 0
-          ? hotelMapDatas.value?.[0].position
+        : firstHotelWithPosition
+          ? firstHotelWithPosition.position
           : defaultCenterPoint;
 });
 
