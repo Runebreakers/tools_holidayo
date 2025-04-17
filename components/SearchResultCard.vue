@@ -4,23 +4,20 @@
             class="bg-base-100 sm:flex-row items-start rounded-bl-[6px] rounded-br-[6px] rounded-tr-[6px] p-[24px] grid grid-cols-3 gap-4"
         >
             <!-- Left column with your filter or other UI -->
-            <div class="col-span-1 flex-col gap-4 flex h-full">
-                <MultiSelectDropdown
-                    v-if="destinations"
-                    :model-value="computedSelectedDestinations"
-                    :options="destinations"
-                    :destination-counts="destinationCounts"
-                    placeholder="Vyberte destinácie"
-                    always-open
-                    @update:model-value="
-                        val => $emit('update:selectedDestinations', val)
-                    "
-                />
-            </div>
-
-            <!-- Right column with the table -->
-            <div class="col-span-2 flex-col gap-4 flex">
-                <div class="w-full flex justify-between items-center">
+            <div class="col-span-3 gap-4 flex h-full flex-row grid grid-cols-3">
+                <div class="col-span-2">
+                    <MultiSelectDropdown
+                        v-if="destinations"
+                        :model-value="computedSelectedDestinations"
+                        :options="destinations"
+                        :destination-counts="destinationCounts"
+                        placeholder="Vyberte destinácie"
+                        @update:model-value="
+                            val => $emit('update:selectedDestinations', val)
+                        "
+                    />
+                </div>
+                <div class="col-span-1 flex flex-row gap-4">
                     <input
                         v-model="hotelNameSearchText"
                         type="text"
@@ -56,6 +53,11 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Right column with the table -->
+            <div class="col-span-3 flex-col gap-4 flex">
+                <div class="w-full flex justify-between items-center"></div>
 
                 <!-- Main Table -->
 
@@ -155,8 +157,11 @@
                                         <!-- star path details omitted for brevity -->
                                     </svg>
                                 </th>
+
                                 <th>Destinácia</th>
                                 <th>Typ</th>
+                                <th>Letisko</th>
+                                <th>Mesto</th>
                                 <th>Pláž</th>
                                 <th>AR</th>
                                 <th>Cena</th>
@@ -177,6 +182,17 @@
                                     }
                                     return true;
                                 })"
+                                :tour-operator="'Hello'"
+                                :distance-airport="
+                                    vacation.hotel.nearby.find(
+                                        n => n.name === 'Letisko',
+                                    )?.distance || ''
+                                "
+                                :distance-city="
+                                    vacation.hotel.nearby.find(
+                                        n => n.name === 'Centrum mesta',
+                                    )?.distance || ''
+                                "
                                 :id="vacation.vacation_id"
                                 :key="vacation.vacation_id"
                                 :hotel-image-urls="vacation.hotel.photos ?? []"
@@ -300,6 +316,7 @@ const props = defineProps<{
 }>();
 
 const hotelMapDatas = computed(() => {
+    console.log(props.vacations);
     return props.vacations
         .map(vacation => {
             return {
