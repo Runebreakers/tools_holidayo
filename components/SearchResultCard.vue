@@ -160,9 +160,9 @@
 
                                 <th>Destinácia</th>
                                 <th>Typ</th>
+                                <th>Pláž</th>
                                 <th>Letisko</th>
                                 <th>Mesto</th>
-                                <th>Pláž</th>
                                 <th>AR</th>
                                 <th>Cena</th>
                                 <th />
@@ -182,7 +182,6 @@
                                     }
                                     return true;
                                 })"
-                                :tour-operator="'Hello'"
                                 :distance-airport="
                                     vacation.hotel.nearby.find(
                                         n => n.name === 'Letisko',

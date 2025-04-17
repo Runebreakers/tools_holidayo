@@ -28,9 +28,9 @@
                 {{ type }}
             </div>
         </td>
+        <td class="text-gray-500">{{ distanceBeach }}</td>
         <td class="text-gray-500">{{ distanceAirport }}</td>
         <td class="text-gray-500">{{ distanceCity }}</td>
-        <td class="text-gray-500">{{ distanceBeach }}</td>
         <td class="text-green-500 font-medium">
             {{ Math.ceil((Number(ar) / 5) * 100) }}%
         </td>
@@ -66,7 +66,6 @@ const {
     // New prop for highlighting
     isSelected,
     id,
-    tourOperator,
     distanceCity,
     distanceAirport,
 } = defineProps({
@@ -81,7 +80,6 @@ const {
     // Accept a boolean to indicate selection
     isSelected: Boolean,
     id: Number,
-    tourOperator: String,
     distanceAirport: String,
     distanceCity: String,
 });
