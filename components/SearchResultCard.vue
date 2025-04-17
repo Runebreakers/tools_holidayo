@@ -5,7 +5,7 @@
         >
             <!-- Left column with your filter or other UI -->
             <div class="col-span-3 gap-4 flex h-full flex-row grid grid-cols-3">
-                <div class="col-span-2">
+                <div class="col-span-1">
                     <MultiSelectDropdown
                         v-if="destinations"
                         :model-value="computedSelectedDestinations"
@@ -17,7 +17,7 @@
                         "
                     />
                 </div>
-                <div class="col-span-1 flex flex-row gap-4">
+                <div class="col-span-2 flex flex-row gap-4 justify-between">
                     <input
                         v-model="hotelNameSearchText"
                         type="text"
