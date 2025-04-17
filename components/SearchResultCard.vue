@@ -57,7 +57,7 @@
 
             <!-- Right column with the table -->
             <div class="col-span-3 flex-col gap-4 flex">
-                <div class="w-full flex justify-between items-center"></div>
+                <div class="w-full flex justify-between items-center" />
 
                 <!-- Main Table -->
 
@@ -182,6 +182,8 @@
                                     }
                                     return true;
                                 })"
+                                :id="vacation.vacation_id"
+                                :key="vacation.vacation_id"
                                 :distance-airport="
                                     vacation.hotel.nearby.find(
                                         n => n.name === 'Letisko',
@@ -192,8 +194,6 @@
                                         n => n.name === 'Centrum mesta',
                                     )?.distance || ''
                                 "
-                                :id="vacation.vacation_id"
-                                :key="vacation.vacation_id"
                                 :hotel-image-urls="vacation.hotel.photos ?? []"
                                 :hotel-name="vacation.hotel.name"
                                 :star="vacation.hotel.hotelStars"
