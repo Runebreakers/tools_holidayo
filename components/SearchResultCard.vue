@@ -158,7 +158,7 @@
                                 <th>Destinácia</th>
                                 <th>Typ</th>
                                 <th>Pláž</th>
-                                <th>AR</th>
+                                <th>Rating</th>
                                 <th>Cena</th>
                                 <th />
                             </tr>

@@ -118,7 +118,10 @@
 
         <!-- Availability Modal (shows when availabilityResult is not empty) -->
         <div
-            v-if="availabilityResult && availabilityResult.length"
+            v-if="
+                currentAvailabilityDatePoolId &&
+                availabilityResult?.[currentAvailabilityDatePoolId]
+            "
             class="modal modal-open"
         >
             <div class="modal-box relative max-w-[80vw]">
@@ -139,31 +142,27 @@
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(res, idx) in availabilityResult.sort(
-                                    (a, b) => {
-                                        // sort by price
-                                        return (
-                                            a.availability?.addons.reduce(
-                                                (acc, curr) =>
-                                                    acc +
-                                                    Number(
-                                                        curr.discountedPrice,
-                                                    ) *
-                                                        Number(curr.count),
-                                                0,
-                                            ) -
-                                            b.availability?.addons.reduce(
-                                                (acc, curr) =>
-                                                    acc +
-                                                    Number(
-                                                        curr.discountedPrice,
-                                                    ) *
-                                                        Number(curr.count),
-                                                0,
-                                            )
-                                        );
-                                    },
-                                )"
+                                v-for="(res, idx) in availabilityResult[
+                                    currentAvailabilityDatePoolId
+                                ].sort((a, b) => {
+                                    // sort by price
+                                    return (
+                                        a.availability?.addons.reduce(
+                                            (acc, curr) =>
+                                                acc +
+                                                Number(curr.discountedPrice) *
+                                                    Number(curr.count),
+                                            0,
+                                        ) -
+                                        b.availability?.addons.reduce(
+                                            (acc, curr) =>
+                                                acc +
+                                                Number(curr.discountedPrice) *
+                                                    Number(curr.count),
+                                            0,
+                                        )
+                                    );
+                                })"
                                 :key="res.externalDateId + idx"
                             >
                                 <!-- Room Type -->
@@ -278,7 +277,10 @@
                 </div>
 
                 <div class="modal-action mt-4">
-                    <button class="btn" @click="availabilityResult = []">
+                    <button
+                        class="btn"
+                        @click="currentAvailabilityDatePoolId = null"
+                    >
                         Zavrieť
                     </button>
                 </div>
@@ -301,8 +303,8 @@ const selectedHotel = ref<Vacation['hotel'] | null>(null);
 const selectedHotelForModal = ref<Vacation['hotel'] | null>(null);
 
 // STORES THE AVAILABILITY RESPONSE
-const availabilityResult = ref<
-    {
+const availabilityResult = ref<{
+    [key: string]: {
         availability: {
             available: boolean;
             addons: {
@@ -316,11 +318,12 @@ const availabilityResult = ref<
         catering: string | null;
         roomType: string | null;
         externalDateId: string;
-    }[]
->([]); // or a more specific type if you have one
+    }[];
+}>(); // or a more specific type if you have one
 
-const loadingAvailabilityForDatePoolId = ref<string>('');
+const loadingAvailabilityForDatePoolId = ref<string[]>([]);
 const wasAvailabilityCheckedFor = ref<string[]>([]);
+const currentAvailabilityDatePoolId = ref<string | null>(null);
 
 // DATE POOLS
 const datePools = computed(() => {
@@ -376,8 +379,18 @@ const checkAvailability = async (entry: {
     children: string;
     childrenAges: string[];
 }) => {
+    // if already checked, do not check again and show modal
+    if (wasAvailabilityCheckedFor.value.includes(entry.datePoolId)) {
+        console.warn('Availability already checked for this date pool');
+        currentAvailabilityDatePoolId.value = entry.datePoolId;
+        return;
+    }
+
     handleOpenTab(entry.hotelSlug);
-    loadingAvailabilityForDatePoolId.value = entry.datePoolId;
+    loadingAvailabilityForDatePoolId.value = [
+        ...loadingAvailabilityForDatePoolId.value,
+        entry.datePoolId,
+    ];
 
     const availabilityRes = await $fetch(
         `/api/vacations/tours/availability/${entry.datePoolId}`,
@@ -391,8 +404,16 @@ const checkAvailability = async (entry: {
     );
 
     // Store the response in a ref so we can show it in a modal
-    availabilityResult.value = availabilityRes || [];
-    loadingAvailabilityForDatePoolId.value = '';
+    availabilityResult.value = availabilityRes
+        ? {
+              ...availabilityResult.value,
+              [entry.datePoolId]: [...availabilityRes],
+          }
+        : availabilityResult.value;
+    loadingAvailabilityForDatePoolId.value =
+        loadingAvailabilityForDatePoolId.value.filter(
+            id => id !== entry.datePoolId,
+        );
     wasAvailabilityCheckedFor.value.push(entry.datePoolId);
 };
 

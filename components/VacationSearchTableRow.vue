@@ -29,8 +29,17 @@
             </div>
         </td>
         <td class="text-gray-500">{{ distanceBeach }}</td>
-        <td class="text-green-500 font-medium">
-            {{ Math.ceil((Number(ar) / 5) * 100) }}%
+        <td>
+            <span
+                class="badge font-bold text-xs"
+                :class="{
+                    'bg-red-500 text-white': Number(ar) < 3,
+                    'bg-yellow-500 text-white':
+                        Number(ar) >= 3 && Number(ar) < 4,
+                    'bg-green-500 text-white': Number(ar) >= 4,
+                }"
+                >{{ ar }} / 5</span
+            >
         </td>
         <td class="text-gray-500 font-bold">
             {{ formatCurrency(Number(price ?? ''), '.') }}
