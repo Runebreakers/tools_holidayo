@@ -163,7 +163,7 @@
                                 <th>Pláž</th>
                                 <th>Letisko</th>
                                 <th>Mesto</th>
-                                <th>AR</th>
+                                <th>Rating</th>
                                 <th>Cena</th>
                                 <th />
                             </tr>

@@ -218,17 +218,15 @@
                                     entry.id,
                                 ),
                             }"
-                            :disabled="loadingAvailability?.length > 0"
                             @click.stop="emitCheckAvailability(entry.id)"
                         >
                             <span
-                                v-if="loadingAvailability === entry.id"
+                                v-if="loadingAvailability.includes(entry.id)"
                                 class="loading loading-spinner"
                             />
 
                             {{
-                                wasAvailabilityChecked.includes(entry.id) &&
-                                loadingAvailability !== entry.id
+                                wasAvailabilityChecked.includes(entry.id)
                                     ? 'Overené'
                                     : 'Overiť'
                             }}
@@ -257,7 +255,7 @@ const props = defineProps<{
     selectedAdults: string;
     selectedChildrenAges: string[];
     hotelSlug: string;
-    loadingAvailability: string;
+    loadingAvailability: string[];
     wasAvailabilityChecked: string[];
 }>();
 

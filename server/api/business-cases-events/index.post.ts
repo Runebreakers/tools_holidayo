@@ -5,7 +5,7 @@ export default defineEventHandler(async event => {
 
     const payload = await readBody(event);
 
-    if (!payload.type || !payload.text || !payload.bcId || !payload.flow) {
+    if (!payload.type || !payload.text || !payload.bcId) {
         return 'Missing required fields';
     }
 
