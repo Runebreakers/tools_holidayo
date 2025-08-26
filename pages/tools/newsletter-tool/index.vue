@@ -45,17 +45,16 @@
             </button>
         </div>
 
-        <!-- Newsletter Preview -->
         <div v-if="newsletterData.length > 0" class="mt-8">
-            <h2 class="text-xl font-bold mb-4">Newsletter Preview</h2>
+            <h2 class="text-xl font-bold mb-4">Newsletter:</h2>
             <table class="row row-6" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" style="mso-table-lspace:0;mso-table-rspace:0;">
                 <tbody>
-                    <tr v-for="(rowIndex) in Math.ceil(newsletterData.length / 2)" :key="rowIndex">
+                    <tr v-for="(rowCards, rowIndex) in newsletterDataRows" :key="rowIndex">
                         <td>
                             <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;margin:0 auto;color:#000;" width="600">
                                 <tbody>
                                     <tr>
-                                        <td v-for="(card, index) in newsletterData" :key="index" width="50%" style="width:50%;text-align:left;padding:5px;vertical-align:top;">
+                                        <td v-for="(card, cardIndex) in rowCards" :key="cardIndex" width="50%" style="width:50%;text-align:left;padding:5px;vertical-align:top;">
                                             <a :href="card.url_slag" target="_blank" style="text-decoration:none;color:inherit;font-family:Tahoma,Verdana,Segoe,sans-serif;display:block;text-align:center;">
                                             <table width="100%" bgcolor="#ffffff" style="border-radius:16px;width:100%;">
                                                 <tr>
@@ -68,25 +67,25 @@
                                                 </td>
                                                 </tr>
                                                 <tr>
-                                                <td style="padding:5px 10px 0;color:#999999;font-size:90%;text-align:left;">📍 {{ card.city || 'destination_city' }}, {{ card.country || 'destination_country' }}</td>
+                                                <td style="padding:5px 10px 0;color:#999999;font-size:90%;text-align:left;">📍 {{ card.city || '' }}, {{ card.country || '' }}</td>
                                                 </tr>
                                                 <tr>
                                                 <td style="padding:0 10px 5px;">
                                                     <p style="font-size:90%;font-weight:bold;margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">
-                                                    <span style="display:inline-block;max-width:80%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;">{{ card.title || 'hotel_title' }}</span>
-                                                    <span v-if="card.rating" style="white-space:nowrap;vertical-align:middle;"> {{ card.rating }}⭐</span>
+                                                    <span style="display:inline-block;max-width:80%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;">{{ card.title || '' }}</span>
+                                                    <span v-if="card.rating" style="white-space:nowrap;vertical-align:middle;"> {{ ' ' + card.rating }}⭐</span>
                                                     </p>
                                                 </td>
                                                 </tr>
                                                 <tr>
                                                 <td style="color:#333;text-align:left;padding:0 10px 5px;font-size:85%;">
                                                     <span style="white-space:nowrap;display:inline-block;">
-                                                    <span style="font-weight:bold;color:#000;">🗓️ </span> Rôzne termíny
+                                                    <span style="font-weight:bold;color:#000;">🗓️ {{ formatDates(card.start_date, card.end_date) }} - {{ card.nights }} nocí</span> 
                                                     </span>
                                                 </td>
                                                 </tr>
                                                 <tr>
-                                                <td style="color:#333;text-align:left;padding:0 10px 5px;font-size:85%;">🍴 Rôzne stravovanie <span style="float:right;">✈️ Rôzne letiská</span></td>
+                                                <td style="color:#333;text-align:left;padding:0 10px 5px;font-size:85%;">🍴 {{ card.catering || '' }} <span style="float:right;">✈️ {{formatTransportation(card.transportation)}}</span></td>
                                                 </tr>
                                                 <tr>
                                                 <td style="padding:0 10px 10px;">
@@ -94,7 +93,7 @@
                                                     <tr>
                                                         <td style="font-size:90%;font-weight:bold;color:#18A7B5;text-align:left;">od {{ card.min_price || 'min_price' }}€/os</td>
                                                         <td align="right">
-                                                        <button style="background-color:#04cedb;color:white;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:bold;display:inline-block;border:none;">Zobraziť</button>
+                                                        <button @click="openOriginalUrl(card)" style="background-color:#04cedb;color:white;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:bold;display:inline-block;border:none;">Zobraziť</button>
                                                         </td>
                                                     </tr>
                                                     </table>
@@ -116,13 +115,19 @@
 
 <script setup lang="ts">
 
-    import { ref } from 'vue';
+    import { ref, computed } from 'vue';
 
     interface UrlInput {
         value: string;
     }
 
     interface NewsletterData {
+        catering: string;
+        start_date: string;
+        end_date: string;
+        transportation: string;
+        nights: number;
+        vacation_id: number;
         title: string;
         url_slag: string;
         photos_urls: string[];
@@ -130,13 +135,23 @@
         country: string;
         rating: number | null;
         min_price: number | null;
+        originalTourToken: string;
     }
 
     const urlInputs = ref<UrlInput[]>([{ value: '' }]);
     const parsedTourIds = ref<string[]>([]);
     const newsletterData = ref<NewsletterData[]>([]);
     const loading = ref(false);
+    const tourTokenToUrlMap = ref<Map<string, string>>(new Map());
 
+    //for 2 cards in 1 row
+    const newsletterDataRows = computed(() => {
+        const rows: NewsletterData[][] = [];
+        for (let i = 0; i < newsletterData.value.length; i += 2) {
+            rows.push(newsletterData.value.slice(i, i + 2));
+        }
+        return rows;
+    });
 
     function addInput() {
         urlInputs.value.push({ value: '' });
@@ -149,10 +164,14 @@
 
     function reparseAllInputs() {
         const allIds: string[] = [];
+        tourTokenToUrlMap.value.clear();
         
         urlInputs.value.forEach(input => {
             const ids = parseTourIdsFromUrl(input.value);
             if (ids) {
+                ids.forEach(id => {
+                    tourTokenToUrlMap.value.set(id, input.value);
+                });
                 allIds.push(...ids);
             }
         });
@@ -187,6 +206,50 @@
         }
     }
 
+    function openOriginalUrl(card: NewsletterData) {
+        const originalUrl = tourTokenToUrlMap.value.get(card.originalTourToken);
+        if (originalUrl) {
+            window.open(originalUrl, '_blank');
+        }
+    }
+
+    function formatDates(startDate: string, endDate: string): string {
+        if (!startDate || !endDate) return '';
+
+        const days = [
+            'Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'
+        ];
+
+        try {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+
+            const startDay = days[start.getDay()];
+            const endDay = days[end.getDay()];
+
+            const formatDate = (date: Date) => {
+                const day = date.getDate();
+                const month = date.getMonth() + 1;
+                const year = date.getFullYear();
+                return `${day}.${month}.${year}`;
+            };
+
+            return `${formatDate(start)} - ${formatDate(end)} - ${startDay}/${endDay}`;
+        } catch (error) {
+            console.error('Error formatting dates:', error);
+            return `${startDate} - ${endDate}`;
+        }
+    }
+
+    function formatTransportation(transportation: string): string {
+        if (!transportation) return '';
+
+        return transportation
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     async function generateNewsletter() {
         try{
             if (parsedTourIds.value.length === 0) {
@@ -202,8 +265,7 @@
                 }
             });
 
-            console.log(response)
-            return response
+            return newsletterData.value = response;
         } catch (error) {
             console.error('Error generating newsletter:', error);
         } finally {
