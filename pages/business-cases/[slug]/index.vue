@@ -13,6 +13,7 @@
                     :status="businessCaseDetail.status"
                     :initial-note="businessCaseDetail.additional_note"
                     :notes="businessCaseNotes"
+                    :note="note"
                     :created-at="businessCaseDetail.created_at"
                     @add-new-business-case-note-success="
                         fetchBusinessCaseDetail
@@ -964,6 +965,7 @@ const fetchBusinessCaseDetail = async () => {
         childrenAge.value =
             parseString(vacationSubmission.travelers ?? '')[2] ?? '';
         selectedStar.value = vacationSubmission.min_stars ?? 0;
+        note.value = vacationSubmission.message ?? '';
     }
 };
 
@@ -982,6 +984,7 @@ const children = ref<string>('1');
 const childrenAge = ref<string>('');
 const busStop = ref<string>('');
 const selectedStar = ref<number>(0);
+const note = ref<string>('');
 
 const selectUpdatedCard = ref<'destination' | 'travelers' | 'date' | 'room'>(
     'destination',
