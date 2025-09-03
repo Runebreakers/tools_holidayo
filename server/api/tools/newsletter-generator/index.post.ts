@@ -1,7 +1,7 @@
 import {jwtDecode} from 'jwt-decode';
 import {serverSupabaseServiceRole} from '#supabase/server';
 
-interface NewsletterData {
+export interface NewsletterData {
     catering: string;
     start_date: string;
     end_date: string;

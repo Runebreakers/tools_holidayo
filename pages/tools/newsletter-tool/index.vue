@@ -33,7 +33,6 @@
             <button class="btn btn-primary w-40" @click="addInput">
                 + Add another URL
             </button>
-
             <button
                 class="btn btn-secondary w-40"
                 :disabled="parsedTourIds.length === 0 || loading"
@@ -100,7 +99,7 @@
                                 border-radius: 2px;
                                 background: #c7c7c7;
                             "
-                        ></div>
+                        />
                     </div>
                 </ClientOnly>
             </Accordion>
