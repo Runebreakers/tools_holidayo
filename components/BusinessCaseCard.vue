@@ -285,17 +285,18 @@ const props = defineProps<{
     status: string;
     notes?: BusinessCaseNote[];
     initialNote?: string;
+    note?: string;
     createdAt: string;
 }>();
 
-const {status, bcId, email, phone, fullName, initialNote, createdAt} = props;
+const {status, bcId, email, phone, fullName, initialNote, note, createdAt} = props;
 
 const notesWithInitialNote = computed(() =>
-    initialNote
+    initialNote || note
         ? [
               {
                   id: -1,
-                  text: initialNote,
+                  text: initialNote || note,
                   created_at: createdAt,
                   agencyName: 'Support',
               },
