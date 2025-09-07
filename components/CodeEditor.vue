@@ -94,7 +94,7 @@ const containerStyle = computed(
                 white-space: pre-wrap;
                 word-wrap: break-word;
                 color: #333;
-                z-index: 1;
+                z-index: 0;
             `"
                 v-html="highlightedCode"
             />

@@ -256,7 +256,7 @@
 </template>
 
 <script setup lang="ts">
-import type {NewsletterData} from '~/server/api/tools/newsletter-generator/index.post';
+import type {NewsletterData} from '~/types/client/newsletter-tool';
 
 defineProps<{
     newsletterData: NewsletterData[];

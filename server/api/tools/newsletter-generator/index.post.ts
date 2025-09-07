@@ -1,22 +1,6 @@
 import {jwtDecode} from 'jwt-decode';
 import {serverSupabaseServiceRole} from '#supabase/server';
-
-interface NewsletterData {
-    catering: string;
-    start_date: string;
-    end_date: string;
-    transportation: string;
-    nights: number;
-    vacation_id: number;
-    title: string;
-    url_slag: string;
-    photos_urls: string[];
-    city: string;
-    country: string;
-    rating: number;
-    min_price: number;
-    originalTourToken: string;
-}
+import type {NewsletterData} from '~/types/client/newsletter-tool.ts';
 
 export default defineEventHandler(async event => {
     const supabase = serverSupabaseServiceRole(event);

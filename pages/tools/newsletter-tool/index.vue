@@ -7,6 +7,10 @@
             newsletter.
         </p>
 
+        <button class="btn btn-primary w-40 mb-4" @click="addInput">
+                + Add another URL
+        </button>
+
         <div class="flex flex-col gap-4 mb-4">
             <div
                 v-for="(input, index) in urlInputs"
@@ -30,10 +34,6 @@
         </div>
 
         <div class="flex flex-col gap-4 mb-4">
-            <button class="btn btn-primary w-40" @click="addInput">
-                + Add another URL
-            </button>
-
             <button
                 class="btn btn-secondary w-40"
                 :disabled="parsedTourIds.length === 0 || loading"
@@ -42,68 +42,83 @@
                 {{ loading ? 'Generating...' : 'Generate newsletter' }}
             </button>
         </div>
-
-        <div v-if="newsletterData.length > 0" class="mt-8">
-            <Accordion title="Newsletter preview" name="newsletter-preview">
-                <NewsletterTable
-                    :newsletter-data="newsletterData"
-                    :newsletter-data-rows="newsletterDataRows"
-                    :format-dates="formatDates"
-                    :format-transportation="formatTransportation"
-                    @open-original-url="openOriginalUrl"
-                />
-            </Accordion>
-        </div>
-        <div v-if="htmlCode" class="w-full">
-            <Accordion title="HTML Code Editor" name="html-code-editor">
-                <ClientOnly>
-                    <CodeEditor
-                        v-model="htmlCode"
-                        :read-only="true"
-                        :language="'html'"
-                        :height="editorHeight"
+        <div v-if="newsletterData.length > 0">
+            <div class="mt-4">
+                <Accordion title="Newsletter preview" unique-id="newsletter-preview">
+                    <NewsletterTable
+                        :newsletter-data="newsletterDataWithSelectedImages"
+                        :newsletter-data-rows="newsletterDataRows"
+                        :format-dates="formatDates"
+                        :format-transportation="formatTransportation"
+                        @open-original-url="openOriginalUrl"
                     />
-                    <button
-                        style="
-                            position: absolute;
-                            top: 80%;
-                            right: 95%;
-                            z-index: 10;
-                            cursor: pointer;
-                            display: flex;
-                        "
-                        aria-label="Copy HTML"
-                        title="Copy HTML"
-                        @click="copyToClipboard"
-                    >
-                        <Icon icon="icon-park:copy-link" class="w-5 h-5" />
-                    </button>
-
-                    <div
-                        style="
-                            position: absolute;
-                            left: 0;
-                            right: 0;
-                            bottom: -6px;
-                            height: 12px;
-                            cursor: ns-resize;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                        "
-                        @mousedown="startResize"
-                    >
+                </Accordion>
+            </div>
+            <div class="mt-4">
+                <Accordion title="HTML Code Editor" unique-id="html-code-editor">         
+                    <ClientOnly>
+                        <CodeEditor
+                            v-model="htmlCode"
+                            :read-only="true"
+                            :language="'html'"
+                            :height="editorHeight"
+                        />
+                        <button
+                            style="
+                                position: absolute;
+                                top: 80%;
+                                right: 95%;
+                                z-index: 10;
+                                cursor: pointer;
+                                display: flex;
+                            "
+                            aria-label="Copy HTML"
+                            title="Copy HTML"
+                            @click="copyToClipboard"
+                        >
+                            <Icon icon="icon-park:copy-link" class="w-5 h-5" />
+                        </button>
+        
                         <div
                             style="
-                                width: 80px;
-                                height: 4px;
-                                border-radius: 2px;
-                                background: #c7c7c7;
+                                position: absolute;
+                                left: 0;
+                                right: 0;
+                                bottom: -6px;
+                                height: 12px;
+                                cursor: ns-resize;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
                             "
-                        ></div>
+                            @mousedown="startResize"
+                        >
+                            <div
+                                style="
+                                    width: 80px;
+                                    height: 4px;
+                                    border-radius: 2px;
+                                    background: #c7c7c7;
+                                "
+                            ></div>
+                        </div>
+                    </ClientOnly>            
+                </Accordion>
+            </div>
+            <div>
+                <Accordion title="Image selector" unique-id="image-selector">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 p-4">
+                        <Card
+                            v-for="(card, index) in newsletterData"
+                            :key="index"
+                            :title="card.title"
+                            :photos-url="card.photos_urls"
+                            :selected-photo="getSelectedImage(card.photos_urls)"
+                            @photo-selected="(photo) => handlePhotoSelected(card.photos_urls, photo)"
+                        />
                     </div>
-                </ClientOnly>
-            </Accordion>
+                </Accordion>
+            </div>
         </div>
     </main>
 </template>
@@ -112,7 +127,8 @@
 import {toast} from '@steveyuowo/vue-hot-toast';
 import {ref, computed, onBeforeUnmount} from 'vue';
 import CodeEditor from '~/components/CodeEditor.vue';
-import type {NewsletterData} from '~/server/api/tools/newsletter-generator/index.post';
+import Card from '~/components/Card.vue';
+import type {NewsletterData} from '~/types/client/newsletter-tool.ts';
 
 interface UrlInput {
     value: string;
@@ -125,12 +141,48 @@ const loading = ref(false);
 const tourTokenToUrlMap = ref<Map<string, string>>(new Map());
 const htmlCode = ref('');
 const editorHeight = ref('280px');
+const selectedImages = ref<Map<string, string>>(new Map());
+
 let isResizing = false;
 let startY = 0;
 let startHeightPx = 280;
+
+// Helper function to get array key for selectedImages Map
+function getArrayKey(photosUrls: string[]): string {
+    return photosUrls.join('|');
+}
+
+// Helper function to get selected image for a photos array
+function getSelectedImage(photosUrls: string[]): string {
+    const arrayKey = getArrayKey(photosUrls);
+    return selectedImages.value.get(arrayKey) || photosUrls[0] || '';
+}
+
+// Computed property to merge newsletter data with selected images
+const newsletterDataWithSelectedImages = computed(() => {
+    return newsletterData.value.map(card => {
+        const selectedImage = getSelectedImage(card.photos_urls);
+        return {
+            ...card,
+            photos_urls: [
+                selectedImage,
+                ...card.photos_urls.filter(url => url !== selectedImage)
+            ]
+        };
+    });
+});
+
+function handlePhotoSelected(photosUrls: string[], photo: string) {
+    const arrayKey = getArrayKey(photosUrls);
+    selectedImages.value.set(arrayKey, photo);
+    // Regenerate HTML code with new image selection
+    generateHtmlCode();
+}
+
 function pxToNumber(px: string) {
     return Number(px.replace('px', '')) || 0;
 }
+
 function startResize(e: MouseEvent) {
     isResizing = true;
     startY = e.clientY;
@@ -138,6 +190,7 @@ function startResize(e: MouseEvent) {
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', stopResize);
 }
+
 function onMouseMove(e: MouseEvent) {
     if (!isResizing) return;
     const delta = e.clientY - startY;
@@ -147,29 +200,36 @@ function onMouseMove(e: MouseEvent) {
     );
     editorHeight.value = `${Math.round(next)}px`;
 }
+
 function stopResize() {
     isResizing = false;
     window.removeEventListener('mousemove', onMouseMove);
     window.removeEventListener('mouseup', stopResize);
 }
+
 onBeforeUnmount(() => {
     stopResize();
 });
+
 //for 2 cards in 1 row
 const newsletterDataRows = computed(() => {
     const rows: NewsletterData[][] = [];
-    for (let i = 0; i < newsletterData.value.length; i += 2) {
-        rows.push(newsletterData.value.slice(i, i + 2));
+    const dataWithSelectedImages = newsletterDataWithSelectedImages.value;
+    for (let i = 0; i < dataWithSelectedImages.length; i += 2) {
+        rows.push(dataWithSelectedImages.slice(i, i + 2));
     }
     return rows;
 });
+
 function addInput() {
     urlInputs.value.push({value: ''});
 }
+
 function removeInput(index: number) {
     urlInputs.value.splice(index, 1);
     reparseAllInputs();
 }
+
 function reparseAllInputs() {
     const allIds: string[] = [];
     tourTokenToUrlMap.value.clear();
@@ -189,13 +249,10 @@ function parseTourIdsFromUrl(url: string): string[] {
     try {
         const parsed = new URL(url);
         const queryParams = parsed.searchParams;
-
         const result: string[] = [];
-
         const paramNames = ['tour-id', 'tour_id', 'tour-ids', 'tour_ids'];
         for (const paramName of paramNames) {
             if (!queryParams.has(paramName)) continue;
-
             const values = queryParams.getAll(paramName);
             for (const val of values) {
                 const splitted = val
@@ -221,23 +278,18 @@ function openOriginalUrl(card: NewsletterData) {
 
 function formatDates(startDate: string, endDate: string): string {
     if (!startDate || !endDate) return '';
-
     const days = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
-
     try {
         const start = new Date(startDate);
         const end = new Date(endDate);
-
         const startDay = days[start.getDay()];
         const endDay = days[end.getDay()];
-
         const formatDate = (date: Date) => {
             const day = date.getDate();
             const month = date.getMonth() + 1;
             const year = date.getFullYear();
             return `${day}.${month}.${year}`;
         };
-
         return `${formatDate(start)} - ${formatDate(end)} - ${startDay}/${endDay}`;
     } catch (error) {
         console.error('Error formatting dates:', error);
@@ -247,7 +299,6 @@ function formatDates(startDate: string, endDate: string): string {
 
 function formatTransportation(transportation: string): string {
     if (!transportation) return '';
-
     return transportation
         .split('-')
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -261,13 +312,15 @@ async function generateNewsletter() {
             return;
         }
         loading.value = true;
-        const response = await $fetch('/api/tools/newsletter-generator', {
+        const response: NewsletterData[] = await $fetch('/api/tools/newsletter-generator', {
             method: 'POST',
             body: {
                 tourIds: parsedTourIds.value,
             },
         });
         newsletterData.value = response;
+        // Reset selected images when new data is generated
+        selectedImages.value.clear();
         return newsletterData.value;
     } catch (error) {
         console.error('Error generating newsletter:', error);
@@ -278,9 +331,15 @@ async function generateNewsletter() {
 }
 
 function generateHtmlCode() {
+    const dataToUse = newsletterDataWithSelectedImages.value;
+    const rows: NewsletterData[][] = [];
+    for (let i = 0; i < dataToUse.length; i += 2) {
+        rows.push(dataToUse.slice(i, i + 2));
+    }
+
     const htmlTemplate = `<table class="row row-6" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" style="mso-table-lspace:0;mso-table-rspace:0;">
             <tbody>
-        ${newsletterDataRows.value
+        ${rows
             .map(
                 rowCards => `<tr>
                 <td>
@@ -348,7 +407,6 @@ function generateHtmlCode() {
             .join('\n')}
         </tbody>
     </table>`;
-
     htmlCode.value = htmlTemplate;
 }
 

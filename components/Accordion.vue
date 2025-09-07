@@ -1,24 +1,27 @@
 <template>
-    <div class="collapse collapse-plus mb-4 z-10">
-        <input type="checkbox" :name="accordionName" />
-        <div
+    <div class="collapse collapse-plus mb-4">
+        <input type="checkbox" :id="uniqueId" />
+        <label
             class="collapse-title text-xl font-medium text-center bg-primary text-primary-content"
+            :for="uniqueId"
         >
             {{ title }}
-        </div>
-        <div class="collapse-content">
+        </label>
+        <div class="collapse-content overflow-x-auto">
             <slot />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
+import {computed} from 'vue';
+
 const props = defineProps<{
     title: string;
-    name?: string;
+    uniqueId?: string;
 }>();
 
-const accordionName = computed(
-    () => props.name || `accordion-${Math.random().toString(36).substr(2, 9)}`,
+const uniqueId = computed(
+    () => props.uniqueId || `accordion-${Math.random().toString(36).substr(2, 9)}`,
 );
 </script>
