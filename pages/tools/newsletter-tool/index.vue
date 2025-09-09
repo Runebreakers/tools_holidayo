@@ -1,50 +1,130 @@
 <template>
     <main class="container mx-auto p-4">
-        <h1 class="text-2xl font-bold mb-4">Newsletter Builder Tool</h1>
-        <p class="mb-6">
-            Enter URLs of tours to generate a newsletter. The tool will parse
-            the URLs and fetch the necessary data to create a visually appealing
-            newsletter.
-        </p>
+        <header class="mb-6">
+            <h1 class="text-2xl font-bold">Newsletter Builder Tool</h1>
+            <p class="text-sm text-gray-600 mt-1">
+                Paste one or more tour URLs. We’ll parse their IDs, fetch
+                details, and build a clean, copy‑ready HTML newsletter.
+            </p>
+        </header>
 
-        <button class="btn btn-primary w-40 mb-4" @click="addInput">
-                + Add another URL
-        </button>
-
-        <div class="flex flex-col gap-4 mb-4">
+        <section class="mb-6">
             <div
-                v-for="(input, index) in urlInputs"
-                :key="index"
-                class="flex items-center gap-2"
+                class="rounded-xl border border-base-200 bg-base-100 p-4 shadow-sm"
             >
-                <input
-                    v-model="input.value"
-                    placeholder="Enter URL"
-                    class="border p-2 rounded flex-1"
-                    @input="reparseAllInputs"
-                />
-                <button
-                    v-if="urlInputs.length > 1"
-                    class="btn btn-error"
-                    @click="removeInput(index)"
-                >
-                    Remove
-                </button>
-            </div>
-        </div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3 text-sm">
+                        <div class="badge badge-info badge-outline">
+                            Inputs: {{ urlInputs.length }}
+                        </div>
+                        <div
+                            class="badge"
+                            :class="
+                                parsedTourIds.length
+                                    ? 'badge-success'
+                                    : 'badge-ghost'
+                            "
+                        >
+                            IDs found: {{ parsedTourIds.length }}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="btn btn-ghost btn-sm" @click="clearAll">
+                            Clear all
+                        </button>
+                        <button
+                            class="btn btn-primary btn-sm"
+                            @click="addInput"
+                        >
+                            + Add URL
+                        </button>
+                    </div>
+                </div>
 
-        <div class="flex flex-col gap-4 mb-4">
-            <button
-                class="btn btn-secondary w-40"
-                :disabled="parsedTourIds.length === 0 || loading"
-                @click="generateNewsletter"
-            >
-                {{ loading ? 'Generating...' : 'Generate newsletter' }}
-            </button>
-        </div>
+                <div class="flex flex-col gap-2">
+                    <div
+                        v-for="(input, index) in urlInputs"
+                        :key="index"
+                        class="flex items-center gap-2"
+                    >
+                        <span class="w-8 text-xs text-gray-500 select-none"
+                            >{{ index + 1 }}.</span
+                        >
+                        <input
+                            v-model="input.value"
+                            type="url"
+                            placeholder="https://holidayo.com/dovolenka/titanic-palace-resort?tour-id=<tour-id>"
+                            class="input input-bordered w-full"
+                            @input="reparseAllInputs"
+                            @paste="e => onPasteUrls(e, index)"
+                            @keydown.enter.prevent="
+                                onEnterAddBelow(index, input.value)
+                            "
+                        />
+                        <button
+                            v-if="urlInputs.length > 1"
+                            class="btn btn-error btn-outline btn-sm"
+                            aria-label="Remove URL"
+                            title="Remove URL"
+                            @click="removeInput(index)"
+                        >
+                            Remove
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center gap-3">
+                    <button
+                        class="btn btn-secondary"
+                        :disabled="!canGenerate"
+                        @click="generateNewsletter"
+                    >
+                        <span
+                            v-if="loading"
+                            class="loading loading-spinner loading-sm mr-2"
+                        />
+                        {{ loading ? 'Generating…' : 'Generate newsletter' }}
+                    </button>
+                    <button
+                        class="btn btn-ghost"
+                        :disabled="!newsletterData.length"
+                        title="Reset selected images"
+                        @click="resetSelections"
+                    >
+                        Reset selections
+                    </button>
+                </div>
+            </div>
+        </section>
         <div v-if="newsletterData.length > 0">
             <div class="mt-4">
-                <Accordion title="Newsletter preview" unique-id="newsletter-preview">
+                <Accordion title="Image selector" unique-id="image-selector">
+                    <div class="p-3 text-xs text-gray-500">
+                        Select the lead image for each card. The HTML preview
+                        and code update instantly.
+                    </div>
+                    <div
+                        class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 p-4"
+                    >
+                        <Card
+                            v-for="(card, index) in newsletterData"
+                            :key="index"
+                            :title="card.title"
+                            :photos-url="card.photos_urls"
+                            :selected-photo="getSelectedImage(card.photos_urls)"
+                            @photo-selected="
+                                photo =>
+                                    handlePhotoSelected(card.photos_urls, photo)
+                            "
+                        />
+                    </div>
+                </Accordion>
+            </div>
+            <div class="mt-4">
+                <Accordion
+                    title="Newsletter preview"
+                    unique-id="newsletter-preview"
+                >
                     <NewsletterTable
                         :newsletter-data="newsletterDataWithSelectedImages"
                         :newsletter-data-rows="newsletterDataRows"
@@ -55,68 +135,56 @@
                 </Accordion>
             </div>
             <div class="mt-4">
-                <Accordion title="HTML Code Editor" unique-id="html-code-editor">         
+                <Accordion
+                    title="HTML Code Editor"
+                    unique-id="html-code-editor"
+                >
                     <ClientOnly>
-                        <CodeEditor
-                            v-model="htmlCode"
-                            :read-only="true"
-                            :language="'html'"
-                            :height="editorHeight"
-                        />
-                        <button
-                            style="
-                                position: absolute;
-                                top: 80%;
-                                right: 95%;
-                                z-index: 10;
-                                cursor: pointer;
-                                display: flex;
-                            "
-                            aria-label="Copy HTML"
-                            title="Copy HTML"
-                            @click="copyToClipboard"
-                        >
-                            <Icon icon="icon-park:copy-link" class="w-5 h-5" />
-                        </button>
-        
-                        <div
-                            style="
-                                position: absolute;
-                                left: 0;
-                                right: 0;
-                                bottom: -6px;
-                                height: 12px;
-                                cursor: ns-resize;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                            "
-                            @mousedown="startResize"
-                        >
+                        <div class="relative">
+                            <CodeEditor
+                                v-model="htmlCode"
+                                :read-only="true"
+                                :language="'html'"
+                                :height="editorHeight"
+                            />
+                            <button
+                                class="btn btn-sm btn-outline absolute right-3 top-3"
+                                aria-label="Copy HTML"
+                                title="Copy HTML"
+                                @click="copyToClipboard"
+                            >
+                                <Icon
+                                    icon="icon-park:copy-link"
+                                    class="w-4 h-4 mr-1"
+                                />
+                                Copy
+                            </button>
+
                             <div
                                 style="
-                                    width: 80px;
-                                    height: 4px;
-                                    border-radius: 2px;
-                                    background: #c7c7c7;
+                                    position: absolute;
+                                    left: 0;
+                                    right: 0;
+                                    bottom: -6px;
+                                    height: 12px;
+                                    cursor: ns-resize;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
                                 "
-                            ></div>
+                                @mousedown="startResize"
+                            >
+                                <div
+                                    style="
+                                        width: 80px;
+                                        height: 4px;
+                                        border-radius: 2px;
+                                        background: #c7c7c7;
+                                    "
+                                />
+                            </div>
                         </div>
-                    </ClientOnly>            
-                </Accordion>
-            </div>
-            <div>
-                <Accordion title="Image selector" unique-id="image-selector">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 p-4">
-                        <Card
-                            v-for="(card, index) in newsletterData"
-                            :key="index"
-                            :title="card.title"
-                            :photos-url="card.photos_urls"
-                            :selected-photo="getSelectedImage(card.photos_urls)"
-                            @photo-selected="(photo) => handlePhotoSelected(card.photos_urls, photo)"
-                        />
-                    </div>
+                    </ClientOnly>
                 </Accordion>
             </div>
         </div>
@@ -142,6 +210,9 @@ const tourTokenToUrlMap = ref<Map<string, string>>(new Map());
 const htmlCode = ref('');
 const editorHeight = ref('280px');
 const selectedImages = ref<Map<string, string>>(new Map());
+const canGenerate = computed(
+    () => parsedTourIds.value.length > 0 && !loading.value,
+);
 
 let isResizing = false;
 let startY = 0;
@@ -166,8 +237,8 @@ const newsletterDataWithSelectedImages = computed(() => {
             ...card,
             photos_urls: [
                 selectedImage,
-                ...card.photos_urls.filter(url => url !== selectedImage)
-            ]
+                ...card.photos_urls.filter(url => url !== selectedImage),
+            ],
         };
     });
 });
@@ -227,6 +298,40 @@ function addInput() {
 
 function removeInput(index: number) {
     urlInputs.value.splice(index, 1);
+    reparseAllInputs();
+}
+
+function clearAll() {
+    urlInputs.value = [{value: ''}];
+    parsedTourIds.value = [];
+    tourTokenToUrlMap.value.clear();
+}
+
+function resetSelections() {
+    selectedImages.value.clear();
+    generateHtmlCode();
+}
+
+function onEnterAddBelow(index: number, value: string) {
+    if (!value) return;
+    if (index === urlInputs.value.length - 1) {
+        addInput();
+    }
+}
+
+function onPasteUrls(e: ClipboardEvent, index: number) {
+    const text = e.clipboardData?.getData('text') || '';
+    if (!text) return;
+    const lines = text
+        .split(/\r?\n|\s+/)
+        .map(l => l.trim())
+        .filter(l => l.length > 0 && /https?:\/\//i.test(l));
+    if (lines.length <= 1) return; // let default paste for single URL
+    e.preventDefault();
+    // Fill current and insert the rest as new inputs under it
+    urlInputs.value[index].value = lines[0];
+    const rest = lines.slice(1).map(v => ({value: v}));
+    urlInputs.value.splice(index + 1, 0, ...rest);
     reparseAllInputs();
 }
 
@@ -312,12 +417,15 @@ async function generateNewsletter() {
             return;
         }
         loading.value = true;
-        const response: NewsletterData[] = await $fetch('/api/tools/newsletter-generator', {
-            method: 'POST',
-            body: {
-                tourIds: parsedTourIds.value,
+        const response: NewsletterData[] = await $fetch(
+            '/api/tools/newsletter-generator',
+            {
+                method: 'POST',
+                body: {
+                    tourIds: parsedTourIds.value,
+                },
             },
-        });
+        );
         newsletterData.value = response;
         // Reset selected images when new data is generated
         selectedImages.value.clear();
