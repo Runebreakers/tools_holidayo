@@ -289,7 +289,8 @@ const props = defineProps<{
     createdAt: string;
 }>();
 
-const {status, bcId, email, phone, fullName, initialNote, note, createdAt} = props;
+const {status, bcId, email, phone, fullName, initialNote, note, createdAt} =
+    props;
 
 const notesWithInitialNote = computed(() =>
     initialNote || note
