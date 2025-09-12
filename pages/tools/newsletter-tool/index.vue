@@ -60,7 +60,7 @@
                             @keydown.enter.prevent="
                                 onEnterAddBelow(index, input.value)
                             "
-                        />
+                        >
                         <button
                             v-if="urlInputs.length > 1"
                             class="btn btn-error btn-outline btn-sm"
@@ -395,7 +395,7 @@ function formatDates(startDate: string, endDate: string): string {
             const year = date.getFullYear();
             return `${day}.${month}.${year}`;
         };
-        return `${formatDate(start)} - ${formatDate(end)} - ${startDay}/${endDay}`;
+        return `${formatDate(start)} - ${formatDate(end)} - (${startDay}/${endDay})`;
     } catch (error) {
         console.error('Error formatting dates:', error);
         return `${startDate} - ${endDate}`;
@@ -407,7 +407,7 @@ function formatTransportation(transportation: string): string {
     return transportation
         .split('-')
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+        [1] || '';
 }
 
 async function generateNewsletter() {

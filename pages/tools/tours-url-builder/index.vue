@@ -22,7 +22,7 @@
                     placeholder="Paste your URL here"
                     class="input input-bordered w-full"
                     @input="reparseAllInputs"
-                />
+                >
                 <button
                     v-if="urlInputs.length > 1"
                     class="btn btn-error"
@@ -109,7 +109,7 @@
                                         :src="record.HOTELS.photos_urls[0]"
                                         alt="Hotel photo"
                                         class="w-8 h-8 rounded-full"
-                                    />
+                                    >
                                     <span>{{ record.HOTELS.title }}</span>
                                 </div>
                             </td>

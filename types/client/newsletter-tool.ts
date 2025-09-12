@@ -13,4 +13,5 @@ export interface NewsletterData {
     rating: number;
     min_price: number;
     originalTourToken: string;
+    original_price: number;
 }

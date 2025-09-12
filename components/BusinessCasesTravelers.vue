@@ -15,7 +15,7 @@
                                                     getAvatar(person.personType)
                                                 "
                                                 alt="Avatar"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div

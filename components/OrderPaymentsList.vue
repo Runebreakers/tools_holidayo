@@ -43,7 +43,7 @@
                         type="number"
                         class="input input-bordered"
                         min="0"
-                    />
+                    >
                 </div>
 
                 <!-- Modal footer buttons -->

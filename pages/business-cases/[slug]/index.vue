@@ -442,7 +442,7 @@
                                         <input
                                             v-model="destinationOrHotel"
                                             class="input input-bordered"
-                                        />
+                                        >
                                     </div>
                                     <div
                                         v-if="
@@ -467,7 +467,7 @@
                                                     :value="transport"
                                                     :name="transport"
                                                     class="radio w-[20px] h-[20px] bg-white checked:bg-[#7367F0]"
-                                                />
+                                                >
                                                 <div class="text-gray-500">
                                                     {{
                                                         getTransportTypeLabel(
@@ -526,7 +526,7 @@
                                         <input
                                             v-model="busStop"
                                             class="input input-bordered"
-                                        />
+                                        >
                                     </div>
 
                                     <div
@@ -581,7 +581,7 @@
                                                 v-model="childrenAge"
                                                 class="input input-bordered"
                                                 placeholder="Oddeľujte čiarkou (,)"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div
@@ -597,12 +597,12 @@
                                                     v-model="startDate"
                                                     type="date"
                                                     class="input input-bordered flex-1"
-                                                />
+                                                >
                                                 <input
                                                     v-model="endDate"
                                                     type="date"
                                                     class="input input-bordered flex-1"
-                                                />
+                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -618,7 +618,7 @@
                                             <input
                                                 v-model="nightFrom"
                                                 class="input input-bordered"
-                                            />
+                                            >
                                         </div>
 
                                         <div
@@ -628,7 +628,7 @@
                                             <input
                                                 v-model="nightTo"
                                                 class="input input-bordered"
-                                            />
+                                            >
                                         </div>
                                     </div>
                                     <div
@@ -639,7 +639,7 @@
                                         <input
                                             v-model="maxiumTotalPrice"
                                             class="input input-bordered"
-                                        />
+                                        >
                                     </div>
 
                                     <div

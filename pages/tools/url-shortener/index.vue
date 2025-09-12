@@ -12,7 +12,7 @@
                 type="text"
                 placeholder="https://example.com/very-long-url"
                 class="input input-bordered w-full"
-            />
+            >
         </div>
 
         <button class="btn btn-primary mb-6" @click="shortenUrl">
