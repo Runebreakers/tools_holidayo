@@ -395,7 +395,7 @@ function formatDates(startDate: string, endDate: string): string {
             const year = date.getFullYear();
             return `${day}.${month}.${year}`;
         };
-        return `${formatDate(start)} - ${formatDate(end)} - (${startDay}/${endDay})`;
+        return `<span><span style="font-weight:bold;color:#000;">${formatDate(start)} - ${formatDate(end)}</span> - (${startDay}/${endDay}) nocí</span>`;
     } catch (error) {
         console.error('Error formatting dates:', error);
         return `${startDate} - ${endDate}`;

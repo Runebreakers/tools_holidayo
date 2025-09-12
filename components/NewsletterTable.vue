@@ -152,23 +152,10 @@
                                                         "
                                                     >
                                                         <span
-                                                            style="
-                                                                font-weight: bold;
-                                                                color: #000;
-                                                            "
-                                                            >🗓️
-                                                            {{
-                                                                formatDates(
-                                                                    card.start_date,
-                                                                    card.end_date,
-                                                                )
-                                                            }}
-                                                            -
-                                                            <span style="font-weight: normal"
-                                                                >
-                                                            ( {{ card.nights }}
-                                                            nocí ) </span>
                                                             
+                                                            >🗓️
+                                                            <span v-html="formatDates(card.start_date, card.end_date)"/>
+
                                                             </span
                                                         >
                                                     </span>
