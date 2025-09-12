@@ -23,7 +23,7 @@
                         type="text"
                         class="input input-bordered max-w-[200px]"
                         placeholder="Hľadať hotel"
-                    />
+                    >
                     <div class="flex gap-8 items-center">
                         <div class="form-control">
                             <label class="label cursor-pointer gap-2">
@@ -34,7 +34,7 @@
                                     class="radio checked:bg-primary"
                                     :checked="selectedView === 'list'"
                                     value="list"
-                                />
+                                >
                                 <span class="label-text">List</span>
                             </label>
                         </div>
@@ -47,7 +47,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">Mapa</span>
                             </label>
                         </div>
@@ -90,7 +90,7 @@
                                 <img
                                     :src="mapData.hotelData.thumbnail"
                                     class="w-[80px] h-[80px] rounded-xl"
-                                />
+                                >
                                 <div
                                     class="flex flex-1 flex-col justify-start gap-2"
                                 >

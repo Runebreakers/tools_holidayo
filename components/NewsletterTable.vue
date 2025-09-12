@@ -78,7 +78,7 @@
                                                             object-fit: cover;
                                                             display: block;
                                                         "
-                                                    />
+                                                    >
                                                 </td>
                                             </tr>
                                             <tr>
@@ -164,8 +164,12 @@
                                                                 )
                                                             }}
                                                             -
-                                                            {{ card.nights }}
-                                                            nocí</span
+                                                            <span style="font-weight: normal"
+                                                                >
+                                                            ( {{ card.nights }}
+                                                            nocí ) </span>
+                                                            
+                                                            </span
                                                         >
                                                     </span>
                                                 </td>
@@ -211,6 +215,15 @@
                                                                 "
                                                             >
                                                                 od
+                                                                <span
+v-if="card.original_price && card.original_price > card.min_price"
+                                                                    style="
+                                                                        text-decoration: line-through;
+                                                                        color: red;
+                                                                        font-weight: bold;
+                                                                    "
+                                                                    >{{ card.original_price }}€&nbsp;</span
+                                                                >
                                                                 {{
                                                                     card.min_price ||
                                                                     'min_price'

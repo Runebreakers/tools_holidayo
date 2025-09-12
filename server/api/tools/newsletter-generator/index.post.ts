@@ -40,7 +40,7 @@ export default defineEventHandler(async event => {
                     await supabase
                         .from('VACATION_DATES')
                         .select(
-                            'catering, start_date, end_date, transportation, nights, vacation_id',
+                            'catering, start_date, end_date, transportation, nights, vacation_id, discounted_price, price',
                         )
                         .eq('external_date_id', decoded.externalProductId)
                         .eq('adults', decoded.adults)
@@ -134,7 +134,8 @@ export default defineEventHandler(async event => {
                         city: hotel.city || '',
                         country: hotel.country || '',
                         rating: hotel.hotel_stars || 4,
-                        min_price: hotel.min_price || 0,
+                        min_price: vacationDateData.discounted_price || vacationDateData.price || hotel.min_price || 0,
+                        original_price: vacationDateData.price || hotel.min_price || 0,
                         originalTourToken: tourId,
                     });
                 } else {

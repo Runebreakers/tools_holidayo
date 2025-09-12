@@ -30,7 +30,7 @@
                                 v-model="minPrice"
                                 type="number"
                                 class="w-40"
-                            />
+                            >
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -47,7 +47,7 @@
                                 v-model="maxPrice"
                                 type="number"
                                 class="w-40"
-                            />
+                            >
                             <Icon
                                 icon="tabler:currency-euro"
                                 class="h-5 w-5 text-gray-400"
@@ -65,7 +65,7 @@
                                 v-model="adults"
                                 type="number"
                                 class="input input-bordered w-full"
-                            />
+                            >
                         </div>
                     </div>
                     <!-- Children ages -->
@@ -76,7 +76,7 @@
                             type="text"
                             class="input input-bordered"
                             placeholder="Oddeľujte čiarkou (,)"
-                        />
+                        >
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">Všetko</span>
                             </label>
                         </div>
@@ -102,7 +102,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">First moment</span>
                             </label>
                         </div>
@@ -113,7 +113,7 @@
                                     type="radio"
                                     name="radio-10"
                                     class="radio checked:bg-primary"
-                                />
+                                >
                                 <span class="label-text">Last minute</span>
                             </label>
                         </div>
@@ -149,7 +149,7 @@
                         v-model="hotelSearch"
                         type="text"
                         class="input input-bordered"
-                    />
+                    >
                 </div>
 
                 <!-- Hotel types -->
@@ -181,31 +181,31 @@
                                 type="checkbox"
                                 name="rating-2"
                                 class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
-                            />
+                            >
                             <input
                                 v-model="hotelStarTwo"
                                 type="checkbox"
                                 name="rating-2"
                                 class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
-                            />
+                            >
                             <input
                                 v-model="hotelStarThree"
                                 type="checkbox"
                                 name="rating-2"
                                 class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
-                            />
+                            >
                             <input
                                 v-model="hotelStarFour"
                                 type="checkbox"
                                 name="rating-2"
                                 class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
-                            />
+                            >
                             <input
                                 v-model="hotelStarFive"
                                 type="checkbox"
                                 name="rating-2"
                                 class="checkbox border-indigo-600 bg-indigo-500 checked:bg-orange-400 checked:text-orange-800 checked:border-orange-500"
-                            />
+                            >
                         </div>
                     </div>
 
@@ -273,7 +273,7 @@
                             v-model="tourId"
                             type="text"
                             class="input input-bordered"
-                        />
+                        >
                     </div>
                 </div>
 

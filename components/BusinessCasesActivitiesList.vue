@@ -197,7 +197,7 @@
                                         name="radio-2"
                                         class="radio radio-primary"
                                         :checked="editFlow === 'incoming'"
-                                    />
+                                    >
                                     <span class="label-text"
                                         >Prichádzajúca</span
                                     >
@@ -210,7 +210,7 @@
                                         name="radio-2"
                                         class="radio radio-primary"
                                         :checked="editFlow === 'outgoing'"
-                                    />
+                                    >
                                     <span class="label-text">Odchádzajúca</span>
                                 </label>
                             </div>

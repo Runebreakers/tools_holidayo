@@ -84,7 +84,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                     <label class="form-control w-full max-w-xs">
                                         <div class="label">
@@ -97,7 +97,7 @@
                                             type="text"
                                             placeholder=""
                                             class="input input-md input-bordered w-full max-w-xs"
-                                        />
+                                        >
                                     </label>
                                 </div>
                                 <label class="form-control w-full max-w-xs">
@@ -109,7 +109,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    />
+                                    >
                                 </label>
 
                                 <label class="form-control w-full max-w-xs">
@@ -123,7 +123,7 @@
                                         type="text"
                                         placeholder=""
                                         class="input input-md input-bordered w-full max-w-xs"
-                                    />
+                                    >
                                 </label>
 
                                 <!-- Poznámka k prepojeniu (Note for connection) -->

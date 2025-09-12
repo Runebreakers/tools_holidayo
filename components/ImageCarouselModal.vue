@@ -23,7 +23,7 @@
                         :src="images[currentIndex]"
                         :alt="`image-${currentIndex}`"
                         class="max-h-full max-w-full object-contain rounded-lg shadow-lg"
-                    />
+                    >
 
                     <!-- ARROWS -->
                     <button
@@ -58,7 +58,7 @@
                                     : 'border-transparent opacity-60 hover:opacity-90'
                             "
                             @click="select(i)"
-                        />
+                        >
                     </template>
                 </div>
             </div>

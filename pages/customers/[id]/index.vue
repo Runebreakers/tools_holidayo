@@ -270,7 +270,7 @@
                                                                     .vacation_thumbnail ||
                                                                 ''
                                                             "
-                                                        />
+                                                        >
                                                     </div>
                                                 </div>
                                                 <div class="space-y-1">

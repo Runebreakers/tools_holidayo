@@ -94,7 +94,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        />
+                                                        >
                                                     </div>
                                                 </div>
                                                 <div class="items-center">
@@ -220,7 +220,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        />
+                                                        >
                                                     </div>
                                                 </div>
                                                 <div class="items-center">
@@ -346,7 +346,7 @@
                                                     >
                                                         <img
                                                             src="https://nsuxoprpyxiraqoxitdm.supabase.co/storage/v1/object/public/holidayo-stories/f97541af-daf2-44e9-82e7-8ef0d6e3da4c.jpg"
-                                                        />
+                                                        >
                                                     </div>
                                                 </div>
                                                 <div class="items-center">
