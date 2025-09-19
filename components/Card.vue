@@ -13,7 +13,7 @@
                     :src="selectedImg"
                     :alt="title"
                     class="h-48 w-full object-cover"
-                >
+                />
             </figure>
         </div>
 
@@ -41,7 +41,7 @@
                             :src="img"
                             class="w-full h-32 object-cover"
                             :alt="`${title} option ${idx + 1}`"
-                        >
+                        />
                     </div>
                 </div>
                 <div class="modal-action">

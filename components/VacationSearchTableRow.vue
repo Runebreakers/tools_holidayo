@@ -10,7 +10,7 @@
                 <img
                     :src="hotelImageUrls?.[0] ?? imgUrl"
                     class="w-[38px] h-[38px] rounded-[6px] hover:scale-105 transition-all"
-                >
+                />
             </button>
             <button @click.stop="onClickHotelName">
                 <label

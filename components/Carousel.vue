@@ -17,7 +17,7 @@
                     alt="Drink"
                     class="w-full h-full object-cover p-1 rounded-3xl"
                     @click="onClickImage"
-                >
+                />
             </div>
         </div>
 

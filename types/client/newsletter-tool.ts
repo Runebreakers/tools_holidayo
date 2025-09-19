@@ -7,6 +7,7 @@ export interface NewsletterData {
     vacation_id: number;
     title: string;
     url_slag: string;
+    short_url?: string;
     photos_urls: string[];
     city: string;
     country: string;

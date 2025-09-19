@@ -23,7 +23,7 @@
                         name="file_upload"
                         class="hidden"
                         @change="handleSelectPhoto"
-                    >
+                    />
                 </label>
             </div>
         </div>
@@ -48,7 +48,7 @@
                                     <img
                                         :src="getDocumentIcon(document.type)"
                                         alt="Document Icon"
-                                    >
+                                    />
                                 </div>
                             </div>
                             <span class="font-semibold text-primary">{{
@@ -76,7 +76,7 @@
                                     <img
                                         :src="getDocumentIcon(document.type)"
                                         alt="Document Icon"
-                                    >
+                                    />
                                 </div>
                             </div>
                             <span class="font-semibold text-primary">{{

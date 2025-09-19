@@ -2,6 +2,7 @@ import {jwtDecode} from 'jwt-decode';
 import {serverSupabaseServiceRole} from '#supabase/server';
 import type {NewsletterData} from '~/types/client/newsletter-tool.ts';
 import type {Database} from '~/types/database.types';
+import {getAppRequestUrl} from '~/utils/getRequestUrl';
 
 export default defineEventHandler(async event => {
     const supabase = serverSupabaseServiceRole<Database>(event);
@@ -40,7 +41,7 @@ export default defineEventHandler(async event => {
                     await supabase
                         .from('VACATION_DATES')
                         .select(
-                            'catering, start_date, end_date, transportation, nights, vacation_id, discounted_price, price',
+                            'catering, start_date, end_date, transportation, nights, vacation_id, discounted_price, price, addons',
                         )
                         .eq('external_date_id', decoded.externalProductId)
                         .eq('adults', decoded.adults)
@@ -118,6 +119,28 @@ export default defineEventHandler(async event => {
                         }
                     }
 
+                    // Build app deep link and get a short URL
+                    const appBase = getAppRequestUrl();
+                    const longUrl = `${appBase}/${hotel.url_slag}?tour-id=${encodeURIComponent(tourId)}`;
+
+                    let shortUrl: string | undefined = undefined;
+                    try {
+                        const shortenerResp = (await $fetch(
+                            '/api/tools/url-shortener',
+                            {
+                                method: 'PUT',
+                                body: {url: longUrl},
+                            },
+                        )) as {token: string; shortLink: string};
+                        shortUrl = shortenerResp?.shortLink || longUrl;
+                    } catch (e) {
+                        console.warn(
+                            'URL shortener failed, falling back to long URL',
+                            e,
+                        );
+                        shortUrl = longUrl;
+                    }
+
                     newsletterData.push({
                         catering: vacationDateData.catering || '',
                         start_date: vacationDateData.start_date || '',
@@ -130,12 +153,26 @@ export default defineEventHandler(async event => {
                                 ? (hotel.title || '').slice(0, 20) + '...'
                                 : hotel.title || '',
                         url_slag: hotel.url_slag || '',
+                        short_url: shortUrl,
                         photos_urls: hotel.photos_urls || [],
                         city: hotel.city || '',
                         country: hotel.country || '',
                         rating: hotel.hotel_stars || 4,
-                        min_price: vacationDateData.discounted_price || vacationDateData.price || hotel.min_price || 0,
-                        original_price: vacationDateData.price || hotel.min_price || 0,
+                        min_price:
+                            vacationDateData.discounted_price ||
+                            vacationDateData.price ||
+                            hotel.min_price ||
+                            0,
+                        original_price: Math.floor(
+                            (Number(
+                                vacationDateData.discounted_price ||
+                                    vacationDateData.price ||
+                                    hotel.min_price ||
+                                    0,
+                            ) /
+                                75) *
+                                100,
+                        ),
                         originalTourToken: tourId,
                     });
                 } else {

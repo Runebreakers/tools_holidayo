@@ -40,7 +40,7 @@
                                     "
                                 >
                                     <a
-                                        :href="card.url_slag"
+                                        :href="card.short_url || card.url_slag"
                                         target="_blank"
                                         style="
                                             text-decoration: none;
@@ -78,7 +78,7 @@
                                                             object-fit: cover;
                                                             display: block;
                                                         "
-                                                    >
+                                                    />
                                                 </td>
                                             </tr>
                                             <tr>
@@ -143,6 +143,7 @@
                                                         text-align: left;
                                                         padding: 0 10px 5px;
                                                         font-size: 85%;
+                                                        line-height: 1.25;
                                                     "
                                                 >
                                                     <span
@@ -152,12 +153,18 @@
                                                         "
                                                     >
                                                         <span
-                                                            
-                                                            >🗓️
-                                                            <span v-html="formatDates(card.start_date, card.end_date)"/>
-
-                                                            </span
-                                                        >
+                                                            v-html="
+                                                                formatDates(
+                                                                    card.start_date,
+                                                                    card.end_date,
+                                                                )
+                                                            "
+                                                        />
+                                                        {{
+                                                            ' ' +
+                                                            card.nights +
+                                                            ' nocí'
+                                                        }}
                                                     </span>
                                                 </td>
                                             </tr>
@@ -203,13 +210,14 @@
                                                             >
                                                                 od
                                                                 <span
-v-if="card.original_price && card.original_price > card.min_price"
                                                                     style="
                                                                         text-decoration: line-through;
                                                                         color: red;
                                                                         font-weight: bold;
                                                                     "
-                                                                    >{{ card.original_price }}€&nbsp;</span
+                                                                    >{{
+                                                                        card.original_price
+                                                                    }}€&nbsp;</span
                                                                 >
                                                                 {{
                                                                     card.min_price ||

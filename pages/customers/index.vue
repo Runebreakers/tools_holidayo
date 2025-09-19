@@ -17,7 +17,7 @@
                             class="grow"
                             placeholder="Search by email"
                             @keyup.enter="onSearch"
-                        >
+                        />
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
@@ -42,7 +42,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <th
@@ -92,7 +92,7 @@
                     <tr v-for="user in users" :key="user.sb_user_id">
                         <th>
                             <label>
-                                <input type="checkbox" class="checkbox" >
+                                <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
                         <td>
@@ -109,7 +109,7 @@
                                                 user.avatar || defaultAvatarUrl
                                             "
                                             alt="Avatar"
-                                        >
+                                        />
                                     </div>
                                 </div>
                                 <div>

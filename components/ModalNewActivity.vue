@@ -53,7 +53,7 @@
                                 name="radio-2"
                                 class="radio radio-primary"
                                 :checked="editFlow === 'incoming'"
-                            >
+                            />
                             <span class="label-text">Prichádzajúca</span>
                         </label>
                         <label class="label cursor-pointer flex gap-2">
@@ -64,7 +64,7 @@
                                 name="radio-2"
                                 class="radio radio-primary"
                                 :checked="editFlow === 'outgoing'"
-                            >
+                            />
                             <span class="label-text">Odchádzajúca</span>
                         </label>
                     </div>
@@ -102,7 +102,7 @@
                                 type="date"
                                 class="input input-bordered"
                                 :value="formattedDate"
-                            >
+                            />
                         </div>
                         <div class="form-control">
                             <label class="label">
@@ -112,7 +112,7 @@
                                 type="time"
                                 class="input input-bordered"
                                 :value="formattedTime"
-                            >
+                            />
                         </div>
                     </div>
 
@@ -152,7 +152,7 @@
                                 type="file"
                                 name="file_upload"
                                 class="hidden"
-                            >
+                            />
                         </label>
                         <div class="mt-2 space-y-1 text-left">
                             <div class="flex items-center gap-2">

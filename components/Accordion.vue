@@ -1,6 +1,6 @@
 <template>
     <div class="collapse collapse-plus mb-4">
-        <input :id="uniqueId" type="checkbox" >
+        <input :id="uniqueId" type="checkbox" />
         <label
             class="collapse-title text-2xl font-bold text-center bg-base-300 py-6"
             :for="uniqueId"

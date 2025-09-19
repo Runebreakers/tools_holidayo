@@ -60,7 +60,7 @@
                             @keydown.enter.prevent="
                                 onEnterAddBelow(index, input.value)
                             "
-                        >
+                        />
                         <button
                             v-if="urlInputs.length > 1"
                             class="btn btn-error btn-outline btn-sm"
@@ -395,7 +395,8 @@ function formatDates(startDate: string, endDate: string): string {
             const year = date.getFullYear();
             return `${day}.${month}.${year}`;
         };
-        return `<span><span style="font-weight:bold;color:#000;">${formatDate(start)} - ${formatDate(end)}</span> - (${startDay}/${endDay}) nocí</span>`;
+        // Email-safe HTML snippet: bold only the calendar + date range; days in parentheses normal.
+        return `<span style="font-weight:bold;color:#000;">🗓 ${formatDate(start)} - ${formatDate(end)}</span> (${startDay}-${endDay})`;
     } catch (error) {
         console.error('Error formatting dates:', error);
         return `${startDate} - ${endDate}`;
@@ -407,7 +408,7 @@ function formatTransportation(transportation: string): string {
     return transportation
         .split('-')
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        [1] || '';
+        .join(' ');
 }
 
 async function generateNewsletter() {
@@ -457,7 +458,7 @@ function generateHtmlCode() {
                                 ${rowCards
                                     .map(
                                         card => `<td width="50%" style="width:50%;text-align:left;padding:5px;vertical-align:top;">
-                                    <a href="${card.url_slag}" target="_blank" style="text-decoration:none;color:inherit;font-family:Tahoma,Verdana,Segoe,sans-serif;display:block;text-align:center;">
+                                    <a href="${card.short_url || card.url_slag}" target="_blank" style="text-decoration:none;color:inherit;font-family:Tahoma,Verdana,Segoe,sans-serif;display:block;text-align:center;">
                                     <table width="100%" bgcolor="#ffffff" style="border-radius:16px;width:100%;">
                                         <tr>
                                         <td style="padding:0;">
@@ -480,10 +481,8 @@ function generateHtmlCode() {
                                         </td>
                                         </tr>
                                         <tr>
-                                        <td style="color:#333;text-align:left;padding:0 10px 5px;font-size:85%;">
-                                            <span style="white-space:nowrap;display:inline-block;">
-                                            <span style="font-weight:bold;color:#000;">🗓️ ${formatDates(card.start_date, card.end_date)} - ${card.nights} nocí</span> 
-                                            </span>
+                                        <td style="color:#333;text-align:left;padding:0 10px 5px;font-size:85%;line-height:1.25;">
+                                            <span style="white-space:nowrap;display:inline-block;">${formatDates(card.start_date, card.end_date)} ${card.nights} nocí</span>
                                         </td>
                                         </tr>
                                         <tr>
@@ -493,9 +492,17 @@ function generateHtmlCode() {
                                         <td style="padding:0 10px 10px;">
                                             <table width="100%" cellpadding="0" cellspacing="0" border="0">
                                             <tr>
-                                                <td style="font-size:90%;font-weight:bold;color:#18A7B5;text-align:left;">od ${card.min_price || 'min_price'}€/os</td>
+                                                <td style="font-size:90%;font-weight:bold;color:#18A7B5;text-align:left;">od ${
+                                                    card.original_price &&
+                                                    card.min_price &&
+                                                    Number(
+                                                        card.original_price,
+                                                    ) > Number(card.min_price)
+                                                        ? `<span style="text-decoration: line-through; color: red; font-weight: bold;">${card.original_price}€&nbsp;</span>`
+                                                        : ''
+                                                }${card.min_price || 'min_price'}€/os</td>
                                                 <td align="right">
-                                                <a href="${tourTokenToUrlMap.value.get(card.originalTourToken) || '#'}" target="_blank" style="background-color:#04cedb;color:white;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:bold;display:inline-block;border:none;">Zobraziť</a>
+                                                <a href="${card.short_url || card.url_slag || '#'}" target="_blank" style="background-color:#04cedb;color:white;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:bold;display:inline-block;border:none;">Zobraziť</a>
                                                 </td>
                                             </tr>
                                             </table>
