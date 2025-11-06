@@ -3,7 +3,7 @@
         <div class="hero-content flex-col lg:flex-row-reverse">
             <div class="text-center lg:text-left">
                 <div class="max-w-[325px] mx-auto">
-                    <IconHolidayo />
+                    
                 </div>
                 <p class="py-6 md:min-w-[500px] text-center">
                     Prihlásiť sa do aplikácie a happy writing! 🚀
@@ -54,7 +54,7 @@
 
 <script setup lang="ts">
 import {ref} from 'vue';
-import IconHolidayo from '~/assets/icons/icon-holidayo.svg';
+
 
 definePageMeta({
     layout: false,

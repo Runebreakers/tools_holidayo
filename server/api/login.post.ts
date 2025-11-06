@@ -10,10 +10,6 @@ export default defineEventHandler(async event => {
         throw createError('Missing required fields');
     }
 
-    if (!adminList.includes(payload.email)) {
-        throw createError('Invalid email or password');
-    }
-
     const {error} = await supabase.auth.signInWithPassword({
         email: payload.email,
         password: payload.password,
