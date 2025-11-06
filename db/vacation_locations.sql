@@ -1,0 +1,32 @@
+create table public."VACATION_LOCATIONS" (
+  created_at timestamp with time zone not null default now(),
+  location_id bigint not null,
+  name text null,
+  parent_location_id bigint null,
+  image_url text null,
+  image_alt text null,
+  description text null,
+  seo_fullhead text null,
+  time_offset_from_svk text null,
+  flight_length_from_svk text null,
+  main_city text null,
+  language text null,
+  latitude text null,
+  longitude text null,
+  country text null,
+  currency text null,
+  religion text[] null,
+  modified timestamp with time zone null,
+  url_slug text not null,
+  continent text null,
+  weather text[] null,
+  last_weather_update integer null default 1970,
+  current_water_weather text null default '0'::text,
+  weekly_forecast text[] null,
+  weekly_weather_codes text[] null,
+  tips_generated_date timestamp with time zone null,
+  monthly_weather_codes text[] null,
+  constraint vacation_locations_pkey primary key (location_id)
+) TABLESPACE pg_default;
+
+create index IF not exists "VACATION_LOCATIONS_location_id_idx" on public."VACATION_LOCATIONS" using btree (location_id) TABLESPACE pg_default;

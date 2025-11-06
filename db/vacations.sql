@@ -1,0 +1,43 @@
+create table public."VACATIONS" (
+  id bigint not null,
+  created_at timestamp with time zone not null default now(),
+  title character varying null,
+  country character varying null,
+  city character varying null,
+  hotel_stars integer null,
+  latitude double precision null,
+  longitude double precision null,
+  description character varying null,
+  utilities character varying[] null,
+  facilities character varying[] null,
+  rating integer null,
+  photos_urls character varying[] null,
+  thumbnail_photos_urls character varying[] null,
+  url_slag character varying not null,
+  html_meta_title character varying null,
+  html_meta_description character varying null,
+  html_meta_keywords character varying null,
+  travel_office character varying null,
+  distance_airport bigint null,
+  distance_city_center bigint null,
+  distance_beach bigint null,
+  location_description character varying null,
+  weather text[] null,
+  last_weather_update integer null default 0,
+  current_water_weather text null,
+  weekly_forecast text[] null,
+  weekly_weather_codes text[] null,
+  location_id bigint null,
+  external_id text null,
+  location geography null,
+  hotel_id bigint null,
+  min_price numeric null,
+  constraint vacations_pkey primary key (id),
+  constraint vacations_external_id_key unique (external_id),
+  constraint vacations_url_slag_key unique (url_slag),
+  constraint public_vacations_hotel_id_fkey foreign KEY (hotel_id) references "HOTELS" (id) on update CASCADE on delete set null
+) TABLESPACE pg_default;
+
+create index IF not exists "VACATIONS_travel_office_idx" on public."VACATIONS" using btree (travel_office) TABLESPACE pg_default;
+
+create index IF not exists "VACATIONS_url_slag_location_id_idx" on public."VACATIONS" using btree (url_slag, location_id) TABLESPACE pg_default;
