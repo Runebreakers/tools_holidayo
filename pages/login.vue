@@ -6,7 +6,7 @@
                     
                 </div>
                 <p class="py-6 md:min-w-[500px] text-center">
-                    Prihlásiť sa do aplikácie a happy writing! 🚀
+                    Try runebreakers@gmail.com and Kankalinkovo1 🚀
                 </p>
             </div>
             <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">

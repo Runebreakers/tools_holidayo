@@ -1,5 +1,5 @@
 import {serverSupabaseClient} from '#supabase/server';
-import {adminList} from '../utils/login';
+
 
 export default defineEventHandler(async event => {
     const supabase = await serverSupabaseClient(event);
